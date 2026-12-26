@@ -4,8 +4,8 @@ import { shift } from './genes.js';
 import { makeGenome } from './data.js';
 
 const W = 1000, H = 1200;
-const PAPERS = [['Cokelat', '#C99A62'], ['Krem', '#F1E2C0'], ['Merah bata', '#C8452F'], ['Biru malam', '#2B3A78'], ['Lila', '#A892E4']];
-const TISSUES = [['Merah muda', '#F3A6BC'], ['Putih', '#FBF6EA'], ['Kuning', '#F9CE55'], ['Marun', '#7A1838'], ['Toska', '#6CC3B1']];
+const PAPERS = [[['Cokelat', 'Brown'], '#C99A62'], [['Krem', 'Cream'], '#F1E2C0'], [['Merah bata', 'Brick red'], '#C8452F'], [['Biru malam', 'Midnight blue'], '#2B3A78'], [['Lila', 'Lilac'], '#A892E4']];
+const TISSUES = [[['Merah muda', 'Pink'], '#F3A6BC'], [['Putih', 'White'], '#FBF6EA'], [['Kuning', 'Yellow'], '#F9CE55'], [['Marun', 'Maroon'], '#7A1838'], [['Toska', 'Teal'], '#6CC3B1']];
 const FOLIAGE = makeGenome({ n: 7, layers: 2, len: 1.2, wid: .26, p: .55, q: 1.5, r: 1, elev: .25, curl: .5, rise: .4, shrink: .2, r0: .05, mix: .5, cr: .01, sepal: 0, c: ['#17805A', '#58B98C', '#0A4636'], cc: ['#0F6B4B', '#0F6B4B'], seed: 71 });
 
 // garis tepi krayon: titik kurva digoyang dengan derau
@@ -105,18 +105,18 @@ function hit(st, x, y) { for (let k = st.items.length - 1; k >= 0; k--) { const 
 
 function wrapText(ctx, s, w) { const out = []; s.split('\n').forEach(par => { let l = ''; par.split(/\s+/).forEach(word => { while (ctx.measureText(word).width > w) { let n = word.length; while (ctx.measureText(word.slice(0, n)).width > w) n--; if (l) { out.push(l); l = ''; } out.push(word.slice(0, n)); word = word.slice(n); } const t = l ? l + ' ' + word : word; if (ctx.measureText(t).width > w && l) { out.push(l); l = word; } else l = t; }); out.push(l); }); return out; }
 const LINES = 7; // baris pesan yang masih menyisakan buketnya terlihat
-function poster(canvas, st, card) {
+function poster(canvas, st, card, teks) {
   canvas.width = 1200; canvas.height = 1500; const x = canvas.getContext('2d');
   sheet(x, [[-20, -20, 1], [1220, -20, 1], [1220, 1520, 1], [-20, 1520, 1]], '#12604A', 31, () => -.5);
   const b = document.createElement('canvas'); b.width = W; b.height = H; draw(b.getContext('2d'), st, -1);
-  card = { to: (card.to || '').trim().replace(/^untuk\s+/i, ''), msg: (card.msg || '').trim().replace(/\s*\n\s*/g, '\n'), from: (card.from || '').trim().replace(/^dari\s+/i, '') }; let cut = false; const has = card.to || card.msg || card.from; x.drawImage(b, has ? 30 : 100, has ? 20 : 90, 1000 * (has ? 1.02 : 1), 1200 * (has ? 1.02 : 1));
+  card = { to: (card.to || '').trim().replace(/^(?:untuk|to)\s+/i, ''), msg: (card.msg || '').trim().replace(/\s*\n\s*/g, '\n'), from: (card.from || '').trim().replace(/^(?:dari|from)\s+/i, '') }; let cut = false; const has = card.to || card.msg || card.from; x.drawImage(b, has ? 30 : 100, has ? 20 : 90, 1000 * (has ? 1.02 : 1), 1200 * (has ? 1.02 : 1));
   if (has) {
     x.save(); x.font = '34px "Young Serif",Georgia,serif'; const L = card.msg ? wrapText(x, card.msg, 430) : []; if (L.length > LINES) { cut = true; L.length = LINES; L[LINES - 1] = L[LINES - 1].slice(0, 22).trimEnd() + '…'; } const h = 110 + (card.to ? 54 : 0) + L.length * 46 + (card.from ? 64 : 0);
     x.translate(640, 1440 - h); x.rotate(-.035); x.fillStyle = 'rgba(8,40,30,.5)'; x.fillRect(10, 14, 520, h); sheet(x, [[0, 0, 1], [520, 0, 1], [520, h, 1], [0, h, 1]], '#FFFAEC', 33, () => .1, { amp: 5 });
-    x.fillStyle = '#1C1626'; x.textBaseline = 'top'; let y = 48; if (card.to) { x.fillText('Untuk ' + card.to, 44, y, 432); y += 62; } L.forEach(l => { x.fillText(l, 44, y, 432); y += 46; }); if (card.from) { x.textAlign = 'right'; x.fillText('Dari ' + card.from, 476, y + 14, 432); }
+    x.fillStyle = '#1C1626'; x.textBaseline = 'top'; let y = 48; if (card.to) { x.fillText(teks.untuk + ' ' + card.to, 44, y, 432); y += 62; } L.forEach(l => { x.fillText(l, 44, y, 432); y += 46; }); if (card.from) { x.textAlign = 'right'; x.fillText(teks.dari + ' ' + card.from, 476, y + 14, 432); }
     x.restore();
   }
-  const names = [...new Set(st.items.map(i => i.name))]; x.fillStyle = '#FBF3DF'; x.textBaseline = 'alphabetic'; x.font = '600 24px "Schibsted Grotesk",sans-serif'; const fit = k => wrapText(x, names.slice(0, k).join(', ') + (k < names.length ? ', +' + (names.length - k) + ' lainnya' : ''), has ? 500 : 1080);
+  const names = [...new Set(st.items.map(i => teks.nama(i.name)))]; x.fillStyle = '#FBF3DF'; x.textBaseline = 'alphabetic'; x.font = '600 24px "Schibsted Grotesk",sans-serif'; const fit = k => wrapText(x, names.slice(0, k).join(', ') + (k < names.length ? ', +' + teks.lain(names.length - k) : ''), has ? 500 : 1080);
   let k = names.length, nl = fit(k); while (nl.length > 4 && k > 1) nl = fit(--k);
   nl.forEach((l, i) => x.fillText(l, 60, 1440 - (nl.length - 1 - i) * 32));
   return cut;

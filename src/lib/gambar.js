@@ -1,5 +1,6 @@
 /* Penghubung mesin bunga 3D dengan elemen canvas: gambar diam, bunga tumbuh, dan model yang bisa diputar. */
 import { render, sprite, rng } from './bunga/flower3d.js';
+import { tr } from './bahasa.svelte.js';
 import { calm } from './media.js';
 import { beri } from './toast.svelte.js';
 
@@ -46,7 +47,7 @@ export function hidupkan(c, g) {
     if (!o.down && !calm.matches) { if (!o.touched) o.yaw = Math.sin((now - o.t0) / 1900) * .6; else { o.yaw += o.v * dt; o.v *= Math.exp(-dt * 1.8); } o.dirty = true; }
     if (o.open < 1) { o.open = Math.min(1, o.open + dt / .9); o.dirty = true; }
     if (o.dirty) try { o.dirty = false; render(c, o.g, { mode: 'live', live: true, yaw: o.yaw, pitch: o.pitch, open: 1 - Math.pow(1 - o.open, 3), time: calm.matches ? 0 : (now - o.t0) / 1000, sway: calm.matches ? 0 : .05 }); bad = 0; }
-    catch { o.dirty = true; wait = now + 700; if (++bad > 6) { cancelAnimationFrame(raf); beri('Model 3D berhenti karena kartu grafis sedang sibuk. Muat ulang halaman untuk mencoba lagi.'); } }
+    catch { o.dirty = true; wait = now + 700; if (++bad > 6) { cancelAnimationFrame(raf); beri(tr('Model 3D berhenti karena kartu grafis sedang sibuk. Muat ulang halaman untuk mencoba lagi.', 'The 3D model stopped because the graphics card is busy. Reload the page to try again.')); } }
   };
   c.onpointerdown = e => { o.touched = true; o.v = 0; o.down = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
   c.onpointermove = e => { if (!o.down) return; const dx = e.clientX - o.down[0], dy = e.clientY - o.down[1]; o.yaw -= dx * .011; o.v = Math.max(-5, Math.min(5, -dx * .5)); o.pitch = Math.max(-.15, Math.min(1.35, o.pitch + dy * .008)); o.down = [e.clientX, e.clientY]; o.dirty = true; };

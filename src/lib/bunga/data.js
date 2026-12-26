@@ -7,18 +7,18 @@ const T = (slug, id_name, sci, author, family, famId, native, fact) => ({
 });
 const TREFLE_SAMPLE = {
   data: [
-    T('hibiscus-rosa-sinensis', 'Kembang sepatu', 'Hibiscus rosa-sinensis', 'L.', 'Malvaceae', 'kapas-kapasan', 'Hibrida budidaya dari Pasifik Barat', 'Bunga nasional Malaysia. Hibrida kuno ini diciptakan orang Polinesia dari dua jenis Hibiscus.'),
-    T('jasminum-sambac', 'Melati putih', 'Jasminum sambac', '(L.) Aiton', 'Oleaceae', 'zaitun-zaitunan', 'Bhutan dan India', 'Salah satu dari tiga bunga nasional Indonesia. Harumnya dipakai untuk parfum dan teh melati.'),
-    T('phalaenopsis-amabilis', 'Anggrek bulan', 'Phalaenopsis amabilis', '(L.) Blume', 'Orchidaceae', 'anggrek-anggrekan', 'Asia Tenggara maritim, Papua Nugini, Australia', 'Tumbuh menempel di pohon atau batu. Satu cabang bisa membawa sampai sepuluh bunga.'),
-    T('helianthus-annuus', 'Bunga matahari', 'Helianthus annuus', 'L.', 'Asteraceae', 'kenikir-kenikiran', 'Benua Amerika', 'Pertama kali dibudidayakan di Amerika. Bijinya dimakan dan diperas jadi minyak.'),
-    T('plumeria-rubra', 'Kamboja', 'Plumeria rubra', 'L.', 'Apocynaceae', 'kamboja-kambojaan', 'Meksiko, Amerika Tengah, Kolombia, Venezuela', 'Pohonnya tumbuh 7 sampai 8 meter dan banyak ditanam di pura serta pemakaman.'),
-    T('catharanthus-roseus', 'Tapak dara', 'Catharanthus roseus', '(L.) G.Don', 'Apocynaceae', 'kamboja-kambojaan', 'Endemik Madagaskar', 'Sumber vinkristin dan vinblastin, dua obat untuk terapi kanker.'),
-    T('rosa-chinensis', 'Mawar cina', 'Rosa chinensis', 'Jacq.', 'Rosaceae', 'mawar-mawaran', 'Tiongkok barat daya', 'Asalnya dari Guizhou, Hubei, dan Sichuan. Namanya terbit pertama kali tahun 1768.'),
-    T('nelumbo-nucifera', 'Seroja', 'Nelumbo nucifera', 'Gaertn.', 'Nelumbonaceae', 'seroja-serojaan', 'Asia Timur, Indocina utara, India', 'Bunga nasional India. Tumbuh di dataran banjir sungai yang alirannya pelan.'),
-    T('cosmos-sulphureus', 'Kenikir sulfur', 'Cosmos sulphureus', 'Cav.', 'Asteraceae', 'kenikir-kenikiran', 'Meksiko, Amerika Tengah, Amerika Selatan utara', 'Bunganya menarik burung dan kupu-kupu. Warnanya kuning, jingga, sampai merah.'),
-    T('cananga-odorata', 'Kenanga', 'Cananga odorata', '(Lam.) Hook.f. & Thomson', 'Annonaceae', 'kenanga-kenangaan', 'Indocina sampai Australia timur laut', 'Minyak atsirinya, ylang-ylang, termasuk aroma alami yang paling banyak dipakai di parfum.'),
-    T('dahlia-pinnata', 'Dahlia', 'Dahlia × pinnata', 'Cav.', 'Asteraceae', 'kenikir-kenikiran', null, 'Spesies tipe marga Dahlia. Tingginya 70 sampai 120 cm dan punya umbi akar.'),
-    T('tulipa-gesneriana', 'Tulip', 'Tulipa gesneriana', 'L.', 'Liliaceae', 'bakung-bakungan', null, 'Sebagian besar tulip budidaya berasal dari jenis ini. Satu tanaman membawa satu bunga.')
+    T('hibiscus-rosa-sinensis', 'Kembang sepatu', 'Hibiscus rosa-sinensis', 'L.', 'Malvaceae', ['kapas-kapasan', 'mallow family'], ['Hibrida budidaya dari Pasifik Barat', 'Cultivated hybrid from the Western Pacific'], ['Bunga nasional Malaysia. Hibrida kuno ini diciptakan orang Polinesia dari dua jenis Hibiscus.', 'National flower of Malaysia. Polynesian people created this ancient hybrid from two Hibiscus species.']),
+    T('jasminum-sambac', 'Melati putih', 'Jasminum sambac', '(L.) Aiton', 'Oleaceae', ['zaitun-zaitunan', 'olive family'], ['Bhutan dan India', 'Bhutan and India'], ['Salah satu dari tiga bunga nasional Indonesia. Harumnya dipakai untuk parfum dan teh melati.', 'One of the three national flowers of Indonesia. Its fragrance is used in perfume and jasmine tea.']),
+    T('phalaenopsis-amabilis', 'Anggrek bulan', 'Phalaenopsis amabilis', '(L.) Blume', 'Orchidaceae', ['anggrek-anggrekan', 'orchid family'], ['Asia Tenggara maritim, Papua Nugini, Australia', 'Maritime Southeast Asia, Papua New Guinea, Australia'], ['Tumbuh menempel di pohon atau batu. Satu cabang bisa membawa sampai sepuluh bunga.', 'Grows attached to trees or rocks. One stem can carry up to ten flowers.']),
+    T('helianthus-annuus', 'Bunga matahari', 'Helianthus annuus', 'L.', 'Asteraceae', ['kenikir-kenikiran', 'daisy family'], ['Benua Amerika', 'The Americas'], ['Pertama kali dibudidayakan di Amerika. Bijinya dimakan dan diperas jadi minyak.', 'First cultivated in the Americas. Its seeds are eaten and pressed for oil.']),
+    T('plumeria-rubra', 'Kamboja', 'Plumeria rubra', 'L.', 'Apocynaceae', ['kamboja-kambojaan', 'dogbane family'], ['Meksiko, Amerika Tengah, Kolombia, Venezuela', 'Mexico, Central America, Colombia, Venezuela'], ['Pohonnya tumbuh 7 sampai 8 meter dan banyak ditanam di pura serta pemakaman.', 'The tree grows 7 to 8 meters tall and is often planted in temples and cemeteries.']),
+    T('catharanthus-roseus', 'Tapak dara', 'Catharanthus roseus', '(L.) G.Don', 'Apocynaceae', ['kamboja-kambojaan', 'dogbane family'], ['Endemik Madagaskar', 'Endemic to Madagascar'], ['Sumber vinkristin dan vinblastin, dua obat untuk terapi kanker.', 'A source of vincristine and vinblastine, two drugs used in cancer treatment.']),
+    T('rosa-chinensis', 'Mawar cina', 'Rosa chinensis', 'Jacq.', 'Rosaceae', ['mawar-mawaran', 'rose family'], ['Tiongkok barat daya', 'Southwestern China'], ['Asalnya dari Guizhou, Hubei, dan Sichuan. Namanya terbit pertama kali tahun 1768.', 'It comes from Guizhou, Hubei, and Sichuan. Its name was first published in 1768.']),
+    T('nelumbo-nucifera', 'Seroja', 'Nelumbo nucifera', 'Gaertn.', 'Nelumbonaceae', ['seroja-serojaan', 'lotus family'], ['Asia Timur, Indocina utara, India', 'East Asia, northern Indochina, India'], ['Bunga nasional India. Tumbuh di dataran banjir sungai yang alirannya pelan.', 'The national flower of India. It grows on the floodplains of slow-moving rivers.']),
+    T('cosmos-sulphureus', 'Kenikir sulfur', 'Cosmos sulphureus', 'Cav.', 'Asteraceae', ['kenikir-kenikiran', 'daisy family'], ['Meksiko, Amerika Tengah, Amerika Selatan utara', 'Mexico, Central America, northern South America'], ['Bunganya menarik burung dan kupu-kupu. Warnanya kuning, jingga, sampai merah.', 'The flowers attract birds and butterflies. Their colors range from yellow and orange to red.']),
+    T('cananga-odorata', 'Kenanga', 'Cananga odorata', '(Lam.) Hook.f. & Thomson', 'Annonaceae', ['kenanga-kenangaan', 'custard apple family'], ['Indocina sampai Australia timur laut', 'Indochina to northeastern Australia'], ['Minyak atsirinya, ylang-ylang, termasuk aroma alami yang paling banyak dipakai di parfum.', 'Its essential oil, ylang-ylang, is one of the most widely used natural scents in perfume.']),
+    T('dahlia-pinnata', 'Dahlia', 'Dahlia × pinnata', 'Cav.', 'Asteraceae', ['kenikir-kenikiran', 'daisy family'], null, ['Spesies tipe marga Dahlia. Tingginya 70 sampai 120 cm dan punya umbi akar.', 'The type species of the genus Dahlia. It grows 70 to 120 cm tall and has tuberous roots.']),
+    T('tulipa-gesneriana', 'Tulip', 'Tulipa gesneriana', 'L.', 'Liliaceae', ['bakung-bakungan', 'lily family'], null, ['Sebagian besar tulip budidaya berasal dari jenis ini. Satu tanaman membawa satu bunga.', 'Most cultivated tulips come from this species. Each plant bears a single flower.'])
   ]
 };
 
@@ -44,10 +44,10 @@ const mod = (slug, o) => Object.assign({}, PRESET[slug], o);
 
 // Pengguna contoh: fiktif, tidak ada akun sungguhan.
 const USERS = [
-  { id: 'ratih', name: 'Ratih', note: 'suka yang merah menyala' },
-  { id: 'bima', name: 'Bima', note: 'pemotret bunga pinggir jalan' },
-  { id: 'sekar', name: 'Sekar', note: 'menyilangkan apa saja' },
-  { id: 'togar', name: 'Togar', note: 'serba putih dan kuning' }
+  { id: 'ratih', name: 'Ratih', note: ['suka yang merah menyala', 'loves the bright red ones'] },
+  { id: 'bima', name: 'Bima', note: ['pemotret bunga pinggir jalan', 'photographs flowers by the roadside'] },
+  { id: 'sekar', name: 'Sekar', note: ['menyilangkan apa saja', 'crosses anything'] },
+  { id: 'togar', name: 'Togar', note: ['serba putih dan kuning', 'loves everything white and yellow'] }
 ];
 const F = (id, user, origin, name, slug, g, extra) => Object.assign({ id, user, origin, name, slug: origin === 'preset' ? slug : null, g }, extra);
 const P = (id, user, slug) => F(id, user, 'preset', TREFLE_SAMPLE.data.find(d => d.slug === slug).common_name, slug, PRESET[slug]);

@@ -3,6 +3,7 @@ import { kebun, persilangan, rangkaian } from './kebun.svelte.js';
 import { emptyB } from './simpanan.js';
 import { beda, catatan, gabung, tanpaFoto } from './sinkron.js';
 import { beri } from './toast.svelte.js';
+import { tr } from './bahasa.svelte.js';
 
 const kirim = (url, method, isi) => fetch(url, { method, headers: { 'content-type': 'application/json' }, body: isi && JSON.stringify(isi) });
 
@@ -41,7 +42,7 @@ class Akun {
       if (beda(hasil, kebun)) {
         if (hasil.bouquet !== kebun.bouquet) {
           // Buket yang tergeser saat pertama masuk masih bisa diambil lewat Urungkan.
-          if (!dasar && kebun.bouquet.items.length) { rangkaian.catat(true); beri('Buket dari kebun permanenmu dipakai. Buket sebelumnya bisa diambil lagi dengan Urungkan di layar Buket.'); }
+          if (!dasar && kebun.bouquet.items.length) { rangkaian.catat(true); beri(tr('Buket dari kebun permanenmu dipakai. Buket sebelumnya bisa diambil lagi dengan Urungkan di layar Buket.', 'The bouquet from your saved garden is now in use. You can bring your earlier bouquet back with Undo on the Bouquet screen.')); }
           rangkaian.sel = -1;
         }
         Object.assign(kebun, hasil); kebun.tulis();
@@ -61,29 +62,29 @@ class Akun {
   async buat() {
     const isi = tanpaFoto(kebun);
     try {
-      const r = await kirim('/api/kebun', 'POST', { isi }); if (!r.ok) return PESAN[r.status] ?? PESAN.lain;
+      const r = await kirim('/api/kebun', 'POST', { isi }); if (!r.ok) return tr(...(PESAN[r.status] ?? PESAN.lain));
       const s = await r.json(); this.kode = s.kode; this.berakhir = false; this.keadaan = 'sama'; kebun.sinkron = catatan(s.id, isi); kebun.tulis(); this.sinkronkan();
-    } catch { return PESAN.lain; }
+    } catch { return tr(...PESAN.lain); }
   }
   async masuk(kode) {
-    try { const r = await kirim('/api/masuk', 'POST', { kode }); if (!r.ok) return PESAN[r.status] ?? PESAN.lain; } catch { return PESAN.lain; }
-    await this.sinkronkan(); if (!this.kode) return PESAN.lain;
+    try { const r = await kirim('/api/masuk', 'POST', { kode }); if (!r.ok) return tr(...(PESAN[r.status] ?? PESAN.lain)); } catch { return tr(...PESAN.lain); }
+    await this.sinkronkan(); if (!this.kode) return tr(...PESAN.lain);
   }
   async tampilkan(ya) {
-    try { const r = await kirim('/api/taman', ya ? 'PUT' : 'DELETE'); if (!r.ok) throw r.status; } catch { return ya ? 'Kebunmu belum bisa ditampilkan. Periksa sambungan internet, lalu coba lagi.' : 'Kebunmu masih tampil karena server tidak bisa dihubungi. Coba lagi nanti.'; }
+    try { const r = await kirim('/api/taman', ya ? 'PUT' : 'DELETE'); if (!r.ok) throw r.status; } catch { return ya ? tr('Kebunmu belum bisa ditampilkan. Periksa sambungan internet, lalu coba lagi.', "Your garden couldn't be shown yet. Check your internet connection, then try again.") : tr('Kebunmu masih tampil karena server tidak bisa dihubungi. Coba lagi nanti.', "Your garden is still shown because we can't reach the server. Try again later."); }
     this.tampil = ya; await this.sinkronkan();
   }
   /** Perangkat ini dikosongkan, jadi semuanya harus sudah sampai di server dulu. */
   async keluar() {
-    await this.sinkronkan(); if (this.keadaan !== 'sama') return 'Masih ada perubahan yang belum terkirim. Periksa sambungan internet, lalu coba lagi.';
-    try { const r = await kirim('/api/masuk', 'DELETE'); if (!r.ok) return PESAN.lain; } catch { return PESAN.lain; }
+    await this.sinkronkan(); if (this.keadaan !== 'sama') return tr('Masih ada perubahan yang belum terkirim. Periksa sambungan internet, lalu coba lagi.', "Some changes haven't been sent yet. Check your internet connection, then try again.");
+    try { const r = await kirim('/api/masuk', 'DELETE'); if (!r.ok) return tr(...PESAN.lain); } catch { return tr(...PESAN.lain); }
     this.kode = null; this.berakhir = this.tampil = this.sembunyi = false; clearTimeout(this.#tunda); this.#tunda = null;
     Object.assign(kebun, { flowers: [], bouquet: emptyB(), nama: '', sinkron: null, bin: [] }); kebun.tulis();
     Object.assign(rangkaian, { sel: -1, past: [], next: [] }); Object.assign(persilangan, { a: null, b: null, slot: 'a', kid: null });
   }
 }
 const PESAN = {
-  400: 'Kodenya belum lengkap. Isinya 12 huruf dan angka setelah MEKAR.', 404: 'Kode itu tidak ditemukan. Periksa lagi hurufnya.', 413: 'Kebunmu terlalu besar untuk disimpan permanen.',
-  429: 'Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.', lain: 'Server tidak bisa dihubungi. Kebunmu tetap aman di peramban ini, coba lagi nanti.'
+  400: ['Kodenya belum lengkap. Isinya 12 huruf dan angka setelah MEKAR.', "The code isn't complete yet. It has 12 letters and numbers after MEKAR."], 404: ['Kode itu tidak ditemukan. Periksa lagi hurufnya.', "That code wasn't found. Check the letters again."], 413: ['Kebunmu terlalu besar untuk disimpan permanen.', 'Your garden is too big to save for good.'],
+  429: ['Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.', 'Too many tries. Wait a minute, then try again.'], lain: ['Server tidak bisa dihubungi. Kebunmu tetap aman di peramban ini, coba lagi nanti.', "The server can't be reached. Your garden is still safe in this browser, so try again later."]
 };
 export const akun = new Akun();

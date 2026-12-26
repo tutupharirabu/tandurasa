@@ -1,5 +1,6 @@
 <script>
   import { afterNavigate } from '$app/navigation';
+  import { tr } from '#lib/bahasa.svelte.js';
   import layu from '#lib/ilustrasi/layu.js';
   import Gagal from '#lib/komponen/Gagal.svelte';
   import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
@@ -20,9 +21,9 @@
       <div class="bergambar">
         <Ilustrasi adegan={layu} />
         {#if e?.message === 'no-webgl2'}
-          <div class="kosong"><h2>Bunga 3D tidak bisa ditampilkan</h2><p>Peramban ini tidak mendukung WebGL2, atau akselerasi grafis sedang mati. Coba Chrome, Edge, Firefox, atau Safari versi baru.</p></div>
+          <div class="kosong"><h2>{tr('Bunga 3D tidak bisa ditampilkan', "3D flowers can't be shown here")}</h2><p>{tr('Peramban ini tidak mendukung WebGL2, atau akselerasi grafis sedang mati. Coba Chrome, Edge, Firefox, atau Safari versi baru.', "This browser doesn't support WebGL2, or graphics acceleration is turned off. Try a newer version of Chrome, Edge, Firefox, or Safari.")}</p></div>
         {:else}
-          <div class="kosong"><h2>Halaman ini gagal dibuka</h2><p>Kebunmu tetap tersimpan. Muat ulang halaman, atau pindah ke Taman bersama.</p><div class="aksi"><button type="button" class="btn" onclick={() => location.reload()}>Muat ulang</button><a class="btn alt" href="/taman">Ke Taman bersama</a></div></div>
+          <div class="kosong"><h2>{tr('Halaman ini gagal dibuka', "This page didn't load")}</h2><p>{tr('Kebunmu tetap tersimpan. Muat ulang halaman, atau pindah ke Taman bersama.', "Your garden is still saved. Reload the page or head to the Community garden.")}</p><div class="aksi"><button type="button" class="btn" onclick={() => location.reload()}>{tr('Muat ulang', 'Reload')}</button><a class="btn alt" href="/taman">{tr('Ke Taman bersama', 'Go to the Community garden')}</a></div></div>
         {/if}
       </div>
     {/snippet}

@@ -11,5 +11,5 @@ export async function POST(event) {
   if (+event.request.headers.get('content-length') > BESAR) error(413, 'foto terlalu besar');
   const foto = new Uint8Array(await event.request.arrayBuffer()); if (foto.length > BESAR) error(413, 'foto terlalu besar');
   if (foto[0] !== 0xFF || foto[1] !== 0xD8) error(415, 'bukan JPEG');
-  return json(await kenali(foto), { headers: { 'cache-control': 'no-store' } });
+  return json(await kenali(foto, event.url.searchParams.get('bahasa') === 'en' ? 'en' : 'id'), { headers: { 'cache-control': 'no-store' } });
 }

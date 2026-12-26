@@ -19,7 +19,6 @@ export function namaUmum(nama) {
   const kata = n.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[013457$]/g, c => ANGKA[c]).replace(/([a-z])\1+/g, '$1').split(/[^a-z]+/);
   return KASAR.test(kata.join('')) || kata.some(k => KASAR_UTUH.test(k)) ? '' : n;
 }
-export const judulPetak = nama => nama ? 'Petak ' + nama : 'Petak tetangga';
 
 /* ---------- genom: digambar di peramban orang lain ---------- */
 // Jumlah titik di mesh ikut angka genom, jadi angka liar bisa membuat peramban pengunjung macet. Batasnya rentang bunga yang kita buat sendiri.
@@ -38,8 +37,8 @@ export const petakUmum = ({ nama, flowers }) => ({
 });
 /** Kebalikannya, di peramban pengunjung. Jenis yang belum dikenal versi ini dilewati. */
 export function bacaPetak({ id, nama, bunga }) {
-  const milik = { user: id, oleh: nama || 'tetanggamu' };
-  return { id, name: judulPetak(nama), fl: bunga.flatMap(({ slug, jenis, o, g }, i) => {
+  const milik = { user: id, oleh: nama };
+  return { id, nama, fl: bunga.flatMap(({ slug, jenis, o, g }, i) => {
     if (o) { const s = jenisnya({ slug, jenis }); return { id: id + i, ...milik, origin: o, slug: species(slug) ? slug : null, ...(jenis && { jenis }), name: s ? s.common_name ?? s.scientific_name : o === 'foto' ? 'Bunga dari foto' : 'Bunga silangan', g }; }
     const s = species(slug), p = PRESET[slug]; return s ? { id: id + i, ...milik, origin: p ? 'preset' : 'silang', slug, name: s.common_name, g: p ?? s.g } : [];
   }) };

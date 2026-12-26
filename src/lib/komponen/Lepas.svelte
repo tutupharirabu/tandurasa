@@ -1,6 +1,8 @@
 <script>
   import { onDestroy } from 'svelte';
+  import { tr } from '../bahasa.svelte.js';
   import { sprite } from '../bunga/flower3d.js';
+  import { sebut } from '../nama.js';
   import Lencana from './Lencana.svelte';
   import Sprite from './Sprite.svelte';
 
@@ -19,4 +21,4 @@
   function lepas(e) { s = null; if (!ghost) return; ghost.remove(); ghost = null; skip = true; setTimeout(() => { skip = false; }, 50); if (e.type === 'pointerup') onjatuh(e); }
 </script>
 
-<button type="button" class="lepas" style:--rot="{((i * 37) % 17) - 8}deg" aria-label="Tambah {f.name} ke buket" aria-disabled={penuh} onclick={klik} onpointerdown={tekan} onpointermove={geser} onpointerup={lepas} onpointercancel={lepas} ondragstart={e => e.preventDefault()}><Sprite g={f.g} mode="plant" w={260} h={390} /><span>{f.name}</span><Lencana {f} /></button>
+<button type="button" class="lepas" style:--rot="{((i * 37) % 17) - 8}deg" aria-label={tr('Tambah ', 'Add ') + sebut(f.name) + tr(' ke buket', ' to the bouquet')} aria-disabled={penuh} onclick={klik} onpointerdown={tekan} onpointermove={geser} onpointerup={lepas} onpointercancel={lepas} ondragstart={e => e.preventDefault()}><Sprite g={f.g} mode="plant" w={260} h={390} /><span>{sebut(f.name)}</span><Lencana {f} /></button>

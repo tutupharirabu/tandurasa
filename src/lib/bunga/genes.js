@@ -19,12 +19,12 @@ const chroma = l => Math.hypot(l[1], l[2]), hue = l => (Math.atan2(l[2], l[1]) *
 const mix = (a, b, t) => labHex(hexLab(a).map((v, i) => v + (hexLab(b)[i] - v) * t));
 function shift(h, L, C, H) { const l = hexLab(h), c = chroma(l) * C, a = (hue(l) + (H || 0)) * Math.PI / 180; return labHex([Math.max(.12, Math.min(.98, l[0] + L)), Math.cos(a) * c, Math.sin(a) * c]); }
 
-const NAMES = [['merah', '#D9302C'], ['jingga', '#F47A12'], ['kuning', '#F9C531'], ['hijau muda', '#B9CB45'], ['hijau', '#2F9A5A'], ['toska', '#3FB3A5'], ['biru', '#4C7FE0'], ['nila', '#2A2F86'], ['ungu', '#7A5BD0'], ['ungu muda', '#BBA5F0'], ['merah muda', '#F590B4'], ['magenta', '#D6338A'], ['marun', '#6A1026'], ['krem', '#F7E9C6'], ['putih', '#FBFAF6'], ['cokelat', '#7A4A24'], ['hitam', '#1D1A20'], ['salem', '#F59A7A']].map(([n, h]) => [n, hexLab(h)]);
+const NAMES = [[['merah', 'red'], '#D9302C'], [['jingga', 'orange'], '#F47A12'], [['kuning', 'yellow'], '#F9C531'], [['hijau muda', 'light green'], '#B9CB45'], [['hijau', 'green'], '#2F9A5A'], [['toska', 'teal'], '#3FB3A5'], [['biru', 'blue'], '#4C7FE0'], [['nila', 'indigo'], '#2A2F86'], [['ungu', 'purple'], '#7A5BD0'], [['ungu muda', 'light purple'], '#BBA5F0'], [['merah muda', 'pink'], '#F590B4'], [['magenta', 'magenta'], '#D6338A'], [['marun', 'maroon'], '#6A1026'], [['krem', 'cream'], '#F7E9C6'], [['putih', 'white'], '#FBFAF6'], [['cokelat', 'brown'], '#7A4A24'], [['hitam', 'black'], '#1D1A20'], [['salem', 'salmon'], '#F59A7A']].map(([n, h]) => [n, hexLab(h)]);
 const colorName = h => { const l = hexLab(h); return NAMES.reduce((a, b) => dist(l, b[1]) < dist(l, a[1]) ? b : a)[0]; };
 
 const SHAPE = ['wid', 'p', 'q', 'r', 'notch', 'zyg'], POSE = ['elev', 'curl', 'cup', 'ruf', 'tw', 'rise', 'shrink', 'thin'];
-const SHAPE_NAME = g => g.zyg ? 'sayap anggrek' : g.elev > .9 ? 'cawan' : g.wid / g.len > .4 ? 'bulat lebar' : g.notch > .05 ? 'berlekuk' : g.r > .65 ? 'runcing' : 'lonjong';
-const PAT_NAME = { plain: 'polos', eye: 'mata di tengah', vein: 'bergaris', spot: 'berbintik', edge: 'bertepi' };
+const SHAPE_NAME = g => g.zyg ? ['sayap anggrek', 'orchid wing'] : g.elev > .9 ? ['cawan', 'cup'] : g.wid / g.len > .4 ? ['bulat lebar', 'wide round'] : g.notch > .05 ? ['berlekuk', 'notched'] : g.r > .65 ? ['runcing', 'pointed'] : ['lonjong', 'oval'];
+const PAT_NAME = { plain: ['polos', 'plain'], eye: ['mata di tengah', 'center eye'], vein: ['bergaris', 'veined'], spot: ['berbintik', 'spotted'], edge: ['bertepi', 'edged'] };
 
 function breed(A, B, seed) {
   const R = rng(seed), coin = () => R() < .5, a = A.g, b = B.g, g = Object.assign({}, a), T = [];
@@ -40,14 +40,14 @@ function breed(A, B, seed) {
   const cA = coin(), C = cA ? a : b; ['ctr', 'cr', 'cc', 'r0'].forEach(k => g[k] = C[k]);
   const pA = coin(), P = pA ? a : b; ['pat', 'eye', 'mix'].forEach(k => g[k] = P[k]);
   let color, from; const m = R();
-  if (m < .45) { g.c = [mix(a.c[0], b.c[0], .5), pA ? a.c[1] : b.c[1], P.c[2]]; from = 'AB'; color = 'campuran jadi ' + colorName(g.c[0]); }
-  else { const f = m < .72, X = f ? a : b, Y = f ? b : a; g.c = [X.c[0], Y.c[0], P.c[2]]; g.mix = Math.min(.62, g.mix); from = 'AB'; color = colorName(X.c[0]) + ' dengan ujung ' + colorName(Y.c[0]); }
+  if (m < .45) { g.c = [mix(a.c[0], b.c[0], .5), pA ? a.c[1] : b.c[1], P.c[2]]; from = 'AB'; color = ['campuran jadi ' + colorName(g.c[0])[0], 'mixed into ' + colorName(g.c[0])[1]]; }
+  else { const f = m < .72, X = f ? a : b, Y = f ? b : a; g.c = [X.c[0], Y.c[0], P.c[2]]; g.mix = Math.min(.62, g.mix); from = 'AB'; color = [colorName(X.c[0])[0] + ' dengan ujung ' + colorName(Y.c[0])[0], colorName(X.c[0])[1] + ' with ' + colorName(Y.c[0])[1] + ' tips']; }
   g.stem = (a.stem + b.stem) / 2; g.leaf = coin() ? a.leaf : b.leaf; g.leafW = (a.leafW + b.leafW) / 2; g.seed = 100 + (seed % 9000);
   const rare = R() < .12;
-  if (rare) { const h = 90 + R() * 160; g.c = [shift(g.c[0], 0, 1.15, h), shift(g.c[1], 0, 1.1, h * .8), g.c[2]]; color = colorName(g.c[0]) + ' yang tidak ada pada induknya'; from = 'M'; }
-  T.push({ k: 'Warna', v: color, from }, { k: 'Bentuk kelopak', v: SHAPE_NAME(g), from: sA ? 'A' : 'B' },
-    { k: 'Jumlah kelopak', v: a.n === b.n && g.n === a.n ? 'tetap ' + g.n : a.n + ' dan ' + b.n + ' menjadi ' + g.n, from: g.n === a.n && a.n !== b.n ? 'A' : g.n === b.n && a.n !== b.n ? 'B' : 'AB' },
-    { k: 'Pola', v: PAT_NAME[g.pat], from: pA ? 'A' : 'B' }, { k: 'Bagian tengah', v: 'warna ' + colorName(g.cc[0]), from: cA ? 'A' : 'B' });
+  if (rare) { const h = 90 + R() * 160; g.c = [shift(g.c[0], 0, 1.15, h), shift(g.c[1], 0, 1.1, h * .8), g.c[2]]; color = [colorName(g.c[0])[0] + ' yang tidak ada pada induknya', colorName(g.c[0])[1] + ' that neither parent has']; from = 'M'; }
+  T.push({ k: ['Warna', 'Color'], v: color, from }, { k: ['Bentuk kelopak', 'Petal shape'], v: SHAPE_NAME(g), from: sA ? 'A' : 'B' },
+    { k: ['Jumlah kelopak', 'Petal count'], v: a.n === b.n && g.n === a.n ? ['tetap ' + g.n, 'still ' + g.n] : [a.n + ' dan ' + b.n + ' menjadi ' + g.n, a.n + ' and ' + b.n + ' became ' + g.n], from: g.n === a.n && a.n !== b.n ? 'A' : g.n === b.n && a.n !== b.n ? 'B' : 'AB' },
+    { k: ['Pola', 'Pattern'], v: PAT_NAME[g.pat], from: pA ? 'A' : 'B' }, { k: ['Bagian tengah', 'Center'], v: ['warna ' + colorName(g.cc[0])[0], colorName(g.cc[0])[1] + ' center'], from: cA ? 'A' : 'B' });
   return { g, traits: T };
 }
 

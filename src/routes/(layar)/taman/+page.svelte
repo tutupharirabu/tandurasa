@@ -15,9 +15,11 @@
   import { onMount, tick } from 'svelte';
   import { akun } from '#lib/akun.svelte.js';
   import { USERS, SHARED } from '#lib/bunga/data.js';
+  import { tr } from '#lib/bahasa.svelte.js';
   import kaca from '#lib/ilustrasi/kaca.js';
   import { kebun } from '#lib/kebun.svelte.js';
   import { luncur } from '#lib/luncur.js';
+  import { judulPetak, namaTingkat, sebut } from '#lib/nama.js';
   import { jenisnya, tingkat } from '#lib/simpanan.js';
   import { bacaPetak } from '#lib/taman.js';
   import Akun from '#lib/komponen/Akun.svelte';
@@ -42,45 +44,45 @@
   }
 
   const q = $derived(filt.q.trim().toLowerCase());
-  const cocok = f => (filt.o === 'Semua' || tingkat(f) === filt.o) && (!q || (f.name + ' ' + (jenisnya(f)?.scientific_name ?? '')).toLowerCase().includes(q));
+  const cocok = f => (filt.o === 'Semua' || tingkat(f) === filt.o) && (!q || (f.name + ' ' + sebut(f.name) + ' ' + (jenisnya(f)?.scientific_name ?? '')).toLowerCase().includes(q));
   const memuat = $derived(!tetangga && !gagal), lain = $derived((tetangga ?? []).filter(p => p.id !== kebun.sinkron?.id));
   const petak = $derived([
-    { id: 'aku', name: kebun.nama ? 'Petak ' + kebun.nama : 'Petakmu', aku: true, fl: kebun.flowers },
-    ...lain,
-    ...(memuat ? [] : USERS.slice(0, Math.max(0, RAMAI - lain.length))).map(u => ({ id: u.id, name: 'Petak ' + u.name, note: u.note[0].toUpperCase() + u.note.slice(1) + '.', fl: SHARED.filter(f => f.user === u.id) }))
+    { id: 'aku', name: kebun.nama ? judulPetak(kebun.nama) : tr('Petakmu', 'Your plot'), aku: true, fl: kebun.flowers },
+    ...lain.map(p => ({ ...p, name: judulPetak(p.nama) })),
+    ...(memuat ? [] : USERS.slice(0, Math.max(0, RAMAI - lain.length))).map(u => ({ id: u.id, name: judulPetak(u.name), note: tr(...u.note).replace(/^./, c => c.toUpperCase()) + '.', fl: SHARED.filter(f => f.user === u.id) }))
   ].map((p, i) => ({ ...p, b: BAND[i % 5], s: SOIL[i % 5], fl: p.fl.filter(cocok) })).filter(p => p.fl.length));
 </script>
 
-<svelte:head><title>Taman bersama | Tandurasa</title></svelte:head>
+<svelte:head><title>{tr('Taman bersama', 'Community garden')} | Tandurasa</title></svelte:head>
 
 <div class="kepala">
-  <div><h1>Taman bersama</h1><p>Buka satu bunga untuk melihatnya dari segala sisi.</p></div>
-  <div class="saring" role="group" aria-label="Saring bunga" {@attach luncur(filt.o)}>
-    {#each SARING as k (k)}<button type="button" class="chip" aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}>{k}</button>{/each}
-    <div class="kotakcari"><input class="cari" type="search" aria-label="Cari nama bunga" placeholder="Cari nama bunga" bind:value={filt.q} bind:this={cari}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20 20"/></svg></div>
+  <div><h1>{tr('Taman bersama', 'Community garden')}</h1><p>{tr('Buka satu bunga untuk melihatnya dari segala sisi.', 'Open a flower to see it from every side.')}</p></div>
+  <div class="saring" role="group" aria-label={tr('Saring bunga', 'Filter flowers')} {@attach luncur(filt.o)}>
+    {#each SARING as k (k)}<button type="button" class="chip" aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}>{k === 'Semua' ? tr('Semua', 'All') : namaTingkat(k)}</button>{/each}
+    <div class="kotakcari"><input class="cari" type="search" aria-label={tr('Cari nama bunga', 'Find a flower by name')} placeholder={tr('Cari nama bunga', 'Find a flower')} bind:value={filt.q} bind:this={cari}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20 20"/></svg></div>
   </div>
 </div>
-{#snippet tambah()}<button type="button" class="btn alt" aria-disabled={menambah} bind:this={tombol} onclick={lanjut}>{menambah ? 'Memuat…' : petak.length ? 'Tampilkan 10 kebun lagi' : 'Cari di 10 kebun berikutnya'}</button>{/snippet}
-{#snippet tersendat()}{#if macet}<p role="status">Kebun berikutnya belum bisa dimuat. Periksa sambungan internet, lalu coba lagi.</p>{/if}{/snippet}
+{#snippet tambah()}<button type="button" class="btn alt" aria-disabled={menambah} bind:this={tombol} onclick={lanjut}>{menambah ? tr('Memuat…', 'Loading…') : petak.length ? tr('Tampilkan 10 kebun lagi', 'Show 10 more gardens') : tr('Cari di 10 kebun berikutnya', 'Search the next 10 gardens')}</button>{/snippet}
+{#snippet tersendat()}{#if macet}<p role="status">{tr('Kebun berikutnya belum bisa dimuat. Periksa sambungan internet, lalu coba lagi.', "The next gardens couldn't be loaded. Check your internet connection, then try again.")}</p>{/if}{/snippet}
 
 <div bind:this={daftar} class={{ bergambar: !petak.length && !memuat }} style:--sisa="31rem">
   {#each petak as p, i (p.id)}
     <section class="petak" style:--b={p.b} style:--s={p.s} aria-label={p.name}>
-      <header><h2>{p.name}</h2>{#if p.note}<p>{p.note}</p>{/if}{#if p.aku}<p>{akun.kode && akun.tampil && !akun.sembunyi ? 'Tampil untuk semua orang.' : 'Hanya kamu yang melihat petak ini.'}</p><button type="button" class="link" onclick={() => { mengatur = true; }}>{akun.kode && akun.tampil ? 'Atur' : 'Tampilkan ke semua orang'}</button>{/if}</header>
+      <header><h2>{p.name}</h2>{#if p.note}<p>{p.note}</p>{/if}{#if p.aku}<p>{akun.kode && akun.tampil && !akun.sembunyi ? tr('Tampil untuk semua orang.', 'Visible to everyone.') : tr('Hanya kamu yang melihat petak ini.', 'Only you can see this plot.')}</p><button type="button" class="link" onclick={() => { mengatur = true; }}>{akun.kode && akun.tampil ? tr('Atur', 'Manage') : tr('Tampilkan ke semua orang', 'Show to everyone')}</button>{/if}</header>
       <div class="baris">{#each p.fl as f, k (f.id)}<BungaTombol {f} i={k + i} onclick={() => { buka = f; }} />{/each}</div>
     </section>
   {:else}{#if !memuat}
     <Ilustrasi adegan={kaca} />
     <div class="kosong">
-      <h2>Tidak ada bunga yang cocok</h2>
-      <p>{q ? `Tidak ada nama yang mengandung "${filt.q.trim()}" di saringan ini.` : 'Belum ada bunga dengan tingkat kelangkaan ini.'}</p>
-      <div class="aksi"><button type="button" class="btn" onclick={() => { filt.o = 'Semua'; filt.q = ''; cari.focus(); }}>Tampilkan semua bunga</button>{#if lagi}{@render tambah()}{/if}</div>
+      <h2>{tr('Tidak ada bunga yang cocok', 'No matching flowers')}</h2>
+      <p>{q ? tr(`Tidak ada nama yang mengandung "${filt.q.trim()}" di saringan ini.`, `No name contains "${filt.q.trim()}" in this filter.`) : tr('Belum ada bunga dengan tingkat kelangkaan ini.', 'No flowers of this rarity yet.')}</p>
+      <div class="aksi"><button type="button" class="btn" onclick={() => { filt.o = 'Semua'; filt.q = ''; cari.focus(); }}>{tr('Tampilkan semua bunga', 'Show all flowers')}</button>{#if lagi}{@render tambah()}{/if}</div>
       {@render tersendat()}
     </div>
   {/if}{/each}
 </div>
-{#if memuat}<p class="kabar" role="status">Memuat kebun orang lain…</p>
-{:else if gagal && petak.length}<p class="kabar" role="status">Kebun orang lain belum bisa dimuat. <button type="button" class="link" onclick={muat}>Coba lagi</button></p>
+{#if memuat}<p class="kabar" role="status">{tr('Memuat kebun orang lain…', "Loading other people's gardens…")}</p>
+{:else if gagal && petak.length}<p class="kabar" role="status">{tr("Kebun orang lain belum bisa dimuat.", "Couldn't load other people's gardens yet.")} <button type="button" class="link" onclick={muat}>{tr('Coba lagi', 'Try again')}</button></p>
 {:else if lagi && petak.length}<div class="kabar lagi">{@render tambah()}{@render tersendat()}</div>{/if}
 
 {#if mengatur}<Akun masuk={akun.berakhir} onclose={() => { mengatur = false; }} />{/if}

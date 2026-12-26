@@ -11,7 +11,7 @@ test('yang tampil hanya nama panggilan, jenis, dan bentuk bunga', () => {
   const s = JSON.stringify(petakUmum(kebun([{ id: 'idku', ...presetFlower('rosa-chinensis'), name: 'RAHASIA' }, foto({}, { thumb: 'data:image/png;RAHASIA', parents: ['RAHASIA'] })])));
   assert.doesNotMatch(s, /RAHASIA|idku|thumb|parents|bouquet|card/);
   const p = bacaPetak({ id: 'k', ...JSON.parse(s) });
-  assert.deepEqual([p.name, ...p.fl.map(f => f.name)], ['Petak Irfan', 'Mawar cina', 'Bunga dari foto']);
+  assert.deepEqual([p.nama, ...p.fl.map(f => f.name)], ['Irfan', 'Mawar cina', 'Bunga dari foto']);
   assert.deepEqual(p.fl[0].g, PRESET['rosa-chinensis']);
 });
 
@@ -39,7 +39,6 @@ test('nama kasar dan kontak tidak ditampilkan, nama biasa tetap utuh', () => {
   for (const n of ['Kontol', 'k0nt0l', 'k o n t o l', 'Koontooll', 'si anjing', 'asu', 'b4b1', 'slot88 gacor', 'FUCK you', '0812-3456-7890', 'wa.me/62', 'sari@mail', 'judi.com']) assert.equal(namaUmum(n), '', n);
   for (const n of ['Irfan', 'Asuka', 'Mentai', 'Babila', 'Siti Aminah', 'Nur 99', 'Ayu 2001', 'M. Idris', 'Sari 🌸', 'Zoë', '花子', 'Anggi', 'Dinda']) assert.equal(namaUmum(n), n, n);
   assert.equal(namaUmum('Ir\u202efan\u200b'), 'Irfan');
-  assert.equal(bacaPetak({ id: 'k', nama: '', bunga: [] }).name, 'Petak tetangga');
 });
 
 test('jenis yang belum dikenal dilewati', () => assert.deepEqual(bacaPetak({ id: 'k', nama: '', bunga: [{ slug: 'belum-ada' }] }).fl, []));

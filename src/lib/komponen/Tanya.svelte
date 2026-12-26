@@ -1,5 +1,6 @@
 <script>
   import { tick } from 'svelte';
+  import { tr } from '../bahasa.svelte.js';
   import Dialog from './Dialog.svelte';
 
   let { judul, teks, ya, onya, onclose } = $props();
@@ -18,7 +19,7 @@
       <div class="aksi">
         <button type="button" class="btn" onclick={() => setuju(tutup)}>{ya}</button>
         <!-- svelte-ignore a11y_autofocus (pilihan aman difokuskan dulu) -->
-        <button type="button" class="btn alt" onclick={tutup} autofocus>Batal</button>
+        <button type="button" class="btn alt" onclick={tutup} autofocus>{tr('Batal', 'Cancel')}</button>
       </div>
     </div>
   {/snippet}

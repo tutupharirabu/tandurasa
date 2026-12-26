@@ -59,7 +59,12 @@ Identifier domain berbahasa Indonesia (`tanam`, `cabut`, `silangkan`). Ikuti itu
 
 ## Bahasa
 
-- Teks layar berbahasa Indonesia, menyapa dengan "kamu", dan ditulis langsung di komponennya. Tidak ada i18n.
+- Layar tampil dalam bahasa Indonesia (menyapa dengan "kamu") atau Inggris. Keduanya ditulis berdampingan di komponennya: `tr('Kebunku', 'My garden')` dari `bahasa.svelte.js`. Teks baru selalu ditulis dalam dua bahasa.
+- Bahasa Inggrisnya ditulis dari awal untuk pembaca Inggris, bukan diterjemahkan kata per kata. Ejaan Amerika, huruf kapital hanya di awal kalimat.
+- `tr()` dipanggil saat menampilkan. Teks di konstanta modul ditulis sebagai pasangan `[id, en]` lalu ditampilkan dengan `tr(...pasangan)`, begitu juga semua data di `bunga/`.
+- Yang tersimpan tidak ikut bahasa. Nama bunga bawaan ditampilkan lewat `sebut()`, dan `tingkat()` serta `kelangkaan()` tetap kunci berbahasa Indonesia yang ditampilkan lewat `namaTingkat()`.
+- Kunjungan pertama mengikuti bahasa peramban. Yang sudah punya kebun sebelum ada pilihan ini tetap berbahasa Indonesia. Tombolnya di kanan atas semua layar.
+- Laporan masalah di GitHub dan `README.md` tetap berbahasa Indonesia.
 - Nama ilmiah ditulis miring dengan `<em>`.
 
 ## Nilai yang harus diubah bersamaan
@@ -74,6 +79,7 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Warna langit `#CBE7EA` | `--langit` di `style.css`, `theme-color` di `app.html` |
 | Warna daun `#12604A` | `--daun` di `style.css`, latar `poster()` di `bunga/bouquet.js` |
 | ID database D1 | `cloudflare.config.ts`, skrip `db` di `package.json` |
+| Nama bunga bawaan dan nama Inggrisnya | `bunga/data.js`, `NAMA` di `bunga/spesies.js`, `NAMA` di `scripts/umum.js`, `bunga/nama-en.json` |
 | Panjang nama panggilan 24 | `src/routes/+page.svelte`, `cleanState()` di `simpanan.js` |
 | Nama bunga yang tampil untuk umum dan batas 12 bunga | `taman.js`; angka 12 juga di `README.md` dan `catatan.txt` |
 | Bentuk kode kebun | `sinkron.js`, teks dan placeholder `Akun.svelte`, pesan 400 di `akun.svelte.js` |

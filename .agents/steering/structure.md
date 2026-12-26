@@ -12,6 +12,8 @@ inclusion: always
 | Halaman depan | `src/routes/+page.svelte`, di luar grup karena memenuhi layar |
 | Navigasi dan toast | `src/routes/+layout.svelte` |
 | Kebijakan privasi | `src/routes/(layar)/privasi/+page.svelte`, ditautkan dari halaman depan dan dialog kode kebun |
+| Pilihan bahasa dan `tr()` | `src/lib/bahasa.svelte.js` |
+| Nama bunga, kelangkaan, dan petak dalam bahasa layar | `src/lib/nama.js`, dengan nama Inggris di `src/lib/bunga/nama-en.json` |
 | Komponen yang dipakai lebih dari satu layar, atau berdiri sendiri | `src/lib/komponen/` |
 | State kebun, buket, dan persilangan | `src/lib/kebun.svelte.js` |
 | Masuk, keluar, dan sinkronisasi | `src/lib/akun.svelte.js` |

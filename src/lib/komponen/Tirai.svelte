@@ -2,11 +2,15 @@
   import { tick } from 'svelte';
   import { beforeNavigate, onNavigate } from '$app/navigation';
   import { tahan, tergambar } from '#lib/gambar.js';
+  import { tr } from '#lib/bahasa.svelte.js';
   import { calm } from '#lib/media.js';
 
   /* Setiap perpindahan dari atau ke halaman depan (tautan, tombol Back dan Forward, pintasan) terjadi di balik sepetak kebun:
      layar ditutup, halaman barunya dipasang dan digambar, baru dibuka lagi. Antar layar dalam tetap langsung. */
-  const NAIK = 520, TUMBUH = 760, TURUN = 460, TEKS = { '/': 'Kembali ke halaman depan…', '/taman': 'Menyiapkan taman…', '/kebun': 'Menyiapkan kebunmu…' };
+  const NAIK = 520, TUMBUH = 760, TURUN = 460, TEKS = {
+    '/': ['Kembali ke halaman depan…', 'Back to the home page…'], '/taman': ['Menyiapkan taman…', 'Getting the garden ready…'], '/kebun': ['Menyiapkan kebunmu…', 'Getting your garden ready…'],
+    lain: ['Menyiapkan halaman…', 'Getting the page ready…']
+  };
   let aktif = $state(false), teks = $state(''), panel, gerak, tertutup = null, ke = 0;
 
   // Satu animasi yang diputar maju dan mundur, jadi navigasi baru di tengah jalan membalik arah dari posisi terakhirnya.
@@ -26,7 +30,7 @@
     // Usap kembali sudah dianimasikan perambannya sendiri.
     if (!tertutup && (calm.matches || n.event?.hasUAVisualTransition)) return;
     const id = ++ke, tumbuh = new Promise(r => setTimeout(r, NAIK + TUMBUH - 180)), lanjut = () => { if (id === ke) buka(id, tumbuh); };
-    teks = TEKS[n.to.url.pathname] ?? 'Menyiapkan halaman…'; tertutup ??= tutup(); n.complete.then(lanjut, lanjut);
+    teks = tr(...(TEKS[n.to.url.pathname] ?? TEKS.lain)); tertutup ??= tutup(); n.complete.then(lanjut, lanjut);
   });
   onNavigate(() => tertutup ?? undefined);
 </script>

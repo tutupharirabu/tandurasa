@@ -1,6 +1,6 @@
 # Tandurasa: Agent Entry Point
 
-Taman bunga bersama berbahasa Indonesia: foto bunga, tanam, silangkan, lalu rangkai jadi buket. SvelteKit yang berjalan di browser, dengan server kecil (Cloudflare Workers dan D1) hanya untuk kebun permanen lewat kode kebun. Bunga 3D digambar kode sendiri dengan WebGL2.
+Taman bunga bersama berbahasa Indonesia dan Inggris: foto bunga, tanam, silangkan, lalu rangkai jadi buket. SvelteKit yang berjalan di browser, dengan server kecil (Cloudflare Workers dan D1) hanya untuk kebun permanen lewat kode kebun. Bunga 3D digambar kode sendiri dengan WebGL2.
 
 ## Baca dulu
 

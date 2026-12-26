@@ -66,7 +66,7 @@ export const BENTUK_LAIN = {
 };
 
 /** Pilihan bentuk di layar foto, di samping preset: satu wakil untuk tiap rupa. */
-export const PILIHAN = [['bugenvil', 'Bergerombol'], ['hortensia', 'Bola'], ['payung', 'Payung'], ['agapantus', 'Payung bintang'], ['putrimalu', 'Bola serabut'], ['lavender', 'Tandan ramping'], ['delfinium', 'Tandan lebar'], ['sikatbotol', 'Sikat botol'], ['helikonia', 'Berseling'], ['terompet', 'Terompet'], ['lonceng', 'Lonceng'], ['anturium', 'Seludang'], ['narsis', 'Bermahkota'], ['amarilis', 'Bintang enam'], ['iris', 'Iris'], ['kastuba', 'Bintang runcing'], ['anyelir', 'Keriting'], ['daisi', 'Aster'], ['krisan', 'Krisan']];
+export const PILIHAN = [['bugenvil', ['Bergerombol', 'Clustered']], ['hortensia', ['Bola', 'Ball']], ['payung', ['Payung', 'Umbrella']], ['agapantus', ['Payung bintang', 'Star umbrella']], ['putrimalu', ['Bola serabut', 'Fibrous ball']], ['lavender', ['Tandan ramping', 'Slender spike']], ['delfinium', ['Tandan lebar', 'Broad spike']], ['sikatbotol', ['Sikat botol', 'Bottlebrush']], ['helikonia', ['Berseling', 'Alternating']], ['terompet', ['Terompet', 'Trumpet']], ['lonceng', ['Lonceng', 'Bell']], ['anturium', ['Seludang', 'Spathe']], ['narsis', ['Bermahkota', 'Crowned']], ['amarilis', ['Bintang enam', 'Six-pointed star']], ['iris', ['Iris', 'Iris']], ['kastuba', ['Bintang runcing', 'Pointed star']], ['anyelir', ['Keriting', 'Frilled']], ['daisi', ['Aster', 'Aster']], ['krisan', ['Krisan', 'Chrysanthemum']]];
 
 // Satu marga atau suku hanya boleh ada di satu bentuk.
 const daftar = o => Object.fromEntries(Object.entries(o).flatMap(([k, v]) => v.split(' ').map(n => [n, k])));
