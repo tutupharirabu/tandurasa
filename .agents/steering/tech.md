@@ -9,7 +9,8 @@ inclusion: always
 | Bagian | Pilihan |
 |---|---|
 | Framework | SvelteKit 3, Svelte 5 dengan runes, `ssr = false` dan `prerender = true` |
-| Build | Vite 8, `@sveltejs/adapter-static`, hasil di `build/` |
+| Build | Vite 8, `@sveltejs/adapter-cloudflare`, hasil di `.cloudflare/output/` |
+| Server | Cloudflare Workers dan D1, dikonfigurasi di `cloudflare.config.ts` dengan CLI `cf` (bukan `wrangler.jsonc`) |
 | Bahasa | JavaScript. TypeScript hanya dipakai `svelte-check`, dan ditahan di versi 6 karena versi 7 butuh `@sveltejs/ts-content-mapper` |
 | 3D | WebGL2 tanpa library |
 | Gaya | Satu file CSS biasa dengan token di `:root` |
@@ -22,7 +23,8 @@ SvelteKit 3 berbeda dari versi 2: konfigurasinya di `vite.config.js` (tidak ada 
 
 ```sh
 npm install
-npm run dev       # http://127.0.0.1:8765
+npm run dev       # http://127.0.0.1:8765, migrasi database lokal jalan lebih dulu
+npm run db        # hanya migrasi database lokal
 npm run check     # aturan desain, lalu svelte-check; peringatan dianggap gagal
 npm test          # node --test
 npm run build
@@ -39,6 +41,7 @@ Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build d
 | `simpanan.js` | `npm test`, dengan kasus baru untuk bentuk data baru |
 | Komponen atau CSS | `npm run check`, lalu cek visual di 390px dan 1280px |
 | `kebun.svelte.js` | Tanam, cabut, tanam lagi, kosongkan, lalu muat ulang |
+| `akun.svelte.js`, `sinkron.js`, atau `api/` | `npm test`, lalu dua alamat berbeda (`127.0.0.1` dan `localhost`) sebagai dua perangkat: cabut bersamaan, tanpa jaringan, sesi habis, dan keluar |
 | Buket | Tambah, seret di dalam dan dari samping, urungkan, ulangi, keyboard, simpan PNG, muat ulang |
 | Foto | Foto contoh, ketuk kelopak, pilih warna, tanpa nama, file yang bukan gambar |
 | Rute atau layout | Buka langsung, pindah lewat navigasi, Back, dan tautan `#/kebun` |
@@ -48,4 +51,5 @@ Uji di profil browser terpisah, supaya kebun asli pengguna tidak ikut berubah.
 
 ## Belum ada
 
-- Deploy, CI, dan server. Trefle atau akun butuh server route, jadi `adapter-static` harus diganti adapter lain saat itu dikerjakan.
+- Deploy dan CI. Sebelum deploy pertama: buat database dengan `cf d1 create`, ganti ID di `cloudflare.config.ts` dan skrip `db`, lalu jalankan migrasi tanpa `--local`.
+- Hapus permanen kebun dari server, dan ganti kode.

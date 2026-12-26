@@ -53,7 +53,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 ## 4. Bentuk dan tata letak
 
-- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Lingkaran hanya untuk lubang tanam, tanda plus, pin foto, dan serbuk.
+- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, pin foto, dan serbuk.
 - Garis kontrol 2px `currentColor`.
 - Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
 - Bayangan jatuh hanya untuk `.daftar`, karena melayang di atas buket.
@@ -111,6 +111,7 @@ Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
 |---|---|
 | `Dialog` | Dasar semua dialog: Escape, klik di luar, dan fokus kembali |
 | `Detail`, `Picker`, `Kartu` | Detail bunga, pilihan preset, kartu buket |
+| `Akun` | Kode kebun: membuat, melihat, memasukkan, dan keluar |
 | `Tanya` | Konfirmasi. Fokus awal di "Batal" |
 | Toast lewat `beri()` | Hasil tindakan, dengan tombol pengembali kalau ada yang dihapus |
 | `Gagal` | Simpanan gagal. Menetap sampai berhasil lagi |
@@ -141,6 +142,9 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
+| Belum punya kode kebun | "tersimpan di peramban ini saja" dengan "Simpan permanen" di Kebunku. Tidak pernah memaksa |
+| Tanpa jaringan | "akan dikirim ke kebun permanenmu begitu tersambung". Semua tetap bisa dipakai |
+| Sesi habis | Penjelasan di Kebunku, kebun di perangkat tetap ada |
 | Simpanan rusak | Toast menyebut jumlah yang dilewati, salinan aslinya disimpan |
 | Tanpa WebGL2 | Penjelasan di tempat isi layar; halaman depan tetap tampil tanpa hamparan |
 

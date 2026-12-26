@@ -1,22 +1,32 @@
 <script>
+  import { akun } from '#lib/akun.svelte.js';
   import { kebun } from '#lib/kebun.svelte.js';
   import { phone, sedang } from '#lib/media.js';
+  import Akun from '#lib/komponen/Akun.svelte';
   import BungaTombol from '#lib/komponen/BungaTombol.svelte';
   import Detail from '#lib/komponen/Detail.svelte';
   import Picker from '#lib/komponen/Picker.svelte';
   import Tanya from '#lib/komponen/Tanya.svelte';
 
-  let buka = $state.raw(null), memilih = $state(false), bertanya = $state(false);
+  let buka = $state.raw(null), memilih = $state(false), bertanya = $state(false), kode = $state(null); // kode: null | 'simpan' | 'masuk'
   const fl = $derived(kebun.flowers), k = $derived(phone.current ? 3 : sedang.current ? 4 : 6);
   // Selalu ada minimal satu lubang kosong, dan paling sedikit dua larik.
   const larik = $derived(Array.from({ length: Math.max(2, Math.ceil((fl.length + 1) / k)) }, (_, r) => Array.from({ length: k }, (_, c) => r * k + c)));
+  const tempat = $derived(akun.keadaan === 'kebesaran' ? 'tapi terlalu banyak untuk disimpan permanen. Yang baru hanya ada di peramban ini.' : akun.keadaan === 'tertunda' ? 'dan akan dikirim ke kebun permanenmu begitu tersambung.' : akun.kode ? 'tersimpan permanen.' : 'tersimpan di peramban ini saja.');
   const tercabut = $derived(kebun.bin.reduce((q, b) => q + b.length, 0));
 </script>
 
 <svelte:head><title>Kebunku | Tandurasa</title></svelte:head>
 
 <div class="kepala">
-  <div><h1>Kebunku</h1><p>{fl.length ? fl.length + ' bunga tumbuh di sini, tersimpan di peramban ini saja.' : 'Tanahnya masih kosong. Mulai dengan satu bunga preset, atau foto bunga di dekatmu.'}</p></div>
+  <div><h1>Kebunku</h1>
+    <p>{kebun.nama ? `Halo, ${kebun.nama}. ` : ''}{fl.length ? `${fl.length} bunga tumbuh di sini, ${tempat}` : 'Tanahnya masih kosong. Mulai dengan satu bunga preset, atau foto bunga di dekatmu.'}</p>
+    {#if akun.berakhir}<p>Perangkat ini tidak lagi tersambung ke kebun permanenmu. Masukkan kodemu untuk menyambungkannya.</p>{/if}
+    <div class="simpanan">
+      {#if akun.kode}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>Lihat kode kebun</button>
+      {:else}{#if !akun.berakhir}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>Simpan permanen</button>{/if}<button type="button" class="link" onclick={() => { kode = 'masuk'; }}>Punya kode kebun?</button>{/if}
+    </div>
+  </div>
   <div class="aksi"><button type="button" class="btn" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
 </div>
 <div class="lahan">
@@ -37,6 +47,7 @@
   {#if fl.length}<button type="button" class="link" onclick={() => { bertanya = true; }}>Kosongkan kebun</button>{/if}
 </div>
 
+{#if kode}<Akun masuk={kode === 'masuk'} onclose={() => { kode = null; }} />{/if}
 {#if buka}<Detail f={buka} onclose={() => { buka = null; }} />{/if}
 {#if memilih}<Picker onclose={() => { memilih = false; }} />{/if}
 {#if bertanya}<Tanya judul="Kosongkan kebun?" teks="{fl.length} bunga akan dicabut. Buketmu tidak berubah. Kamu masih bisa menanamnya lagi selama halaman ini terbuka." ya="Kosongkan kebun" onya={() => kebun.kosongkan()} onclose={() => { bertanya = false; }} />{/if}

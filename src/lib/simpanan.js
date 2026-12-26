@@ -27,9 +27,11 @@ function cleanGenome(g) {
   return o;
 }
 
-/** @returns [simpanan bersih, jumlah bunga yang dilewati] */
+const cleanSinkron = s => s && typeof s.id === 'string' && Array.isArray(s.ids) && typeof s.buket === 'string' && typeof s.nama === 'string' ? { id: s.id, ids: s.ids.filter(i => typeof i === 'string'), buket: s.buket, nama: s.nama } : null;
+
+/** `nama` dan `sinkron` (catatan dari sinkron.js) boleh tidak ada di simpanan lama. @returns [simpanan bersih, jumlah bunga yang dilewati] */
 export function cleanState(d) {
-  let lost = 0; const seen = new Set(), out = { flowers: [], bouquet: emptyB() }, b = d.bouquet && typeof d.bouquet === 'object' ? d.bouquet : {}, card = b.card && typeof b.card === 'object' ? b.card : {};
+  let lost = 0; const seen = new Set(), out = { flowers: [], bouquet: emptyB(), nama: str(d.nama, 24).trim(), sinkron: cleanSinkron(d.sinkron) }, b = d.bouquet && typeof d.bouquet === 'object' ? d.bouquet : {}, card = b.card && typeof b.card === 'object' ? b.card : {};
   d.flowers.forEach(f => {
     const g = f && cleanGenome(f.g); if (!g) { lost++; return; }
     const n = { id: /^[\w-]{1,40}$/.test(f.id) && !seen.has(f.id) ? f.id : uid() + seen.size, origin: ORIGIN[f.origin] ? f.origin : 'preset', name: str(f.name, 48).trim() || 'Tanpa nama', slug: species(f.slug) ? f.slug : null, g };

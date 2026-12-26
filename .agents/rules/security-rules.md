@@ -1,11 +1,24 @@
 ---
-description: Aturan keamanan dan privasi Tandurasa - foto pengguna, simpanan browser, HTML mentah, token Trefle, dependensi.
-globs: ["src/lib/simpanan.js", "src/lib/kebun.svelte.js", "src/routes/**", "src/hooks.*", "vite.config.js", "package.json"]
+description: Aturan keamanan dan privasi Tandurasa - kode kebun, server, foto pengguna, simpanan browser, HTML mentah, token Trefle, dependensi.
+globs: ["src/lib/simpanan.js", "src/lib/kebun.svelte.js", "src/routes/**", "src/hooks.*", "src/lib/server/**", "src/lib/akun.svelte.js", "src/lib/sinkron.js", "migrations/**", "cloudflare.config.ts", "vite.config.js", "package.json"]
 ---
 
 # Tandurasa: Security Rules
 
-Belum ada server atau akun. Risikonya ada di foto pengguna, isi `localStorage` yang bisa diubah siapa pun di perangkat itu, dan nama bunga yang bebas diketik.
+Risikonya ada di kode kebun, foto pengguna, isi `localStorage` yang bisa diubah siapa pun di perangkat itu, dan nama bunga yang bebas diketik.
+
+## Kode kebun
+
+- Kode adalah satu-satunya kunci. Server hanya menyimpan hash SHA-256-nya; kode asli hanya ada di cookie dan di tangan pengguna. Hash tanpa garam cukup karena kodenya acak 60 bit, jadi jangan pernah mengizinkan kode buatan pengguna.
+- Cookie sesi `kebun`: `httpOnly`, `sameSite: lax`, `secure` di HTTPS. Jangan menyalin kode ke `localStorage`, URL, atau log.
+- Endpoint yang membuat atau menerima kode memakai `batasi()`.
+
+## Data di server
+
+- Yang disimpan: nama panggilan, bunga, buket, dan tulisan kartu. **Alamat IP dan foto tidak pernah disimpan.** IP hanya lewat sebagai kunci hitungan sementara di `batasi()`.
+- Semua isi dari browser melewati `bacaIsi()`: batas 512 KB, `cleanState()`, dan foto dibuang lagi di server.
+- Isi yang rusak ditolak utuh. Membuang sebagian diam-diam membuat perangkat mengira bunganya dicabut.
+- Kalau yang disimpan bertambah, perbarui kalimat "Yang dikirim ke server" di `Akun.svelte` dan `README.md`.
 
 ## Foto
 
@@ -23,7 +36,7 @@ Belum ada server atau akun. Risikonya ada di foto pengguna, isi `localStorage` y
 
 - `{@html}` hanya untuk konstanta ikon `ALAT` di `buket/+page.svelte`. Nama bunga, teks kartu, dan data tanaman selalu lewat `{…}` biasa.
 
-## Saat Trefle atau akun ditambahkan
+## Saat Trefle ditambahkan
 
 - Token Trefle hanya dibaca di server route lewat env privat, tidak pernah dengan awalan `PUBLIC_`.
 - `.env` tidak di-commit. Sediakan `.env.example` tanpa nilai asli.

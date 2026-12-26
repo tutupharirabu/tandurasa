@@ -17,7 +17,7 @@
   const q = $derived(filt.q.trim().toLowerCase());
   const cocok = f => (filt.o === 'semua' || f.origin === filt.o) && (!q || (f.name + ' ' + (species(f.slug)?.scientific_name ?? '')).toLowerCase().includes(q));
   const petak = $derived([
-    { id: 'aku', name: 'Petakmu', note: 'Semua yang kamu tanam di Kebunku.', fl: kebun.flowers },
+    { id: 'aku', name: kebun.nama ? 'Petak ' + kebun.nama : 'Petakmu', note: 'Semua yang kamu tanam di Kebunku.', fl: kebun.flowers },
     ...USERS.map(u => ({ id: u.id, name: 'Petak ' + u.name, note: u.note[0].toUpperCase() + u.note.slice(1) + '.', fake: true, fl: SHARED.filter(f => f.user === u.id) }))
   ].map((p, i) => ({ ...p, b: BAND[i], s: SOIL[i], fl: p.fl.filter(cocok) })).filter(p => p.fl.length));
 </script>

@@ -7,17 +7,21 @@
     "#lib/*": "./src/lib/*"
   },
   "scripts": {
+    "db": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local -q < /dev/null",
+    "predev": "npm run db",
     "dev": "vite dev",
     "build": "vite build",
+    "prepreview": "npm run db",
     "preview": "vite preview",
     "check": "node scripts/check-design.js && svelte-kit sync && svelte-check --fail-on-warnings",
     "test": "node --test",
     "prepare": "svelte-kit sync || echo ''"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/adapter-cloudflare": "^10.1.0",
     "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "cf": "^1.4.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",

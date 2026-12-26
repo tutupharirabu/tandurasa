@@ -26,7 +26,8 @@
   async function silangkan() {
     batal(); X.kid = null; salah = ''; menyilang = true;
     tunda = setTimeout(async () => {
-      menyilang = false; X.kid = breed(a, b, (Math.random() * 1e9) | 0); X.name = blendName(a.name, b.name); await tick();
+      menyilang = false; if (!a || !b) return; // induknya bisa dicabut dari perangkat lain
+      X.kid = breed(a, b, (Math.random() * 1e9) | 0); X.name = blendName(a.name, b.name); await tick();
       if (!phone.current) { anak.focus({ preventScroll: true }); return; }
       hasil.querySelector('.hidup').focus({ preventScroll: true }); hasil.querySelector('.namai .btn').scrollIntoView({ block: 'end', behavior: gulir() });
     }, calm.matches ? 80 : 1300);

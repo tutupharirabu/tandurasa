@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { HERO } from '#lib/bunga/data.js';
   import { sprite } from '#lib/bunga/flower3d.js';
+  import { akun } from '#lib/akun.svelte.js';
   import { pasangTekstur } from '#lib/gambar.js';
   import { kebun } from '#lib/kebun.svelte.js';
   import { beri } from '#lib/toast.svelte.js';
@@ -12,7 +13,7 @@
   let { children } = $props();
   $effect.pre(() => { document.body.dataset.view = page.url.pathname.slice(1) || 'depan'; });
   pasangTekstur();
-  onMount(() => { if (kebun.notice) beri(kebun.notice); });
+  onMount(() => { if (kebun.notice) beri(kebun.notice); return akun.mulai(); });
 
   const logo = c => { try { c.getContext('2d').drawImage(sprite(HERO, 'head', 72, 72), 0, 0); } catch { /* tanpa WebGL2 */ } };
   const lewati = e => { e.preventDefault(); document.querySelector('#view, #masuk')?.focus(); };

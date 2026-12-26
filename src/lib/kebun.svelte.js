@@ -9,6 +9,9 @@ import { beri, basi } from './toast.svelte.js';
 class Kebun {
   flowers = $state.raw([]);
   bouquet = $state.raw(emptyB());
+  nama = $state('');
+  sinkron = null; // catatan isi terakhir yang sama dengan server, null kalau belum pernah masuk
+  sesudahSimpan = null; // diisi akun.svelte.js
   saveBad = $state(false);
   // Bunga yang dicabut bisa dikembalikan satu per satu selama halaman masih terbuka.
   bin = $state.raw([]);
@@ -21,15 +24,19 @@ class Kebun {
     const keepBroken = () => { try { localStorage.setItem(KEY + '.rusak', raw); } catch { /* salinan ini hanya cadangan */ } };
     try {
       const d = JSON.parse(raw); if (!d || !Array.isArray(d.flowers)) throw 0;
-      const [o, lost] = cleanState(d); this.flowers = o.flowers; this.bouquet = o.bouquet;
-      if (lost) { this.notice = lost + ' bunga di simpananmu rusak dan dilewati. Sisanya aman.'; keepBroken(); }
+      const [o, lost] = cleanState(d); Object.assign(this, o);
+      // Tanpa catatan sinkron, bunga yang rusak di sini diambil lagi dari server, bukan dianggap dicabut.
+      if (lost) { this.sinkron = null; this.notice = lost + ' bunga di simpananmu rusak dan dilewati. Sisanya aman.'; keepBroken(); }
     } catch { this.notice = 'Simpanan kebunmu tidak terbaca, jadi kebun mulai dari kosong.'; keepBroken(); }
   }
   cari(id) { return this.flowers.find(f => f.id === id); }
-  simpan() {
-    try { localStorage.setItem(KEY, JSON.stringify({ flowers: this.flowers, bouquet: this.bouquet })); this.saveBad = false; } catch { this.saveBad = true; }
+  // Catatan sinkron ditulis bersama isinya, supaya dua tab tidak pernah memasangkan catatan baru dengan isi lama.
+  tulis() {
+    const { flowers, bouquet, nama, sinkron } = this;
+    try { localStorage.setItem(KEY, JSON.stringify({ flowers, bouquet, nama, sinkron })); this.saveBad = false; } catch { this.saveBad = true; }
     return !this.saveBad;
   }
+  simpan() { const ok = this.tulis(); this.sesudahSimpan?.(); return ok; }
   tanam(f) {
     const n = { id: uid(), ...f }; this.flowers = [...this.flowers, n]; this.tunas = n.id; const ok = this.simpan();
     // Tanpa gulir otomatis: halaman kebun sendiri yang menggulir ke bunga barunya.

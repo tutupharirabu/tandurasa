@@ -13,7 +13,7 @@
     ...(sp ? [['Suku', sp.family + (sp.family_common_name ? ' (' + sp.family_common_name + ')' : '')], ['Sebaran asal', sp.x_sebaran || 'tidak dicantumkan']] : []),
     ['Asal bunga', { preset: 'Preset, data contoh', foto: u ? 'Foto contoh (pengguna fiktif)' : f.sample ? 'Dari foto contoh' : 'Dari fotomu', silang: 'Persilangan' }[f.origin]],
     ...(f.parents ? [['Induk', f.parents.join(' dan ')]] : []),
-    ['Ditanam oleh', u ? u.name + ' (pengguna contoh)' : 'Kamu'],
+    ['Ditanam oleh', u ? u.name + ' (pengguna contoh)' : kebun.nama || 'Kamu'],
     ...(sp ? [] : [['Kelopak', f.g.n + ', ' + SHAPE_NAME(f.g)], ['Warna utama', colorName(f.g.c[0])]])
   ]);
 </script>

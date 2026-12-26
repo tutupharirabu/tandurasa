@@ -15,9 +15,10 @@ SUNGGUHAN
 - Persilangan: warna, bentuk, jumlah kelopak, pola, dan bagian tengah diwarisi dari induk.
 - Buket: tambah, geser, ubah ukuran, putar, buang, ganti kertas dan tisu, kartu, simpan PNG.
 - Kebun dan buket tetap ada setelah halaman dimuat ulang (localStorage).
+- Kode kebun: kebun, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan. Baru berjalan di komputer ini, belum di-deploy.
 
 SIMULASI
-- Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Tidak ada akun atau server.
+- Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Kebun orang lain belum ditampilkan.
 - Jenis bunga tidak dikenali dari foto. Pengguna memilih bentuk yang paling mirip.
 - Foto tidak diubah menjadi model 3D. Hanya warnanya yang dipakai.
 - Data tanaman adalah 12 contoh lokal di data.js, dengan nama kolom mirip Trefle.

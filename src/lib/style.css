@@ -53,14 +53,16 @@ body[data-view=depan] .nav{display:none}
 .hero{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(4.2rem,9vh,6.2rem) 1.2rem 0;gap:1.05rem;pointer-events:none}
 .hero h1{font-size:clamp(2.9rem,min(6.9vw,10.6vh),7.2rem);line-height:.98;letter-spacing:-.03em}
 .hero h1 span{display:inline-block}
-.hero a{pointer-events:auto}
+.hero :is(form,button){pointer-events:auto}
+.sapa{display:flex;gap:.6rem;width:min(100%,29rem)}.sapa .teks{flex:1;min-width:0;min-height:56px}
+.punya{background:var(--krem);border-radius:var(--r-kecil);padding:.35rem .8rem;margin-top:-.3rem}
 .hero p{max-width:34rem;font-weight:500;font-size:1.0625rem;margin-top:-.2rem}
-.anim .hero>*{animation:naik .5s var(--out) both}.anim .hero p{animation-delay:.12s}.anim .hero .btn{animation-delay:.24s}
+.anim .hero>*{animation:naik .5s var(--out) both}.anim .hero p{animation-delay:.12s}.anim .hero :is(.sapa,.punya){animation-delay:.24s}
 @keyframes naik{from{opacity:0;transform:translateY(14px)}}
 .menyelam .hero{opacity:0;transition:opacity .35s}
 
 /* kerangka halaman */
-main{flex:1;outline:0}
+main,main:focus-visible{flex:1;outline:0}
 .kepala{padding:clamp(1.2rem,3.5vw,3rem) clamp(1rem,3vw,2.5rem) 1.4rem;display:flex;flex-wrap:wrap;gap:1.1rem 2.5rem;align-items:end;justify-content:space-between}
 .kepala h1{font-size:clamp(2.3rem,5vw,4.25rem);letter-spacing:-.025em}
 .kepala p{max-width:38ch;margin-top:.6rem}
@@ -86,6 +88,7 @@ main{flex:1;outline:0}
 .bunga :is(b,small){position:relative;z-index:2}
 .bunga b{font-weight:600;line-height:1.2;margin-top:28px;display:flex;align-items:center;min-height:2.4em}
 .bunga small{font-size:.8125rem;padding-bottom:.85rem;opacity:.92}
+.simpanan{display:flex;flex-wrap:wrap;gap:0 1.2rem}
 .kaki{padding:0 clamp(1rem,3vw,2.5rem) 1rem;display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .gagal{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;padding:.5rem clamp(1rem,3vw,2.5rem);background:var(--tinta);color:var(--krem)}.gagal p{max-width:75ch}
 .kosong{padding:3rem clamp(1rem,3vw,2.5rem) 5rem;max-width:40rem}.kosong h2{font-size:1.9rem;margin-bottom:.6rem}.kosong .aksi{margin-top:1.2rem}
@@ -174,6 +177,7 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .hantu{position:fixed;pointer-events:none;z-index:40;width:150px;height:150px;margin:-75px}
 
 /* dialog */
+#akun{width:min(31rem,calc(100vw - 2rem))}.akun{padding:1.8rem;display:grid;gap:1rem}.akun h2{font-size:1.9rem;padding-right:3rem}.akun .kode{display:block;padding:.9rem 1rem;border-radius:var(--r);background:#fff;border:2px solid var(--tinta);font:700 clamp(1.05rem,4.6vw,1.35rem)/1.3 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.04em;text-align:center;user-select:all}
 #tanya{width:min(27rem,calc(100vw - 2rem))}.tanya{padding:1.8rem;display:grid;gap:.9rem}.tanya h2{font-size:1.8rem}.tanya .aksi{margin-top:.4rem}
 dialog{--ink:var(--tinta);border:0;padding:0;border-radius:var(--r-besar);color:var(--tinta);background:var(--krem);width:min(62rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(20,10,28,.6)}
@@ -213,6 +217,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   body:not([data-view=depan]){padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   #toast{bottom:calc(74px + env(safe-area-inset-bottom))}
   .hero h1 span{display:block}
+  .sapa{flex-direction:column;width:min(100%,19rem)}.sapa .teks{flex:none}
   .petak{grid-template-columns:1fr}.petak header{padding:1.3rem 1rem 0}.baris{padding:1rem 1rem 0;scroll-snap-type:x proximity}.bunga{scroll-snap-align:center}
   .cari{flex:1;min-width:9rem}
   .larik .bunga b,.larik .bunga small{font-size:.875rem}.larik{padding:1.1rem .3rem 0}

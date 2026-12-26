@@ -8,7 +8,7 @@ inclusion: always
 
 | Layar | Rute | Tugas |
 |---|---|---|
-| Depan | `/` | Hamparan bunga dan pintu masuk |
+| Depan | `/` | Hamparan bunga, nama panggilan (opsional), dan pintu masuk kode kebun |
 | Taman bersama | `/taman` | Petak pengguna contoh, saring dan cari |
 | Kebunku | `/kebun` | Bunga milik pengguna: tanam, cabut, kosongkan |
 | Tanam dari foto | `/foto` | Mengambil warna dari foto, lalu memilih bentuk |
@@ -25,6 +25,13 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 
 Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu, `README.md`, dan teks di layar bersamaan.
 
+## Penyimpanan
+
+- **Tanpa kode:** nama, kebun, dan buket hanya di browser itu.
+- **Dengan kode:** disalin ke server dan digabung dengan perangkat lain yang memakai kode sama. Tidak ada email, kata sandi, atau IP.
+  <!-- 2026-12-26: "ip ga usah disimpan tapi simpan session kebunnya di browser masing masing pengguna" -->
+- Keluar mengosongkan perangkat itu, supaya kebun dua orang tidak tercampur.
+
 ## Istilah
 
 | Konsep | Di layar | Di kode |
@@ -35,6 +42,8 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 | Tempat kosong di kebun | Tanam di sini | `.lubang` |
 | Bunga di dalam buket | tangkai | `items` |
 | Hasil silang | anak | `kid` |
+| Rahasia pembuka kebun permanen | kode kebun | `kode`, 12 karakter; di layar `MEKAR-XXXX-XXXX-XXXX` |
+| Isi terakhir yang sama di server dan perangkat | tidak ditampilkan | catatan, `kebun.sinkron` |
 | Mencabut bunga | Cabut | `cabut()`, bisa dikembalikan dari `bin` |
 
 Identifier domain berbahasa Indonesia (`tanam`, `cabut`, `silangkan`). Ikuti itu untuk kode baru.
@@ -55,6 +64,9 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Batas layar 720px dan 900px | `media.js`, dua `@media` di `style.css`; 720 juga di `bunga/field.js` |
 | Warna langit `#CBE7EA` | `--langit` di `style.css`, `theme-color` di `app.html` |
 | Warna daun `#12604A` | `--daun` di `style.css`, latar `poster()` di `bunga/bouquet.js` |
+| ID database lokal | `cloudflare.config.ts`, skrip `db` di `package.json` |
+| Panjang nama panggilan 24 | `src/routes/+page.svelte`, `cleanState()` di `simpanan.js` |
+| Bentuk kode kebun | `sinkron.js`, teks dan placeholder `Akun.svelte`, pesan 400 di `akun.svelte.js` |
 | Panjang teks kartu 24 dan 140 | `Kartu.svelte`, `cleanState()` di `simpanan.js` |
 | Skala bunga 0,6 sampai 1,7 | `aksi()` di `buket/+page.svelte`, `cleanState()` |
 | Nama font | `@font-face` di `style.css`, `poster()`, `Kartu.svelte` |

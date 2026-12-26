@@ -38,7 +38,7 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 
 - Runes saja: `$state`, `$derived`, `$props`. Koleksi yang diganti utuh memakai `$state.raw`.
 - Aturan bisnis dan pemeriksaan data berada di `simpanan.js` atau `bunga/`, bukan di markup.
-- Validasi dilakukan di tepi: isi `localStorage` di `cleanState()`, input foto di `muat()`, form di handler `onsubmit`.
+- Validasi dilakukan di tepi: isi `localStorage` di `cleanState()`, kiriman ke server di `bacaIsi()`, input foto di `muat()`, form di handler `onsubmit`.
 - Tanpa Tailwind, library komponen, library 3D, atau library animasi. Dependensi baru butuh alasan konkret dan persetujuan user.
 - `svelte-ignore` hanya dengan alasan singkat di dalam kurung.
 - Komentar hanya untuk "mengapa" yang tidak terlihat dari kode, dalam bahasa Indonesia.
