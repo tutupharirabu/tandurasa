@@ -2,6 +2,7 @@
  yang disusun scripts/katalog.js. Bentuk 3D di bawah ini pendekatan yang disetel dengan membandingkan fotonya. */
 import FAKTA from './spesies.json' with { type: 'json' };
 import { PRESET, TREFLE_SAMPLE, makeGenome } from './data.js';
+import { bentukMarga, bentukSuku } from './bentuk.js';
 import { rng } from './flower3d.js';
 import { breed, hexLab } from './genes.js';
 
@@ -98,6 +99,12 @@ export const SPESIES = FAKTA.spesies.map(s => ({ ...s, common_name: NAMA[s.slug]
 /** Semua jenis yang datanya dikenal: 12 preset dan katalog persilangan. */
 export const JENIS = new Map([...TREFLE_SAMPLE.data.map(d => ({ ...d, ...FAKTA.preset[d.slug] })), ...SPESIES].map(s => [s.slug, s]));
 
+/** Bentuk 3D untuk jenis apa pun: jenisnya sendiri kalau ada di katalog, kalau tidak kerabat semarga, lalu sesuku. @returns genom atau undefined */
+export function bentukMirip({ gbif, genus, family }) {
+  const semua = [...JENIS.values()], g = s => s && (PRESET[s.slug] ?? s.g);
+  return g(semua.find(s => s.gbif === gbif)) ?? g(semua.find(s => s.genus === genus)) ?? bentukMarga(genus) ?? bentukSuku(family) ?? g(semua.find(s => s.family === family));
+}
+
 /* ---------- kelangkaan: jumlah catatan temuan di GBIF, bukan status kepunahan ---------- */
 const TINGKAT = [[10000, 'Umum', 1], [1000, 'Jarang', .6], [100, 'Langka', .35], [0, 'Sangat langka', .15]];
 const tingkat = s => TINGKAT.find(([min]) => s.catatan >= min);
@@ -111,7 +118,7 @@ function jarak(a, b) {
 }
 /** Delapan spesies termirip, dengan marga dan suku induk didahulukan, lalu diundi: makin langka makin kecil peluangnya. */
 export function silang(A, B, seed) {
-  const { g, traits } = breed(A, B, seed), induk = [A, B].map(f => JENIS.get(f.slug)).filter(Boolean);
+  const { g, traits } = breed(A, B, seed), induk = [A, B].map(f => JENIS.get(f.slug) ?? f.jenis).filter(Boolean);
   const kerabat = s => induk.some(i => i.genus === s.genus) ? .55 : induk.some(i => i.family === s.family) ? .35 : 0;
   const calon = SPESIES.filter(s => s.slug !== A.slug && s.slug !== B.slug).map(s => ({ s, d: jarak(g, s.g) - kerabat(s) })).sort((p, q) => p.d - q.d).slice(0, CALON);
   const bobot = calon.map(c => tingkat(c.s)[2] * Math.exp((calon[0].d - c.d) * 2)), R = rng(seed + 1);

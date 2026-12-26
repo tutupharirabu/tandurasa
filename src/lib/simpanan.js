@@ -8,8 +8,10 @@ export const KEY = 'tandurasa.v1', KEY_LAMA = 'sekebun.v1', MAX = 24;
 const ASAL = ['preset', 'foto', 'silang'];
 export const emptyB = () => ({ items: [], paper: 0, tissue: 0, card: { to: '', from: '', msg: '' } });
 export const species = slug => JENIS.get(slug);
-/** Label di bawah nama bunga. Bunga dari foto tidak diketahui jenisnya, dan silangan lama memang rekaan. */
-export const tingkat = f => { const s = species(f.slug); return s ? kelangkaan(s) : f.origin === 'silang' ? 'Rekaan' : 'Belum dikenali'; };
+/** Jenis sebuah bunga: dari katalog lewat `slug`, atau `jenis` hasil pengenalan foto untuk yang di luar katalog. */
+export const jenisnya = f => species(f.slug) ?? f.jenis;
+/** Label di bawah nama bunga. Bunga dari foto bisa saja belum dikenali, dan silangan lama memang rekaan. */
+export const tingkat = f => { const s = jenisnya(f); return s ? kelangkaan(s) : f.origin === 'silang' ? 'Rekaan' : 'Belum dikenali'; };
 export const uid = () => 'f' + Date.now().toString(36) + (Math.random() * 1e4 | 0).toString(36);
 export const presetFlower = slug => ({ origin: 'preset', name: species(slug).common_name, slug, g: PRESET[slug] });
 
@@ -25,10 +27,16 @@ function cleanGenome(g) {
   if (!hexes(o.cc, 2)) o.cc = base.cc;
   if (!hexes(o.leaf, 2)) o.leaf = base.leaf;
   if (!(o.pat in PAT_NAME)) o.pat = 'plain';
-  if (!['throat', 'column', 'lip', 'disc', 'ring'].includes(o.ctr)) o.ctr = 'throat';
-  o.n = Math.round(num(o.n, 3, 40, 5)); o.layers = Math.round(num(o.layers, 1, 8, 1));
+  if (!['throat', 'column', 'lip', 'disc', 'ring', 'spadix', 'corong'].includes(o.ctr)) o.ctr = 'throat';
+  o.n = Math.round(num(o.n, 1, 40, 5)); o.layers = Math.round(num(o.layers, 1, 8, 1));
   return o;
 }
+
+// Dua kata nama ilmiah, boleh dengan varietas. Ketat karena nama ini tampil ke orang lain di Taman bersama.
+const ILMIAH = /^(× ?)?[A-Z][a-zë-]{1,30} (× ?)?[a-zë-]{2,40}( (var|subsp|f)\. [a-zë-]{2,40})?$/, utuh = v => Number.isSafeInteger(v) && v >= 0;
+/** @returns jenis di luar katalog yang datanya lengkap, atau null */
+export const cleanJenis = j => j && ILMIAH.test(j.scientific_name) && /^[A-Z][a-z]{3,30}$/.test(j.family) && utuh(j.gbif) && utuh(j.catatan)
+  ? { scientific_name: j.scientific_name, author: str(j.author, 80), genus: j.scientific_name.replace(/^× ?/, '').split(' ')[0], family: j.family, gbif: j.gbif, catatan: j.catatan } : null;
 
 const cleanSinkron = s => s && typeof s.id === 'string' && Array.isArray(s.ids) && typeof s.buket === 'string' && typeof s.nama === 'string' ? { id: s.id, ids: s.ids.filter(i => typeof i === 'string'), buket: s.buket, nama: s.nama } : null;
 
@@ -41,6 +49,7 @@ export function cleanState(d) {
     if (Array.isArray(f.parents)) n.parents = f.parents.slice(0, 2).map(q => str(q, 48));
     if (/^data:image\//.test(f.thumb)) n.thumb = f.thumb;
     if (f.sample === true) n.sample = true;
+    const j = n.origin === 'foto' && !n.slug && cleanJenis(f.jenis); if (j) n.jenis = j;
     seen.add(n.id); out.flowers.push(n);
   });
   (Array.isArray(b.items) ? b.items : []).slice(0, MAX).forEach(i => {

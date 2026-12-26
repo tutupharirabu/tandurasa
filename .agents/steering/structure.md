@@ -16,6 +16,7 @@ inclusion: always
 | Masuk, keluar, dan sinkronisasi | `src/lib/akun.svelte.js` |
 | Bentuk kode kebun dan penggabungan, tanpa DOM dan jaringan | `src/lib/sinkron.js` |
 | Yang boleh dilihat orang lain dari sebuah kebun, tanpa DOM dan jaringan | `src/lib/taman.js` |
+| Pengenalan bunga dari foto | `src/lib/kenali.js` memilih jawaban yang layak ditawarkan; `src/lib/server/kenali.js` memanggil Pl@ntNet dan GBIF, dari `src/routes/api/kenali/` |
 | Akses database dan cookie sesi | `src/lib/server/kebun.js`, dipanggil `src/routes/api/` |
 | Skema database | File baru bernomor di `migrations/`. Jangan mengubah yang lama |
 | Bentuk data tersimpan dan pemeriksaannya | `src/lib/simpanan.js`, tanpa DOM supaya bisa diuji di Node |
@@ -35,7 +36,7 @@ inclusion: always
 
 `routes` dan `komponen` → `ilustrasi/` → `bunga/`. `ilustrasi/` JavaScript biasa tanpa Svelte dan tanpa DOM.
 
-`bunga/` tidak mengimpor Svelte, state, atau komponen. Di dalamnya: `flower3d.js` paling dasar, lalu `genes.js` dan `data.js`, lalu `spesies.js`, `bouquet.js`, dan `field.js`.
+`bunga/` tidak mengimpor Svelte, state, atau komponen. Di dalamnya: `flower3d.js` paling dasar, lalu `genes.js` dan `data.js`, lalu `bentuk.js`, lalu `spesies.js`, `bouquet.js`, dan `field.js`.
 
 ## Mesin bunga
 
@@ -44,10 +45,13 @@ inclusion: always
 | `flower3d.js` | Genom menjadi mesh dan gambar. `sprite()` untuk gambar diam (disimpan di cache), `render()` untuk yang bergerak |
 | `genes.js` | Warna dari foto (`analyze`), pewarisan sifat (`breed`) |
 | `spesies.js` | Bentuk 3D 65 spesies asli, kelangkaan, dan `silang()` yang mencocokkan hasil `breed` ke salah satunya. Faktanya di `spesies.json`, buatan `scripts/katalog.js` |
+| `bentuk.js` | 52 bentuk untuk jenis di luar katalog, dan petanya menurut marga lalu suku. `PILIHAN` adalah yang tampil di layar foto |
 | `bouquet.js` | Menggambar buket, batas posisi, deteksi sentuhan, dan `poster()` untuk PNG |
 | `field.js` | Hamparan bunga halaman depan. Menoleh ke kursor, atau ke kemiringan HP begitu sensornya mengirim data |
 | `data.js` | 12 preset, pengguna fiktif, `makeGenome()` |
 
+- Bunga majemuk memakai `susun` di genomnya: 1 tandan, 2 bola atau payung, 3 berseling. `letak()` menaruh `m` kuntum, dan genom yang sama menggambar tiap kuntumnya. Tanpa `susun`, bunganya tunggal seperti semula.
+- Menambah bentuk: satu baris di `BENTUK_LAIN`, lalu marga atau sukunya di peta. Lihat hasilnya di ketiga mode (`plant`, `head`, `live`), karena bingkainya dihitung `reach()`.
 - Semua gambar bunga memakai satu konteks WebGL (`getStudio()`), ditambah satu untuk hamparan depan. Jangan membuat konteks per komponen: browser membatasi jumlahnya.
 - `Painter` melempar `Error('no-webgl2')`. Pesan itu diteruskan `handleError` di `hooks.client.js` ke `<svelte:boundary>` di `(layar)/+layout.svelte`.
 
@@ -92,7 +96,7 @@ Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak:
 Kolom `kebun.petak` berisi salinan umum buatan `petakUmum()`, atau `NULL` kalau pemiliknya tidak menampilkan kebun. Disusun ulang setiap kali kebunnya tersimpan, dan `GET /api/taman` hanya membaca kolom itu, tidak pernah `isi`. Isinya 10 kebun sekali minta (`?lewati=10` untuk berikutnya, paling jauh 50), karena setiap bunga memegang kanvas sendiri.
 
 - Menambah yang bisa dilihat orang lain berarti mengubah `petakUmum()`, kalimat di `Akun.svelte`, dan `README.md` bersamaan.
-- Bunga berjenis dikirim sebagai `slug` saja, dan genomnya diambil dari katalog di browser pengunjung. Bunga dari foto membawa genom yang angkanya sudah dibatasi.
+- Preset dan hasil silang dikirim sebagai `slug` saja, dan genomnya diambil dari katalog di browser pengunjung. Bunga dari foto selalu membawa genomnya, yang angkanya sudah dibatasi, supaya warna fotonya tidak hilang walau jenisnya dikenal.
 - Salinan lama tidak ikut berubah saat aturan `taman.js` berubah, sampai pemiliknya menyimpan lagi.
 
 ## Canvas di Svelte

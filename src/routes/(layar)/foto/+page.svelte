@@ -1,21 +1,39 @@
 <script module>
   import { PRESET } from '#lib/bunga/data.js';
   import * as G from '#lib/bunga/genes.js';
+  import { BENTUK_LAIN, PILIHAN } from '#lib/bunga/bentuk.js';
+  import { bentukMirip } from '#lib/bunga/spesies.js';
+  import { species } from '#lib/simpanan.js';
 
-  const FORMS = [['hibiscus-rosa-sinensis', 'Lebar bergelombang'], ['cosmos-sulphureus', 'Kenikir'], ['catharanthus-roseus', 'Datar'], ['plumeria-rubra', 'Memuntir'], ['helianthus-annuus', 'Matahari'], ['dahlia-pinnata', 'Berlapis'], ['rosa-chinensis', 'Mawar'], ['tulipa-gesneriana', 'Cawan'], ['phalaenopsis-amabilis', 'Anggrek']];
+  const FORMS = [['hibiscus-rosa-sinensis', 'Lebar bergelombang'], ['cosmos-sulphureus', 'Kenikir'], ['catharanthus-roseus', 'Datar'], ['plumeria-rubra', 'Memuntir'], ['helianthus-annuus', 'Matahari'], ['dahlia-pinnata', 'Berlapis'], ['rosa-chinensis', 'Mawar'], ['tulipa-gesneriana', 'Cawan'], ['phalaenopsis-amabilis', 'Anggrek']].map(([s, l]) => [PRESET[s], l]).concat(PILIHAN.map(([k, l]) => [BENTUK_LAIN[k], l]));
+
+  const ilmiah = c => (species(c.slug) ?? c.jenis).scientific_name, sebutan = c => c.nama ?? species(c.slug).common_name;
 
   class Foto {
-    form = $state(FORMS[0][0]);
-    n = $state(PRESET[FORMS[0][0]].n);
+    dasar = $state.raw(FORMS[0][0]); // genom yang diwarnai
+    milik = $state.raw(null);        // bentuk jenis yang dikenali, kalau tidak ada di FORMS
+    n = $state(FORMS[0][0].n);
     name = $state('');
     an = $state.raw(null);   // hasil analisis yang dipakai
     auto = $state.raw(null); // hasil analisis awal, sumber pilihan warna
     pin = $state.raw(null);
     sw = $state(null);
+    kenal = $state('');       // '' | 'cari' | pesan gagal
+    hasil = $state.raw(null); // { calon, yakin } dari /api/kenali
+    calon = $state.raw(null); // calon yang dipilih
+    #nama = '';               // nama yang terisi otomatis, boleh diganti calon berikutnya
     constructor(img, url, thumb, sample) { Object.assign(this, { img, url, thumb, sample }); }
     genom() {
-      const b = PRESET[this.form], a = this.an, c2 = a.core;
-      return { ...b, n: this.n, wid: Math.max(.12, Math.min(.56, b.wid * Math.pow(b.n / this.n, .75))), c: [a.petal, a.tip, a.eye], pat: a.hasEye ? 'eye' : b.pat === 'spot' ? 'spot' : 'vein', eye: a.hasEye ? .3 : b.eye, cc: [c2, G.shift(c2, .16, 1.1)], seed: 200 + a.seed };
+      const b = this.dasar, a = this.an, c2 = a.core;
+      const g = { ...b, n: this.n, wid: Math.max(Math.min(.12, b.wid), Math.min(Math.max(.56, b.wid), b.wid * Math.pow(b.n / this.n, .75))), seed: 200 + a.seed };
+      // Yang difoto satu rangkaian penuh atau satu seludang, jadi tengah foto bukan tengah kuntumnya: hanya warna kelopaknya yang bisa dipercaya.
+      if (b.susun || b.n === 1) return { ...g, c: [a.petal, b.pat === 'edge' ? b.c[1] : G.shift(a.petal, .05, .8), b.pat === 'eye' ? b.c[2] : G.shift(a.petal, -.2, 1)] };
+      return { ...g, c: [a.petal, a.tip, a.eye], pat: a.hasEye ? 'eye' : b.pat === 'spot' ? 'spot' : 'vein', eye: a.hasEye ? .3 : b.eye, cc: [c2, G.shift(c2, .16, 1.1)] };
+    }
+    bentuk(g) { this.dasar = g; this.n = Math.min(24, g.n); }
+    pakai(c) {
+      const s = c && (species(c.slug) ?? c.jenis), g = s && bentukMirip(s); this.calon = c; this.milik = g && !FORMS.some(([q]) => q === g) ? g : null; if (g) this.bentuk(g);
+      if (this.name === this.#nama) this.name = this.#nama = c ? sebutan(c).slice(0, 32) : '';
     }
   }
   // Foto yang sedang dikerjakan bertahan saat pindah layar.
@@ -30,11 +48,12 @@
   import { calm, phone } from '#lib/media.js';
   import Hidup from '#lib/komponen/Hidup.svelte';
   import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
+  import Lencana from '#lib/komponen/Lencana.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
 
   const sentuh = matchMedia('(pointer:coarse)').matches;
   let err = $state(''), salah = $state(''), seret = $state(false);
-  let berkas = $state(), kamera = $state(), pilih = $state(), nama = $state(), panel = $state();
+  let berkas = $state(), kamera = $state(), pilih = $state(), nama = $state(), panel = $state(), jawaban = $state();
   let ditanam = false;
   onDestroy(() => { job++; if (P && (!P.an || ditanam)) P = null; });
 
@@ -45,7 +64,7 @@
     im.onerror = () => { fin?.(); if (my !== job) return; P = null; err = 'Format foto ini tidak bisa dibaca. Coba JPG atau PNG.'; };
     im.onload = () => {
       if (my !== job) { fin?.(); return; }
-      const w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 900 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, w * k | 0); c.height = Math.max(1, h * k | 0); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); fin?.();
+      const w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 1280 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.max(1, w * k | 0); c.height = Math.max(1, h * k | 0); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); fin?.();
       const s = Math.min(c.width, c.height), th = document.createElement('canvas'); th.width = th.height = 176; th.getContext('2d').drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, 176, 176);
       const me = P = new Foto(c, c.toDataURL('image/jpeg', .85), th.toDataURL('image/jpeg', .72), sample); err = '';
       setTimeout(async () => {
@@ -59,17 +78,26 @@
     P.pin = [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; P.sw = null; P.an = G.analyze(P.img, G.pixelLab(P.img, x / m + .5, y / m + .5), true);
   }
   function pakaiWarna(i) { P.sw = i; P.pin = null; P.an = G.analyze(P.img, P.auto.labs[i]); }
+  // Yang dikirim gambar ulangan dari canvas, jadi lokasi dan data kamera di berkas aslinya tidak ikut.
+  async function kenali() {
+    const me = P; if (me.kenal === 'cari') return; me.kenal = 'cari';
+    try {
+      const body = await new Promise(r => me.img.toBlob(r, 'image/jpeg', .9)), r = await fetch('/api/kenali', { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body, signal: AbortSignal.timeout(65000) }); if (!r.ok) throw r.status;
+      me.hasil = await r.json(); me.kenal = ''; if (me.hasil.yakin) me.pakai(me.hasil.calon[0]);
+    } catch (e) { me.kenal = e === 429 ? 'Terlalu sering mencoba. Tunggu satu menit, lalu coba lagi.' : e === 503 ? 'Jatah pengenalan hari ini sudah habis. Kamu tetap bisa menanamnya sekarang.' : 'Bunganya belum bisa dikenali karena layanannya tidak menjawab. Coba lagi, atau langsung tanam.'; return; }
+    await tick(); if (P === me) jawaban?.focus({ preventScroll: true });
+  }
   async function ganti() { job++; P = null; err = salah = ''; await tick(); pilih.focus(); }
-  const setN = n => { P.n = Math.max(3, Math.min(24, n)); };
+  const setN = n => { P.n = Math.max(Math.min(3, P.dasar.n), Math.min(24, n)); };
   function tanam(e) {
     e.preventDefault(); const name = P.name.trim(); if (!name) { salah = 'Beri nama dulu supaya bisa ditanam.'; nama.focus(); return; }
-    const f = { origin: 'foto', name, slug: null, g: P.genom(), thumb: P.thumb }; if (P.sample) f.sample = true; ditanam = true; kebun.tanam(f);
+    const f = { origin: 'foto', name, slug: P.calon?.slug ?? null, g: P.genom(), thumb: P.thumb }; if (P.calon?.jenis) f.jenis = P.calon.jenis; if (P.sample) f.sample = true; ditanam = true; kebun.tanam(f);
   }
 </script>
 
 <svelte:head><title>Tanam dari foto | Tandurasa</title></svelte:head>
 
-<div class="kepala"><div><h1>Tanam dari foto</h1><p>Pilih foto satu bunga dari dekat. Warnanya kami ambil untuk bunga 3D-mu, dan fotonya tidak diunggah.</p></div></div>
+<div class="kepala"><div><h1>Tanam dari foto</h1><p>Pilih foto satu bunga dari dekat. Fotonya tetap di perangkatmu, kecuali kamu minta dikenali.</p></div></div>
 <div class={['dua', { tunggal: !P }]} style:--ar={P ? (P.img.width / P.img.height).toFixed(4) : undefined}>
   <div>
     <!-- svelte-ignore a11y_no_static_element_interactions (seret hanya pelengkap tombol Pilih foto) -->
@@ -105,7 +133,27 @@
   {#if P}<div class="kolom" id="panel" bind:this={panel}>
     {#if P.an}
       <!-- Kelopak terang butuh latar gelap supaya warnanya terbaca. -->
-      <Hidup g={P.genom()} label="Pratinjau bunga 3D" gelap={G.hexLab(P.an.petal)[0] > .78} bentuk={P.form} />
+      <Hidup g={P.genom()} label="Pratinjau bunga 3D" gelap={G.hexLab(P.an.petal)[0] > .78} bentuk={P.dasar} />
+      {#if P.hasil}
+        <div tabindex="-1" bind:this={jawaban} role="group" aria-labelledby="ljenis">
+          {#if P.hasil.calon.length}
+            <p class="label" id="ljenis">{P.hasil.yakin ? 'Sepertinya ini' : 'Mungkin salah satu dari ini'}</p>
+            <div class="calon">
+              {#each P.hasil.calon as c (c.slug ?? c.jenis.gbif)}<button type="button" aria-pressed={P.calon === c} onclick={() => P.pakai(c)}><b>{sebutan(c)}</b>{#if sebutan(c) !== ilmiah(c)}<em>{ilmiah(c)}</em>{/if}<Lencana f={c} /></button>{/each}
+              <button type="button" aria-pressed={!P.calon} onclick={() => P.pakai(null)}><b>Tidak yakin</b><span>Tanam tanpa jenis</span></button>
+            </div>
+            <p class="catat">Dikenali oleh <a href="https://plantnet.org/" target="_blank" rel="noreferrer">Pl@ntNet</a>, dan bisa saja keliru.</p>
+          {:else}
+            <p id="ljenis">Bunga ini belum bisa dikenali. Coba foto yang lebih dekat dan terang, atau langsung tanam.</p>
+          {/if}
+        </div>
+      {:else}
+        <div class="minta">
+          <button type="button" class="btn alt" aria-disabled={P.kenal === 'cari'} aria-describedby="kirim" onclick={kenali}>{P.kenal === 'cari' ? 'Mengenali…' : 'Kenali bunga ini'}</button>
+          <p class="catat" id="kirim" role="status">{P.kenal === 'cari' ? 'Biasanya beberapa detik, kadang sampai setengah menit.' : 'Fotonya dikirim ke Pl@ntNet untuk dikenali, dan tidak disimpan.'}</p>
+          <p class="salah" role="alert">{P.kenal === 'cari' ? '' : P.kenal}</p>
+        </div>
+      {/if}
       <form novalidate class="kolom" onsubmit={tanam}>
         <div>
           <label class="label" for="nama">Nama bunga</label>
@@ -116,7 +164,7 @@
       <h2 class="sesuai">Sesuaikan bentuk (opsional)</h2>
       <fieldset>
         <legend>Bentuk yang paling mirip</legend>
-        <div class="bentuk">{#each FORMS as [s, l] (s)}<button type="button" aria-label={l} title={l} aria-pressed={s === P.form} onclick={() => { P.form = s; setN(PRESET[s].n); }}><Sprite g={PRESET[s]} mode="head" w={132} /></button>{/each}</div>
+        <div class="bentuk">{#each P.milik ? [[P.milik, 'Bentuk jenis ini'], ...FORMS] : FORMS as [g, l] (g)}<button type="button" aria-label={l} title={l} aria-pressed={g === P.dasar} onclick={() => P.bentuk(g)}><Sprite {g} mode="head" w={132} /></button>{/each}</div>
       </fieldset>
       <div>
         <span class="label" id="lk">Jumlah kelopak</span>

@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+import { BENTUK_LAIN } from './bentuk.js';
 import { PRESET } from './data.js';
-import { SPESIES, JENIS, kelangkaan, silang } from './spesies.js';
+import { breed } from './genes.js';
+import { SPESIES, JENIS, bentukMirip, kelangkaan, silang } from './spesies.js';
 import { cleanState } from '../simpanan.js';
 
 const preset = slug => ({ slug, g: PRESET[slug] });
@@ -41,4 +43,22 @@ test('spesies yang makin langka makin jarang muncul', () => {
 
 test('bunga tanpa jenis (dari foto atau silangan lama) tetap bisa disilangkan, dan semua spesies bisa muncul', () => {
   for (const s of SPESIES) assert.ok(undi({ slug: null, g: s.g }, { slug: null, g: s.g }).includes(s), s.slug + ' tidak pernah muncul');
+});
+
+test('setiap bentuk di luar katalog bisa jadi induk', () => {
+  for (const [k, g] of Object.entries(BENTUK_LAIN)) for (const B of [preset('rosa-chinensis'), { slug: null, g: BENTUK_LAIN.anturium }]) {
+    const anak = breed({ slug: null, g }, B, 7).g;
+    for (const [sifat, v] of Object.entries(anak)) if (typeof v === 'number') assert.ok(Number.isFinite(v), k + ' ' + sifat);
+    assert.ok(SPESIES.includes(silang({ slug: null, g }, B, 7).sp), k);
+  }
+});
+
+test('bentuk jenis di luar katalog diambil dari kerabatnya', () => {
+  assert.equal(bentukMirip({ gbif: 3152559 }), PRESET['hibiscus-rosa-sinensis']);
+  assert.equal(bentukMirip({ gbif: 1, genus: 'Tulipa', family: 'Liliaceae' }), PRESET['tulipa-gesneriana']);
+  assert.ok(bentukMirip({ gbif: 1, genus: 'Abutilon', family: 'Malvaceae' }));
+  assert.equal(bentukMirip({ gbif: 1, genus: 'Bougainvillea', family: 'Nyctaginaceae' }), BENTUK_LAIN.bugenvil);
+  // marga lebih menentukan daripada suku: putri malu tidak mirip bunga telang
+  assert.equal(bentukMirip({ gbif: 1, genus: 'Mimosa', family: 'Fabaceae' }), BENTUK_LAIN.putrimalu);
+  assert.equal(bentukMirip({ gbif: 1, genus: 'Entah', family: 'Entahaceae' }), undefined);
 });

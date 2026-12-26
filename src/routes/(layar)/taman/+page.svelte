@@ -18,7 +18,7 @@
   import kaca from '#lib/ilustrasi/kaca.js';
   import { kebun } from '#lib/kebun.svelte.js';
   import { luncur } from '#lib/luncur.js';
-  import { species, tingkat } from '#lib/simpanan.js';
+  import { jenisnya, tingkat } from '#lib/simpanan.js';
   import { bacaPetak } from '#lib/taman.js';
   import Akun from '#lib/komponen/Akun.svelte';
   import BungaTombol from '#lib/komponen/BungaTombol.svelte';
@@ -42,7 +42,7 @@
   }
 
   const q = $derived(filt.q.trim().toLowerCase());
-  const cocok = f => (filt.o === 'Semua' || tingkat(f) === filt.o) && (!q || (f.name + ' ' + (species(f.slug)?.scientific_name ?? '')).toLowerCase().includes(q));
+  const cocok = f => (filt.o === 'Semua' || tingkat(f) === filt.o) && (!q || (f.name + ' ' + (jenisnya(f)?.scientific_name ?? '')).toLowerCase().includes(q));
   const memuat = $derived(!tetangga && !gagal), lain = $derived((tetangga ?? []).filter(p => p.id !== kebun.sinkron?.id));
   const petak = $derived([
     { id: 'aku', name: kebun.nama ? 'Petak ' + kebun.nama : 'Petakmu', aku: true, fl: kebun.flowers },

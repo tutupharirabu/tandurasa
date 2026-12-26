@@ -1,8 +1,9 @@
 /* Salinan umum sebuah kebun untuk Taman bersama. Tanpa DOM dan tanpa jaringan, dipakai peramban dan server.
    Hanya yang disebut di sini yang bisa dilihat orang lain: nama bunga buatan pengguna, nama induk, buket, dan kartu tidak ikut. */
 import { PRESET } from './bunga/data.js';
+import { BENTUK_LAIN } from './bunga/bentuk.js';
 import { SPESIES } from './bunga/spesies.js';
-import { species } from './simpanan.js';
+import { jenisnya, species } from './simpanan.js';
 
 export const BUNGA_UMUM = 12;
 
@@ -22,19 +23,24 @@ export const judulPetak = nama => nama ? 'Petak ' + nama : 'Petak tetangga';
 
 /* ---------- genom: digambar di peramban orang lain ---------- */
 // Jumlah titik di mesh ikut angka genom, jadi angka liar bisa membuat peramban pengunjung macet. Batasnya rentang bunga yang kita buat sendiri.
-const RENTANG = { n: [3, 24], seed: [0, 1e9] };
-for (const g of [...Object.values(PRESET), ...SPESIES.map(s => s.g)]) for (const [k, v] of Object.entries(g)) if (typeof v === 'number' && k !== 'n' && k !== 'seed') { const r = RENTANG[k] ??= [v, v]; r[0] = Math.min(r[0], v); r[1] = Math.max(r[1], v); }
+const RENTANG = { n: [1, 24], seed: [0, 1e9] };
+for (const g of [...Object.values(PRESET), ...SPESIES.map(s => s.g), ...Object.values(BENTUK_LAIN)]) for (const [k, v] of Object.entries(g)) if (typeof v === 'number' && k !== 'n' && k !== 'seed') { const r = RENTANG[k] ??= [v, v]; r[0] = Math.min(r[0], v); r[1] = Math.max(r[1], v); }
 const jinak = g => Object.fromEntries(Object.entries(g).flatMap(([k, v]) => typeof v !== 'number' ? [[k, v]] : RENTANG[k] ? [[k, Math.max(RENTANG[k][0], Math.min(RENTANG[k][1], v))]] : []));
 
 /** @param isi hasil cleanState() @returns yang disimpan server untuk umum */
 export const petakUmum = ({ nama, flowers }) => ({
-  nama: namaUmum(nama), bunga: flowers.slice(-BUNGA_UMUM).map(f => species(f.slug) ? { slug: f.slug } : { o: f.origin === 'silang' ? 'silang' : 'foto', g: jinak(f.g) })
+  nama: namaUmum(nama), bunga: flowers.slice(-BUNGA_UMUM).map(f => {
+    if (species(f.slug) && f.origin !== 'foto') return { slug: f.slug };
+    // Bunga dari foto membawa warnanya sendiri, jadi genomnya ikut walau jenisnya dikenal.
+    const { author, ...jenis } = f.jenis ?? {};
+    return { o: f.origin === 'silang' ? 'silang' : 'foto', g: jinak(f.g), ...(f.slug ? { slug: f.slug } : jenis.gbif !== undefined && namaUmum(jenis.scientific_name) && { jenis }) };
+  })
 });
 /** Kebalikannya, di peramban pengunjung. Jenis yang belum dikenal versi ini dilewati. */
 export function bacaPetak({ id, nama, bunga }) {
   const milik = { user: id, oleh: nama || 'tetanggamu' };
-  return { id, name: judulPetak(nama), fl: bunga.flatMap(({ slug, o, g }, i) => {
-    if (!slug) return { id: id + i, ...milik, origin: o, slug: null, name: o === 'foto' ? 'Bunga dari foto' : 'Bunga silangan', g };
+  return { id, name: judulPetak(nama), fl: bunga.flatMap(({ slug, jenis, o, g }, i) => {
+    if (o) { const s = jenisnya({ slug, jenis }); return { id: id + i, ...milik, origin: o, slug: species(slug) ? slug : null, ...(jenis && { jenis }), name: s ? s.common_name ?? s.scientific_name : o === 'foto' ? 'Bunga dari foto' : 'Bunga silangan', g }; }
     const s = species(slug), p = PRESET[slug]; return s ? { id: id + i, ...milik, origin: p ? 'preset' : 'silang', slug, name: s.common_name, g: p ?? s.g } : [];
   }) };
 }

@@ -20,6 +20,8 @@ Gratis, langsung di browser, tanpa daftar akun.
 
 Lihat bunga cantik di jalan pulang? Foto saja. Tandurasa mengambil warnanya, kamu memilih bentuk yang paling mirip, dan bunganya tumbuh jadi bunga 3D bergores krayon yang bisa kamu putar.
 
+Penasaran itu bunga apa? Tekan "Kenali bunga ini" untuk mendapat nama ilmiah dan tingkat kelangkaannya. Warnanya tetap dari fotomu, jadi mawarmu tidak sama dengan mawar orang lain.
+
 Belum punya foto? Mulai dari 12 bunga yang sudah siap ditanam, dari kembang sepatu sampai anggrek bulan.
 
 ## Silangkan dua bunga, tunggu kejutannya
@@ -42,7 +44,7 @@ Ambil bunga dari kebunmu, geser sampai pas, pilih kertas dan tisunya, lalu tulis
 
 ## Kebunmu tetap milikmu
 
-- **Fotomu tidak pernah dikirim.** Semuanya diproses di perangkatmu.
+- **Fotomu tetap di perangkatmu.** Kecuali kamu menekan "Kenali bunga ini": saat itu fotonya dikirim ke [Pl@ntNet](https://plantnet.org/) untuk dikenali, dan tidak disimpan.
 - **Tidak perlu email atau kata sandi.** Kebunmu tersimpan di browser.
 - **Mau dibuka di HP juga?** Buat kode kebun, lalu masukkan kodenya di perangkat lain. Nama panggilan, bunga, dan buketmu beserta tulisan kartunya ikut tersimpan di server. Foto dan alamat IP-mu tidak.
 - **Kebunmu tertutup sampai kamu membukanya.** Kalau mau, tampilkan di Taman bersama: orang lain melihat nama panggilan dan 12 bunga terbarumu, tanpa buket dan kartunya. Bisa disembunyikan lagi kapan saja.
@@ -55,4 +57,4 @@ Ambil bunga dari kebunmu, geser sampai pas, pilih kertas dan tisunya, lalu tulis
 
 ---
 
-<sub>Data spesies dari [Trefle.io](https://trefle.io/) (CC BY 4.0) dan [GBIF](https://www.gbif.org/). Foto spesies dari kontributor Pl@ntNet (CC BY-SA, diperkecil); nama pemotret tercantum di [spesies.json](src/lib/bunga/spesies.json).</sub>
+<sub>Pengenalan foto oleh [Pl@ntNet](https://my.plantnet.org/), dan bisa saja keliru. Data spesies dari [Trefle.io](https://trefle.io/) (CC BY 4.0) dan [GBIF](https://www.gbif.org/). Foto spesies dari kontributor Pl@ntNet (CC BY-SA, diperkecil); nama pemotret tercantum di [spesies.json](src/lib/bunga/spesies.json).</sub>

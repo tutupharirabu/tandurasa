@@ -31,6 +31,13 @@ test('label kelangkaan ada untuk semua preset, dan jujur untuk bunga tanpa jenis
   assert.equal(tingkat({ origin: 'silang', slug: null }), 'Rekaan');
 });
 
+test('jenis hasil foto disimpan kalau lengkap, dan hanya untuk bunga dari foto', () => {
+  const jenis = { scientific_name: 'Abutilon pictum', author: 'Walp.', genus: 'Abutilon', family: 'Malvaceae', gbif: 3152110, catatan: 250 }, f = { ...mawar, origin: 'foto', slug: null, jenis };
+  const [s] = pulih({ flowers: [f, { ...f, id: 'f2', origin: 'silang' }, { ...f, id: 'f3', jenis: { ...jenis, scientific_name: 'Kunjungi toko saya ya' } }, { ...f, id: 'f4', jenis: { ...jenis, catatan: 'banyak' } }] });
+  assert.deepEqual(s.flowers.map(x => x.jenis), [jenis, undefined, undefined, undefined]);
+  assert.deepEqual([tingkat(s.flowers[0]), tingkat(s.flowers[2])], ['Langka', 'Belum dikenali']);
+});
+
 test('id kembar dipisah supaya daftar berkunci id tidak bentrok', () => {
   const [s] = pulih({ flowers: [mawar, mawar] });
   assert.equal(new Set(s.flowers.map(f => f.id)).size, 2);

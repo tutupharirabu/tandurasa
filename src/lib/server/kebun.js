@@ -16,8 +16,8 @@ export const sesi = cookies => bacaKode(cookies.get(SESI));
 export const pasangSesi = ({ cookies, url }, kode) => cookies.set(SESI, kode, { path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 60 * 60 * 24 * 365 });
 export const lepasSesi = ({ cookies, url }) => cookies.delete(SESI, { path: '/', secure: url.protocol === 'https:' });
 
-export async function batasi(event) {
-  const { success } = await env.BATAS.limit({ key: event.getClientAddress() });
+export async function batasi(event, batas = env.BATAS) {
+  const { success } = await batas.limit({ key: event.getClientAddress() });
   if (!success) error(429, 'terlalu sering');
 }
 

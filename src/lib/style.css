@@ -167,7 +167,11 @@ body[data-view=kebun] main{display:flex;flex-direction:column}
 .namafoto{display:flex;flex-wrap:wrap;gap:.6rem}.namafoto .teks{flex:1 1 13rem;width:auto}.namafoto .btn{min-height:50px}.sesuai{font-size:1.35rem}
 fieldset{border:0;padding:0;margin:0;min-width:0}legend,.label{font-weight:600;padding:0;margin-bottom:.45rem;display:block}
 .dua .kolom{gap:1.4rem}.dua :is(legend,.label){margin-bottom:.6rem;line-height:1.2}
-.bentuk{display:flex;gap:.6rem;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin}
+.minta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.minta .catat{flex:1 1 14rem}.minta .salah{width:100%}
+.calon{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}.calon+.catat{margin-top:.6rem}
+.calon button{display:grid;gap:.25rem;justify-items:start;align-content:start;padding:.7rem .8rem;border:0;border-radius:var(--r);background:color-mix(in srgb,#fff 45%,transparent);color:inherit;text-align:left;line-height:1.25}
+.calon button:hover{background:color-mix(in srgb,#fff 70%,transparent)}.calon button[aria-pressed=true]{box-shadow:0 0 0 3px var(--tinta);background:#fff}.calon b{font-weight:600}.calon :is(em,span){font-size:.875rem}
+.bentuk{display:flex;flex-wrap:wrap;gap:.6rem;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin}
 .bentuk button{flex:none;width:72px;height:72px;padding:6px;border:0;border-radius:var(--r);background:color-mix(in srgb,#fff 45%,transparent)}
 .bentuk button[aria-pressed=true]{box-shadow:0 0 0 3px var(--tinta);background:#fff}.bentuk canvas{width:100%;height:100%}
 .langkah{display:flex;align-items:center;gap:.6rem}.langkah button{width:44px;height:44px;border:0;border-radius:var(--r);background:var(--tinta);color:#fff;font-size:1.3rem;line-height:1}.langkah output{min-width:3ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
@@ -270,6 +274,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .rangkai:has(.setir:not([hidden])) .bawah{position:relative;bottom:auto}
 }
 @media (max-width:720px){
+  .bentuk{flex-wrap:nowrap}
   html{scroll-padding-bottom:calc(64px + 1rem + env(safe-area-inset-bottom))}
   .nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--tinta);color:#fff;justify-content:space-around;gap:0;padding:.3rem .3rem max(.3rem,env(safe-area-inset-bottom))}
   .nav a{flex:1;flex-direction:column;justify-content:center;gap:.1rem;min-height:54px;padding:0;font-size:.8125rem}.nav svg{display:block}.nav i{display:none}

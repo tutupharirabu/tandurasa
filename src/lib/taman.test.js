@@ -15,6 +15,14 @@ test('yang tampil hanya nama panggilan, jenis, dan bentuk bunga', () => {
   assert.deepEqual(p.fl[0].g, PRESET['rosa-chinensis']);
 });
 
+test('bunga dari foto yang dikenali membawa jenis dan warnanya sendiri', () => {
+  const c = ['#112233', '#445566', '#778899'], jenis = { scientific_name: 'Abutilon pictum', author: 'RAHASIA', family: 'Malvaceae', gbif: 1, catatan: 250 };
+  const s = JSON.stringify(petakUmum(kebun([foto({ c }, { slug: 'rosa-chinensis' }), foto({ c }, { id: 'f2', jenis }), foto({ c }, { id: 'f3', jenis: { ...jenis, scientific_name: 'Kontol besar' } })])));
+  assert.doesNotMatch(s, /RAHASIA|Kontol/);
+  const { fl } = bacaPetak({ id: 'k', ...JSON.parse(s) });
+  assert.deepEqual(fl.map(f => [f.name, f.origin, f.g.c]), [['Mawar cina', 'foto', c], ['Abutilon pictum', 'foto', c], ['Bunga dari foto', 'foto', c]]);
+});
+
 test('angka genom yang liar tidak sampai ke peramban orang lain', () => {
   const { g } = petakUmum(kebun([foto({ cr: 1e9, stem: 1e9, len: -1e9, n: 1e9, asing: 1 })])).bunga[0];
   assert.ok(g.cr < .5 && g.stem < 2.5 && g.len > .5 && g.n <= 24 && !('asing' in g));

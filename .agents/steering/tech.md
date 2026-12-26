@@ -45,6 +45,7 @@ Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build d
 | `akun.svelte.js`, `sinkron.js`, atau `api/` | `npm test`, lalu dua alamat berbeda (`127.0.0.1` dan `localhost`) sebagai dua perangkat: cabut bersamaan, tanpa jaringan, sesi habis, dan keluar |
 | Buket | Tambah, seret di dalam dan dari samping, urungkan, ulangi, keyboard, simpan PNG, muat ulang |
 | Foto | Foto contoh, ketuk kelopak, pilih warna, tanpa nama, file yang bukan gambar |
+| Pengenalan bunga | `npm test`, lalu bunga katalog, bunga di luar katalog, foto bukan tanaman, tanpa jaringan, dan enam kali berturut-turut. Tiap percobaan memakai jatah harian |
 | `bunga/spesies.js` atau katalog | `npm test`, lalu bandingkan model 3D dengan fotonya |
 | Rute atau layout | Buka langsung, pindah lewat navigasi, Back, dan tautan `#/kebun` |
 | `gambar.js` atau `bunga/` | Tanpa WebGL2 dan reduced motion |
@@ -67,6 +68,7 @@ npx cf deploy
 npx cf d1 query <ID di cloudflare.config.ts> --sql "UPDATE kebun SET sembunyi = 1 WHERE id = '<id kebun>'"
 ```
 
+- `PLANTNET_KEY` di produksi adalah secret Worker. Deploy berhenti kalau belum ada. Pasang atau ganti dari berkas yang hanya berisi kunci itu, supaya token lain di `.env` tidak ikut: `npx cf deploy --secrets-file <berkas>`.
 - Setelah deploy, buka semua layar dan coba satu kode kebun, lalu hapus data ujinya.
 - Kebun tanpa kode terikat pada alamat. Pindah domain berarti pengguna tanpa kode mulai dari kebun kosong.
 

@@ -126,7 +126,7 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | `Sprite` | Gambar bunga diam | Bunga yang diputar |
 | `Hidup` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
 | `BungaTombol` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
-| `Spesies` | Foto, suku, dan kelangkaan spesies asli hasil silang. Kreditnya di tooltip foto (`.kredit`) | Bunga preset dan bunga dari foto |
+| `Spesies` | Foto, suku, dan kelangkaan spesies katalog, dari persilangan atau dikenali lewat foto. Kreditnya di tooltip foto (`.kredit`) | Bunga preset dan jenis di luar katalog |
 | `Lencana` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit`, langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
 | `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
 
@@ -217,6 +217,8 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Belum ada foto | Area taruh foto sendirian di tengah <!-- 2026-12-26: "dikanan itu ga perlu ga sih jadinya taruh tengah aja langsung" --> |
 | Foto sudah dipilih | Kolom kiri selebar fotonya, dan pratinjau mengisi sisanya tanpa ruang kosong di tengah. Hanya dua jarak: 1.4rem antar bagian dan 0.6rem di dalam satu bagian <!-- 2026-12-26: "spacing nya tolong diperbaiki agar sama dong antara semua komponen yang ada disini" --> <!-- 2026-12-26: "jangan sisakan banyak whitespace dong jadi itu yang grid kanan nya perbesar saja hingga kiri" --> |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
+| Mengenali bunga | Tombol "Kenali bunga ini" dengan keterangan ke mana fotonya dikirim, lalu "Mengenali…". Paling banyak tiga calon ditambah "Tidak yakin"; calon pertama terpilih sendiri hanya kalau jauh lebih unggul <!-- 2026-12-26: "aku inginnya bisa teridentifikasi sehingga bisa saja sebuah petak milik pengguna itu unik" --> |
+| Bunga tidak dikenali, jatah habis, atau layanan mati | Penjelasan di tempat tombolnya, dan bunganya selalu tetap bisa ditanam sebagai "Belum dikenali" |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
 | Belum punya kode kebun | "tersimpan di peramban ini saja" dengan "Simpan permanen" di Kebunku. Tidak pernah memaksa |

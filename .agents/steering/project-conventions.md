@@ -11,7 +11,7 @@ inclusion: always
 | Depan | `/` | Hamparan bunga, nama panggilan (opsional), dan pintu masuk kode kebun |
 | Taman bersama | `/taman` | Petak sendiri, kebun orang lain yang memilih tampil, dan pengguna contoh selama masih sepi; saring dan cari |
 | Kebunku | `/kebun` | Bunga milik pengguna: tanam, cabut, kosongkan |
-| Tanam dari foto | `/foto` | Mengambil warna dari foto, lalu memilih bentuk |
+| Tanam dari foto | `/foto` | Mengambil warna dari foto, mengenali jenisnya kalau diminta, lalu memilih bentuk |
 | Silangkan | `/silang` | Dua induk dicocokkan ke satu spesies asli |
 | Buket | `/buket` | Merangkai, menulis kartu, menyimpan PNG |
 
@@ -21,7 +21,7 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 
 | Sungguhan | Simulasi |
 |---|---|
-| Model 3D, warna dari foto, buket, simpanan browser, kebun orang lain yang tampil, data dan foto 65 spesies hasil silang | Pengenalan jenis dari foto, bentuk 3D dari foto, empat pengguna contoh, hubungan induk dan hasil silang, data 12 preset |
+| Model 3D, warna dari foto, pengenalan jenis lewat Pl@ntNet, buket, simpanan browser, kebun orang lain yang tampil, data dan foto 65 spesies hasil silang | Bentuk 3D dari foto, empat pengguna contoh, hubungan induk dan hasil silang, data 12 preset |
 
 Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu dan teks di layar bersamaan.
 
@@ -42,6 +42,7 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 |---|---|---|
 | Parameter pembentuk satu bunga | tidak ditampilkan | genom, `g` |
 | Asal bunga | hanya di detail bunga | `origin`: `preset`, `foto`, `silang` |
+| Jenis hasil pengenalan foto | nama ilmiah, atau "Belum dikenali" | `slug` kalau ada di katalog, selain itu `jenis`; dibaca lewat `jenisnya()` |
 | Label di bawah nama bunga | tingkat kelangkaan | `tingkat()` di `simpanan.js` |
 | Kebun satu pengguna di taman | petak | `petak`; salinan umumnya di server kolom `petak` |
 | Tempat kosong di kebun | Tanam di sini | `.lubang` |
@@ -80,4 +81,5 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Nama font | `@font-face` di `style.css`, `poster()`, `Kartu.svelte` |
 | Bunga merek `HERO` | `bunga/data.js`, tiga berkas logo di `DESIGN.md` §1 |
 | Spesies hasil silang | `FOTO` di `scripts/katalog.js`, `BENTUK` dan `NAMA` di `bunga/spesies.js`, lalu `npm run katalog` |
+| Bentuk bunga di luar katalog | `BENTUK_LAIN`, `MARGA`, `SUKU`, dan `PILIHAN` di `bunga/bentuk.js`; jumlahnya juga di `structure.md` dan `catatan.txt` |
 | Token `:root` | `style.css`, `design/themes/tandurasa/tokens.json`, `DESIGN.md` |

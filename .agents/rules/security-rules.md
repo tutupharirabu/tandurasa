@@ -27,11 +27,12 @@ Satu-satunya isi buatan pengguna yang sampai ke orang lain.
 - Awalnya tertutup. Hanya pemilik yang bisa menampilkan, dan menarik kembali langsung berlaku.
 - Yang keluar hanya hasil `petakUmum()`. Nama bunga buatan pengguna, nama induk, buket, dan kartu tidak pernah ikut.
 - Nama panggilan melewati `namaUmum()`. Yang lolos dari saringan disembunyikan pengelola lewat kolom `sembunyi`, lihat `tech.md`.
-- Angka genom dibatasi ke rentang bunga buatan kita: jumlah titik di mesh ikut angka itu, jadi genom liar bisa membuat browser pengunjung macet.
+- Angka genom dibatasi ke rentang bunga buatan kita: jumlah titik di mesh ikut angka itu, jadi genom liar bisa membuat browser pengunjung macet. Jumlah kuntum dibatasi lagi di `kuntum()`.
 
 ## Foto
 
-- Foto diproses di browser dan tidak pernah dikirim ke mana pun. Itu janji yang tertulis di layar.
+- Foto hanya dikirim saat pengguna menekan "Kenali bunga ini", ke `/api/kenali` lalu ke Pl@ntNet. Itu janji yang tertulis di layar, jadi jangan mengirimnya otomatis.
+- Yang dikirim gambar ulangan dari canvas, bukan berkas aslinya, supaya lokasi GPS dan data kamera tidak ikut. Server tidak menyimpan atau mencatat fotonya.
 - Yang disimpan hanya gambar kecil 176px (`thumb`) dan warna hasil hitungan, bukan foto aslinya.
 - URL dari `createObjectURL()` dilepas setelah gambar selesai dimuat atau gagal.
 
@@ -45,9 +46,13 @@ Satu-satunya isi buatan pengguna yang sampai ke orang lain.
 
 - `{@html}` hanya untuk konstanta ikon `ALAT` di `buket/+page.svelte`. Nama bunga, teks kartu, dan data tanaman selalu lewat `{…}` biasa.
 
-## Trefle dan GBIF
+## Pl@ntNet, Trefle, dan GBIF
 
-- `TREFLE_TOKEN` hanya dipakai `scripts/katalog.js` di komputer pengembang. Situs tidak pernah memanggil Trefle atau GBIF dan tidak memegang tokennya.
+- `PLANTNET_KEY` hanya ada di `.env` dan secret Worker. Kuncinya ikut di alamat permintaan, jadi jangan mencatat alamat atau galat `fetch` dari `server/kenali.js`.
+- `/api/kenali` memakai `batasi()` dengan hitungan sendiri: jatahnya 500 foto per hari untuk semua pengguna.
+- Nama jenis dari foto tampil ke orang lain, jadi bentuknya diperiksa ketat di `cleanJenis()`.
+
+- `TREFLE_TOKEN` hanya dipakai `scripts/katalog.js` di komputer pengembang. Situs tidak pernah memanggil Trefle dan tidak memegang tokennya. GBIF hanya dipanggil dari server, dengan nomor jenis saja.
 - `.env` tidak di-commit. `.env.example` tanpa nilai asli.
 - Foto disalin ke `static/spesies/`, bukan dimuat dari server lain, supaya alamat IP pengunjung tidak sampai ke pihak ketiga.
 - Skrip katalog menolak foto selain CC BY-SA. Nama pemotret, lisensi, dan "Data: Trefle.io (CC BY 4.0)" wajib bisa dibuka dari fotonya: tooltip `.kredit` lewat hover, ketukan, atau keyboard.

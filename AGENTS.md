@@ -22,7 +22,7 @@ Routing skill dan agent: `.agents/rules/README.md`.
 
 - `localStorage` key `tandurasa.v1` tetap sumber utama kebun. Semua fitur harus jalan tanpa kode kebun dan tanpa jaringan. Perubahan bentuk data harus tetap membaca simpanan lama lewat `cleanState()`.
 - Dev server dan preview tetap di `http://127.0.0.1:8765`. Alamat lain berarti kebun yang berbeda.
-- Foto tidak pernah keluar dari perangkat, dan alamat IP tidak pernah disimpan.
+- Foto hanya keluar dari perangkat saat pengguna menekan "Kenali bunga ini", dan tidak pernah disimpan di server. Alamat IP tidak pernah disimpan.
 - Tanda titik tengah (U+00B7) tidak dipakai di mana pun. Pemisahnya `|`.
 - Warna dan radius memakai token di `:root` `src/lib/style.css`.
 - Commit dan push hanya saat diminta.
