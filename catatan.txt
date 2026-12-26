@@ -1,6 +1,6 @@
 Tandurasa: prototipe kebun bunga bersama
 Versi 3, 26 Des 2026: dipindah ke SvelteKit. Fitur dan tampilan sama dengan versi 2.
-Status: hanya berjalan di komputer ini, belum dipublikasikan.
+Status: tayang sejak 26 Des 2026 di https://tandurasa.tutupharirabu.workers.dev
 
 CARA MEMBUKA
 Di folder ini: npm install, lalu npm run dev
@@ -15,7 +15,7 @@ SUNGGUHAN
 - Persilangan: warna, bentuk, jumlah kelopak, pola, dan bagian tengah diwarisi dari induk.
 - Buket: tambah, geser, ubah ukuran, putar, buang, ganti kertas dan tisu, kartu, simpan PNG.
 - Kebun dan buket tetap ada setelah halaman dimuat ulang (localStorage).
-- Kode kebun: kebun, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan. Baru berjalan di komputer ini, belum di-deploy.
+- Kode kebun: kebun, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan.
 
 SIMULASI
 - Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Kebun orang lain belum ditampilkan.

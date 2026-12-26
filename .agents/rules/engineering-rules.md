@@ -7,7 +7,7 @@ description: Aturan kerja Tandurasa - scope, kode, git, verifikasi, dan definisi
 ## Hard rules
 
 - Jangan mengarang hasil verifikasi. Laporkan hanya perintah dan uji yang benar-benar dijalankan.
-- Jangan commit, push, atau deploy tanpa diminta.
+- Jangan commit, push, atau deploy tanpa diminta. Repo ini publik.
 - Jangan membuat simpanan lama tidak terbaca. Bunga yang rusak dilewati dan diberitahukan, tidak pernah menghapus sisanya.
 - Jangan meninggalkan placeholder, stub, `TODO`, atau fallback palsu.
 - Jangan mematikan layar tanpa WebGL2, reduced motion, atau pita gagal simpan demi meloloskan fitur.

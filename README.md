@@ -2,6 +2,8 @@
 
 Prototipe taman bunga bersama. Foto bunga yang kamu temui, tanam di kebunmu, silangkan dua bunga, lalu rangkai jadi buket. Kebun tersimpan di peramban, dan bisa dibuat permanen dengan kode kebun.
 
+Situs: <https://tandurasa.tutupharirabu.workers.dev>
+
 ## Menjalankan
 
 Butuh Node 22.17 atau lebih baru.
@@ -15,7 +17,7 @@ lalu buka <http://127.0.0.1:8765/>. Kebun tersimpan per alamat, jadi pakai alama
 
 Untuk versi jadi: `npm run build`, lalu `npm run preview`. Hasilnya Cloudflare Worker di `.cloudflare/output/`.
 
-Database lokal (D1) dibuat otomatis di `.cloudflare/state/` saat `dev` atau `preview` dijalankan. Belum ada yang di-deploy.
+Database lokal (D1) dibuat otomatis di `.cloudflare/state/` saat `dev` atau `preview` dijalankan, terpisah dari database situs.
 
 Pemeriksaan: `npm run check` dan `npm test`.
 

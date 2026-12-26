@@ -49,7 +49,20 @@ Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build d
 
 Uji di profil browser terpisah, supaya kebun asli pengguna tidak ikut berubah.
 
+## Deploy
+
+- Produksi: https://tandurasa.tutupharirabu.workers.dev, Worker dan database D1 `tandurasa`.
+- Push ke GitHub **tidak** men-deploy. Deploy dilakukan manual, dan hanya saat diminta:
+
+```sh
+npx cf d1 migrations apply <ID di cloudflare.config.ts>   # hanya kalau ada migrasi baru, sebelum deploy
+npx cf deploy
+```
+
+- Setelah deploy, buka semua layar dan coba satu kode kebun, lalu hapus data ujinya.
+- Kebun tanpa kode terikat pada alamat. Pindah domain berarti pengguna tanpa kode mulai dari kebun kosong.
+
 ## Belum ada
 
-- Deploy dan CI. Sebelum deploy pertama: buat database dengan `cf d1 create`, ganti ID di `cloudflare.config.ts` dan skrip `db`, lalu jalankan migrasi tanpa `--local`.
+- CI.
 - Hapus permanen kebun dari server, dan ganti kode.

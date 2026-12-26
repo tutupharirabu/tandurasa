@@ -64,7 +64,7 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Batas layar 720px dan 900px | `media.js`, dua `@media` di `style.css`; 720 juga di `bunga/field.js` |
 | Warna langit `#CBE7EA` | `--langit` di `style.css`, `theme-color` di `app.html` |
 | Warna daun `#12604A` | `--daun` di `style.css`, latar `poster()` di `bunga/bouquet.js` |
-| ID database lokal | `cloudflare.config.ts`, skrip `db` di `package.json` |
+| ID database D1 | `cloudflare.config.ts`, skrip `db` di `package.json` |
 | Panjang nama panggilan 24 | `src/routes/+page.svelte`, `cleanState()` di `simpanan.js` |
 | Bentuk kode kebun | `sinkron.js`, teks dan placeholder `Akun.svelte`, pesan 400 di `akun.svelte.js` |
 | Panjang teks kartu 24 dan 140 | `Kartu.svelte`, `cleanState()` di `simpanan.js` |

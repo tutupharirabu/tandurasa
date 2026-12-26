@@ -7,7 +7,7 @@
     "#lib/*": "./src/lib/*"
   },
   "scripts": {
-    "db": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local -q < /dev/null",
+    "db": "cf d1 migrations apply 91202ba1-3deb-45fe-a0da-9aa0e2cd3285 --local -q < /dev/null",
     "predev": "npm run db",
     "dev": "vite dev",
     "build": "vite build",
