@@ -10,6 +10,8 @@ class Akun {
   kode = $state(null);          // null kalau perangkat ini belum masuk
   keadaan = $state('sama');     // 'sama' | 'mengirim' | 'tertunda' | 'kebesaran'
   berakhir = $state(false);     // pernah masuk di perangkat ini, tapi sesinya sudah habis
+  tampil = $state(false);       // kebun ini terlihat di Taman bersama
+  sembunyi = $state(false);     // disembunyikan pengelola
   #jalan = null; #ulang = false; #tunda = null;
 
   mulai() {
@@ -35,7 +37,7 @@ class Akun {
       const r = await fetch('/api/kebun'); if (!r.ok) throw r.status;
       if (r.status === 204) { this.kode = null; this.berakhir = !!kebun.sinkron; return; }
       const s = await r.json(), dasar = kebun.sinkron?.id === s.id ? kebun.sinkron : null, hasil = gabung(dasar, kebun, s.isi);
-      this.kode = s.kode; this.berakhir = false;
+      this.kode = s.kode; this.berakhir = false; this.tampil = s.tampil; this.sembunyi = s.sembunyi;
       if (beda(hasil, kebun)) {
         if (hasil.bouquet !== kebun.bouquet) {
           // Buket yang tergeser saat pertama masuk masih bisa diambil lewat Urungkan.
@@ -67,11 +69,15 @@ class Akun {
     try { const r = await kirim('/api/masuk', 'POST', { kode }); if (!r.ok) return PESAN[r.status] ?? PESAN.lain; } catch { return PESAN.lain; }
     await this.sinkronkan(); if (!this.kode) return PESAN.lain;
   }
+  async tampilkan(ya) {
+    try { const r = await kirim('/api/taman', ya ? 'PUT' : 'DELETE'); if (!r.ok) throw r.status; } catch { return ya ? 'Kebunmu belum bisa ditampilkan. Periksa sambungan internet, lalu coba lagi.' : 'Kebunmu masih tampil karena server tidak bisa dihubungi. Coba lagi nanti.'; }
+    this.tampil = ya; await this.sinkronkan();
+  }
   /** Perangkat ini dikosongkan, jadi semuanya harus sudah sampai di server dulu. */
   async keluar() {
     await this.sinkronkan(); if (this.keadaan !== 'sama') return 'Masih ada perubahan yang belum terkirim. Periksa sambungan internet, lalu coba lagi.';
     try { const r = await kirim('/api/masuk', 'DELETE'); if (!r.ok) return PESAN.lain; } catch { return PESAN.lain; }
-    this.kode = null; this.berakhir = false; clearTimeout(this.#tunda); this.#tunda = null;
+    this.kode = null; this.berakhir = this.tampil = this.sembunyi = false; clearTimeout(this.#tunda); this.#tunda = null;
     Object.assign(kebun, { flowers: [], bouquet: emptyB(), nama: '', sinkron: null, bin: [] }); kebun.tulis();
     Object.assign(rangkaian, { sel: -1, past: [], next: [] }); Object.assign(persilangan, { a: null, b: null, slot: 'a', kid: null });
   }

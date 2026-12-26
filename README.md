@@ -45,6 +45,7 @@ Ambil bunga dari kebunmu, geser sampai pas, pilih kertas dan tisunya, lalu tulis
 - **Fotomu tidak pernah dikirim.** Semuanya diproses di perangkatmu.
 - **Tidak perlu email atau kata sandi.** Kebunmu tersimpan di browser.
 - **Mau dibuka di HP juga?** Buat kode kebun, lalu masukkan kodenya di perangkat lain. Nama panggilan, bunga, dan buketmu beserta tulisan kartunya ikut tersimpan di server. Foto dan alamat IP-mu tidak.
+- **Kebunmu tertutup sampai kamu membukanya.** Kalau mau, tampilkan di Taman bersama: orang lain melihat nama panggilan dan 12 bunga terbarumu, tanpa buket dan kartunya. Bisa disembunyikan lagi kapan saja.
 
 <div align="center">
 

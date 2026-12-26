@@ -16,9 +16,10 @@ SUNGGUHAN
 - Buket: tambah, geser, ubah ukuran, putar, buang, ganti kertas dan tisu, kartu, simpan PNG.
 - Kebun dan buket tetap ada setelah halaman dimuat ulang (localStorage).
 - Kode kebun: kebun, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan.
+- Taman bersama: kebun pengguna lain yang memilih tampil, mulai dari yang terakhir berubah: 10 kebun sekali muat, paling jauh 50, dan 12 bunga terbaru tiap kebun.
 
 SIMULASI
-- Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Kebun orang lain belum ditampilkan.
+- Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Mereka mengisi taman selama kebun sungguhan yang tampil kurang dari empat, atau saat tidak ada jaringan.
 - Jenis bunga tidak dikenali dari foto. Pengguna memilih bentuk yang paling mirip.
 - Foto tidak diubah menjadi model 3D. Hanya warnanya yang dipakai.
 - Data 12 bunga preset adalah contoh lokal di data.js, dengan nama kolom mirip Trefle.

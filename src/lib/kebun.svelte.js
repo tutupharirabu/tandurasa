@@ -10,7 +10,7 @@ class Kebun {
   flowers = $state.raw([]);
   bouquet = $state.raw(emptyB());
   nama = $state('');
-  sinkron = null; // catatan isi terakhir yang sama dengan server, null kalau belum pernah masuk
+  sinkron = $state.raw(null); // catatan isi terakhir yang sama dengan server, null kalau belum pernah masuk
   sesudahSimpan = null; // diisi akun.svelte.js
   saveBad = $state(false);
   // Bunga yang dicabut bisa dikembalikan satu per satu selama halaman masih terbuka.

@@ -164,7 +164,7 @@ Gaya gambarnya:
 |---|---|
 | `Dialog` | Dasar semua dialog: Escape, klik di luar, dan fokus kembali |
 | `Detail`, `Picker`, `Kartu` | Detail bunga, pilihan preset, kartu buket |
-| `Akun` | Kode kebun: membuat, melihat, memasukkan, dan keluar |
+| `Akun` | Kode kebun: membuat, melihat, memasukkan, dan keluar; juga menampilkan atau menyembunyikan kebun di Taman bersama |
 | `Tanya` | Konfirmasi. Fokus awal di "Batal" |
 | Toast lewat `beri()` | Hasil tindakan, dengan tombol pengembali kalau ada yang dihapus |
 | `Gagal` | Simpanan gagal. Menetap sampai berhasil lagi |
@@ -207,6 +207,11 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Alamat tidak ditemukan | "Tidak ada yang tumbuh di sini" dengan ilustrasi lubang, tombol ke Taman bersama dan ke Kebunku |
 | Halaman gagal dibuka | "Halaman ini gagal dibuka" dengan "Muat ulang" dan "Ke Taman bersama", di bawah ilustrasi bunga layu |
 | Bunga tanpa jenis | Di tempat tingkat kelangkaan tertulis "Belum dikenali" (dari foto) atau "Rekaan" (silangan lama) |
+| Memuat kebun orang lain | Petak sendiri tampil dulu, "Memuat kebun orang lain…" di bawahnya |
+| Kebun orang lain gagal dimuat | Pengguna contoh mengisi taman, dengan "Coba lagi" di bawahnya |
+| Masih ada kebun lain | Dibuka dengan 10 kebun, lalu "Tampilkan 10 kebun lagi" di bawahnya. Saat pencarian kosong, tombolnya menjadi "Cari di 10 kebun berikutnya" <!-- 2026-12-26: "ketika buka batasi hanya 10 saja, nanti bisa view more dong untuk menampilkan 10 berikutnya" --> |
+| Kebun sungguhan kurang dari empat | Pengguna contoh mengisi sampai empat petak, tetap berlabel "Pengguna contoh" |
+| Petak sendiri di taman | Selalu menyebut siapa yang bisa melihatnya |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |

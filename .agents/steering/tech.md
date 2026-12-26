@@ -61,6 +61,12 @@ npx cf d1 migrations apply <ID di cloudflare.config.ts>   # hanya kalau ada migr
 npx cf deploy
 ```
 
+- Menyembunyikan kebun yang tidak pantas: cari `id`-nya di `/api/taman`, lalu ubah `sembunyi` (0 untuk menampilkannya lagi). Pemiliknya diberi tahu di dialog kode kebun.
+
+```sh
+npx cf d1 query <ID di cloudflare.config.ts> --sql "UPDATE kebun SET sembunyi = 1 WHERE id = '<id kebun>'"
+```
+
 - Setelah deploy, buka semua layar dan coba satu kode kebun, lalu hapus data ujinya.
 - Kebun tanpa kode terikat pada alamat. Pindah domain berarti pengguna tanpa kode mulai dari kebun kosong.
 

@@ -20,6 +20,15 @@ Risikonya ada di kode kebun, foto pengguna, isi `localStorage` yang bisa diubah 
 - Isi yang rusak ditolak utuh. Membuang sebagian diam-diam membuat perangkat mengira bunganya dicabut.
 - Kalau yang disimpan bertambah, perbarui kalimat "Yang dikirim ke server" di `Akun.svelte` dan `README.md`.
 
+## Taman bersama
+
+Satu-satunya isi buatan pengguna yang sampai ke orang lain.
+
+- Awalnya tertutup. Hanya pemilik yang bisa menampilkan, dan menarik kembali langsung berlaku.
+- Yang keluar hanya hasil `petakUmum()`. Nama bunga buatan pengguna, nama induk, buket, dan kartu tidak pernah ikut.
+- Nama panggilan melewati `namaUmum()`. Yang lolos dari saringan disembunyikan pengelola lewat kolom `sembunyi`, lihat `tech.md`.
+- Angka genom dibatasi ke rentang bunga buatan kita: jumlah titik di mesh ikut angka itu, jadi genom liar bisa membuat browser pengunjung macet.
+
 ## Foto
 
 - Foto diproses di browser dan tidak pernah dikirim ke mana pun. Itu janji yang tertulis di layar.

@@ -3,6 +3,7 @@ import { env } from 'cloudflare:workers';
 import { error } from '@sveltejs/kit';
 import { cleanState } from '../simpanan.js';
 import { bacaKode, buatKode, tanpaFoto } from '../sinkron.js';
+import { petakUmum } from '../taman.js';
 
 const SESI = 'kebun', BESAR = 512 * 1024;
 
@@ -27,12 +28,12 @@ export async function bacaIsi(request) {
   let d; try { d = JSON.parse(teks); } catch { error(400, 'bukan JSON'); }
   if (!Array.isArray(d?.isi?.flowers)) error(400, 'isi kebun tidak ada');
   const [isi, rusak] = cleanState(d.isi); if (rusak) error(422, 'isi kebun rusak');
-  return { isi: JSON.stringify(tanpaFoto(isi)), versi: d.versi };
+  return { isi: JSON.stringify(tanpaFoto(isi)), petak: JSON.stringify(petakUmum(isi)), versi: d.versi };
 }
 
 export async function cari(kode) {
-  const r = await env.DB.prepare('SELECT id, isi, versi FROM kebun WHERE kode_hash = ?').bind(await hash(kode)).first();
-  return r && { id: r.id, versi: r.versi, isi: JSON.parse(r.isi) };
+  const r = await env.DB.prepare('SELECT id, isi, versi, petak IS NOT NULL AS tampil, sembunyi FROM kebun WHERE kode_hash = ?').bind(await hash(kode)).first();
+  return r && { id: r.id, versi: r.versi, isi: JSON.parse(r.isi), tampil: !!r.tampil, sembunyi: !!r.sembunyi };
 }
 export async function buat(isi) {
   const kode = buatKode(), id = crypto.randomUUID();
@@ -40,7 +41,21 @@ export async function buat(isi) {
   return { kode, id };
 }
 /** @returns false kalau perangkat lain sudah menyimpan lebih dulu */
-export async function ganti(kode, isi, versi) {
-  const r = await env.DB.prepare('UPDATE kebun SET isi = ?, versi = versi + 1, diubah = CURRENT_TIMESTAMP WHERE kode_hash = ? AND versi = ?').bind(isi, await hash(kode), versi).run();
+export async function ganti(kode, { isi, petak, versi }) {
+  const r = await env.DB.prepare('UPDATE kebun SET isi = ?, petak = CASE WHEN petak IS NULL THEN NULL ELSE ? END, versi = versi + 1, diubah = CURRENT_TIMESTAMP WHERE kode_hash = ? AND versi = ?').bind(isi, petak, await hash(kode), versi).run();
   return r.meta.changes === 1;
+}
+
+/* ---------- Taman bersama: hanya kebun yang ditampilkan pemiliknya ---------- */
+/** @returns false kalau kebunnya sedang berubah atau tidak ada */
+export async function tampilkan(kode) {
+  const k = await cari(kode); if (!k) return false;
+  const r = await env.DB.prepare('UPDATE kebun SET petak = ? WHERE kode_hash = ? AND versi = ?').bind(JSON.stringify(petakUmum(k.isi)), await hash(kode), k.versi).run();
+  return r.meta.changes === 1;
+}
+export const tarik = async kode => env.DB.prepare('UPDATE kebun SET petak = NULL WHERE kode_hash = ?').bind(await hash(kode)).run();
+const SEHALAMAN = 10;
+export async function taman(lewati) {
+  const { results } = await env.DB.prepare("SELECT id, petak FROM kebun WHERE petak IS NOT NULL AND sembunyi = 0 AND json_array_length(petak, '$.bunga') > 0 ORDER BY diubah DESC, id LIMIT ? OFFSET ?").bind(SEHALAMAN + 1, lewati).all();
+  return { petak: results.slice(0, SEHALAMAN).map(r => ({ id: r.id, ...JSON.parse(r.petak) })), lagi: results.length > SEHALAMAN };
 }

@@ -15,6 +15,7 @@ inclusion: always
 | State kebun, buket, dan persilangan | `src/lib/kebun.svelte.js` |
 | Masuk, keluar, dan sinkronisasi | `src/lib/akun.svelte.js` |
 | Bentuk kode kebun dan penggabungan, tanpa DOM dan jaringan | `src/lib/sinkron.js` |
+| Yang boleh dilihat orang lain dari sebuah kebun, tanpa DOM dan jaringan | `src/lib/taman.js` |
 | Akses database dan cookie sesi | `src/lib/server/kebun.js`, dipanggil `src/routes/api/` |
 | Skema database | File baru bernomor di `migrations/`. Jangan mengubah yang lama |
 | Bentuk data tersimpan dan pemeriksaannya | `src/lib/simpanan.js`, tanpa DOM supaya bisa diuji di Node |
@@ -85,6 +86,14 @@ Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak:
 - Bunga tidak pernah berubah setelah ditanam: `namai()` menggantinya dengan bunga ber-id baru. Kalau nanti bisa diubah di tempat, `gabung()` dan `beda()` harus ikut diubah karena keduanya hanya membandingkan id.
 - `versi` mencegah perangkat menimpa simpanan yang belum dilihatnya: server menjawab 409, lalu klien menggabung ulang.
 - Buket yang diubah di dua perangkat sekaligus: yang terakhir mengirim menang.
+
+## Taman bersama
+
+Kolom `kebun.petak` berisi salinan umum buatan `petakUmum()`, atau `NULL` kalau pemiliknya tidak menampilkan kebun. Disusun ulang setiap kali kebunnya tersimpan, dan `GET /api/taman` hanya membaca kolom itu, tidak pernah `isi`. Isinya 10 kebun sekali minta (`?lewati=10` untuk berikutnya, paling jauh 50), karena setiap bunga memegang kanvas sendiri.
+
+- Menambah yang bisa dilihat orang lain berarti mengubah `petakUmum()`, kalimat di `Akun.svelte`, dan `README.md` bersamaan.
+- Bunga berjenis dikirim sebagai `slug` saja, dan genomnya diambil dari katalog di browser pengunjung. Bunga dari foto membawa genom yang angkanya sudah dibatasi.
+- Salinan lama tidak ikut berubah saat aturan `taman.js` berubah, sampai pemiliknya menyimpan lagi.
 
 ## Canvas di Svelte
 

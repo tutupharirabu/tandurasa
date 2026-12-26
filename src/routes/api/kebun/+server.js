@@ -20,6 +20,6 @@ export async function POST(event) {
 
 export async function PUT({ cookies, request }) {
   const kode = sesi(cookies); if (!kode) error(401, 'belum masuk');
-  const { isi, versi } = await bacaIsi(request); if (!Number.isInteger(versi)) error(400, 'versi tidak ada');
-  return new Response(null, { status: await ganti(kode, isi, versi) ? 204 : 409, headers });
+  const d = await bacaIsi(request); if (!Number.isInteger(d.versi)) error(400, 'versi tidak ada');
+  return new Response(null, { status: await ganti(kode, d) ? 204 : 409, headers });
 }

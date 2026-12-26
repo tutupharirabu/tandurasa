@@ -9,7 +9,7 @@ inclusion: always
 | Layar | Rute | Tugas |
 |---|---|---|
 | Depan | `/` | Hamparan bunga, nama panggilan (opsional), dan pintu masuk kode kebun |
-| Taman bersama | `/taman` | Petak pengguna contoh, saring dan cari |
+| Taman bersama | `/taman` | Petak sendiri, kebun orang lain yang memilih tampil, dan pengguna contoh selama masih sepi; saring dan cari |
 | Kebunku | `/kebun` | Bunga milik pengguna: tanam, cabut, kosongkan |
 | Tanam dari foto | `/foto` | Mengambil warna dari foto, lalu memilih bentuk |
 | Silangkan | `/silang` | Dua induk dicocokkan ke satu spesies asli |
@@ -21,7 +21,7 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 
 | Sungguhan | Simulasi |
 |---|---|
-| Model 3D, warna dari foto, buket, simpanan browser, data dan foto 65 spesies hasil silang | Pengenalan jenis dari foto, bentuk 3D dari foto, pengguna lain, hubungan induk dan hasil silang, data 12 preset |
+| Model 3D, warna dari foto, buket, simpanan browser, kebun orang lain yang tampil, data dan foto 65 spesies hasil silang | Pengenalan jenis dari foto, bentuk 3D dari foto, empat pengguna contoh, hubungan induk dan hasil silang, data 12 preset |
 
 Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu dan teks di layar bersamaan.
 
@@ -33,6 +33,7 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 - **Tanpa kode:** nama, kebun, dan buket hanya di browser itu.
 - **Dengan kode:** disalin ke server dan digabung dengan perangkat lain yang memakai kode sama. Tidak ada email, kata sandi, atau IP.
   <!-- 2026-12-26: "ip ga usah disimpan tapi simpan session kebunnya di browser masing masing pengguna" -->
+- **Tampil di Taman bersama:** pilihan terpisah yang awalnya mati, dan butuh kode kebun. Keluar tidak menyembunyikannya.
 - Keluar mengosongkan perangkat itu, supaya kebun dua orang tidak tercampur.
 
 ## Istilah
@@ -42,7 +43,7 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 | Parameter pembentuk satu bunga | tidak ditampilkan | genom, `g` |
 | Asal bunga | hanya di detail bunga | `origin`: `preset`, `foto`, `silang` |
 | Label di bawah nama bunga | tingkat kelangkaan | `tingkat()` di `simpanan.js` |
-| Kebun satu pengguna | petak | `petak` |
+| Kebun satu pengguna di taman | petak | `petak`; salinan umumnya di server kolom `petak` |
 | Tempat kosong di kebun | Tanam di sini | `.lubang` |
 | Bunga di dalam buket | tangkai | `items` |
 | Hasil silang | nama spesiesnya | `kid.sp`, dari `SPESIES` |
@@ -72,6 +73,7 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Warna daun `#12604A` | `--daun` di `style.css`, latar `poster()` di `bunga/bouquet.js` |
 | ID database D1 | `cloudflare.config.ts`, skrip `db` di `package.json` |
 | Panjang nama panggilan 24 | `src/routes/+page.svelte`, `cleanState()` di `simpanan.js` |
+| Nama bunga yang tampil untuk umum dan batas 12 bunga | `taman.js`; angka 12 juga di `README.md` dan `catatan.txt` |
 | Bentuk kode kebun | `sinkron.js`, teks dan placeholder `Akun.svelte`, pesan 400 di `akun.svelte.js` |
 | Panjang teks kartu 24 dan 140 | `Kartu.svelte`, `cleanState()` di `simpanan.js` |
 | Skala bunga 0,6 sampai 1,7 | `aksi()` di `buket/+page.svelte`, `cleanState()` |
