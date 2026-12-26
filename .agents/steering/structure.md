@@ -21,6 +21,7 @@ inclusion: always
 | Penghubung canvas dengan mesin bunga | `src/lib/gambar.js` |
 | Animasi melebur di Silangkan | `src/lib/fusi.js` |
 | Batas layar dan reduced motion | `src/lib/media.js` |
+| Gerak pil pilihan aktif | `src/lib/luncur.js` |
 | Mesin bunga | `src/lib/bunga/` |
 | Gaya | `src/lib/style.css`, di bagian berkomentar yang sesuai |
 

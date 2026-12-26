@@ -6,6 +6,7 @@
 <script>
   import { USERS, SHARED } from '#lib/bunga/data.js';
   import { kebun } from '#lib/kebun.svelte.js';
+  import { luncur } from '#lib/luncur.js';
   import { species } from '#lib/simpanan.js';
   import BungaTombol from '#lib/komponen/BungaTombol.svelte';
   import Detail from '#lib/komponen/Detail.svelte';
@@ -26,7 +27,7 @@
 
 <div class="kepala">
   <div><h1>Taman bersama</h1><p>Buka satu bunga untuk melihatnya dari segala sisi.</p></div>
-  <div class="saring" role="group" aria-label="Saring bunga">
+  <div class="saring" role="group" aria-label="Saring bunga" {@attach luncur(filt.o)}>
     {#each SARING as [k, l] (k)}<button type="button" class="chip" aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}>{l}</button>{/each}
     <input class="cari" type="search" aria-label="Cari nama bunga" placeholder="Cari nama bunga" bind:value={filt.q} bind:this={cari}>
   </div>

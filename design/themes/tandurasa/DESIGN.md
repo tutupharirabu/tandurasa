@@ -114,6 +114,9 @@ Menutup dialog?
 
 Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
 
+Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per kelompok yang meluncur ke pilihan baru, dan pil serta sapuan sorotnya digores `--crayon` yang diredam supaya teks tetap 4,5:1.
+<!-- 2026-12-26: "improve button disini dengan skills nya emil sehingga lebih immersive"; "kerasa lambat dan nge lag sekali ya untuk perpindahan setiap buttonnya" -->
+
 ### Bunga
 
 | Komponen | Dipakai untuk | Bukan untuk |
@@ -139,7 +142,11 @@ Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
 
 | Nilai | Dipakai untuk |
 |---|---|
-| 160ms | Tekan dan hover tombol |
+| 100ms | Sapuan sorot navigasi dan saringan menghilang |
+| 120ms | Warna teks navigasi dan saringan |
+| 150ms | Sapuan sorot navigasi dan saringan masuk dari kiri |
+| 160ms | Tekan dan hover tombol, latar kolom cari |
+| 180ms | Pil aktif meluncur ke pilihan baru, mulai saat diklik dan hanya lewat `transform` |
 | 250ms | Bunga terangkat saat hover |
 | 280ms | Dialog masuk |
 | 300ms | Toast |
