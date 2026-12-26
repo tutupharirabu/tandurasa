@@ -213,6 +213,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Kebun sungguhan kurang dari empat | Pengguna contoh mengisi sampai empat petak, tanpa label |
 | Petak sendiri di taman | Selalu menyebut siapa yang bisa melihatnya |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
+| Belum ada foto | Area taruh foto sendirian di tengah <!-- 2026-12-26: "dikanan itu ga perlu ga sih jadinya taruh tengah aja langsung" --> |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
@@ -228,7 +229,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "tanda [U+00B7] hilangkan dari keseluruhan projek tandurasa dan ganti menjadi |" -->
 - Judul tab: `<nama layar> | Tandurasa`. Halaman depan hanya `Tandurasa`.
-- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya di layar foto. Petak pengguna contoh tidak diberi label <!-- 2026-12-26: "jangan tampilkan kata kata "Pengguna contoh" dong" -->. Layar silang tidak memakai keterangan simulasi atau penjelasan cara undian.
+- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya "Belum dikenali" di bunga dari foto. Layar foto tidak memakai keterangan sungguhan dan simulasi, dan kredit foto contohnya di tooltip foto <!-- 2026-12-26: "foto contoh ini taruh di tooltip aja", "itu hilangkan saja" -->. Petak pengguna contoh tidak diberi label <!-- 2026-12-26: "jangan tampilkan kata kata "Pengguna contoh" dong" -->. Layar silang tidak memakai keterangan simulasi atau penjelasan cara undian.
   <!-- 2026-12-26: "ini hapus saja" (penjelasan undian), "ini juga hilangkan" (baris Simulasi di layar silang) -->
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "hapus ini" (kotak di halaman depan), "ini hilangkan juga" (kaki layar) -->

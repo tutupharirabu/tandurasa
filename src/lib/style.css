@@ -147,6 +147,7 @@ main:has(>.bergambar){display:flex;flex-direction:column}
 
 /* foto */
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem);padding:0 clamp(1rem,3vw,2.5rem) 2rem;align-items:start}
+.dua.tunggal{grid-template-columns:minmax(0,46rem);justify-content:center}
 .taruh{position:relative;--ar:1;aspect-ratio:var(--ar);width:min(100%,calc(58vh*var(--ar)));border-radius:var(--r);background:var(--taruh);display:grid;place-items:center;text-align:center;overflow:hidden}
 .taruh.kosongan{width:100%;aspect-ratio:auto;min-height:min(58vh,26rem);border:3px dashed var(--tinta)}
 .taruh.seret{background:var(--taruh-aktif)}
@@ -169,7 +170,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend,.label{font-weight:600;p
 .teks{width:100%;min-height:50px;padding:.7rem .9rem;border:2px solid var(--tinta);border-radius:var(--r);background:#fff;color:var(--tinta)}
 textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .salah:empty{display:none}.salah{color:var(--salah);font-weight:600}
-.jujur{display:grid;gap:.35rem;padding-top:1rem;border-top:2px solid color-mix(in srgb,var(--ink) 30%,transparent);font-size:.9375rem}
 
 /* silang */
 .meja{display:grid;grid-template-columns:1fr minmax(16rem,1.25fr) 1fr;gap:1rem;padding:0 clamp(1rem,3vw,2.5rem);align-items:center;text-align:center}
@@ -238,6 +238,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
 .asli{display:grid;grid-template-columns:9rem 1fr;gap:.7rem 1.6rem;align-items:start}.asli img{width:100%;height:auto;aspect-ratio:1;border-radius:var(--r)}.asli dl{grid-template-columns:1fr;gap:0}.asli dd+dt{margin-top:1rem}.asli a{color:inherit}
 .foto{position:relative}.foto button{display:block;width:100%;padding:0;border:0;border-radius:var(--r);background:none;cursor:help}
 .kredit{position:absolute;z-index:4;left:0;top:calc(100% + .4rem);width:max-content;max-width:min(17rem,calc(100vw - 4rem));padding:.55rem .75rem;border-radius:var(--r-kecil);background:var(--tinta);color:var(--krem);font-size:.875rem;text-align:left;visibility:hidden;opacity:0;transition:opacity .15s ease,visibility .15s}
+.taruh .kredit{top:auto;bottom:.6rem;left:.6rem;max-width:calc(100% - 1.2rem);pointer-events:none} /* di dalam foto, dan ketukan warna tetap tembus */
 .kredit::before{content:"";position:absolute;inset:-.5rem 0 auto;height:.5rem} /* jembatan supaya kursor bisa pindah ke tautannya */
 .foto:is(:hover,:focus-within) .kredit{visibility:visible;opacity:1}[data-view=silang] main .kredit{background:var(--krem);color:var(--tinta)}
 .tutup{position:absolute;right:.8rem;top:.8rem;z-index:3;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--tinta);color:#fff;font-size:1.35rem;line-height:1}

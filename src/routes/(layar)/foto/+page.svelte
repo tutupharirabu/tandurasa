@@ -69,20 +69,16 @@
 
 <svelte:head><title>Tanam dari foto | Tandurasa</title></svelte:head>
 
-{#snippet jujur()}
-  <div class="jujur"><p><strong>Sungguhan:</strong> warna kelopak dan bagian tengah dihitung dari fotomu, di perangkat ini. Foto tidak diunggah.</p><p><strong>Simulasi:</strong> pengenalan jenis bunga dan pembuatan bentuk 3D dari foto. Bentuk awal selalu sama, lalu kamu yang memilih bentuk paling mirip.</p></div>
-{/snippet}
-{#snippet kredit()}<p class="catat">Foto contoh: kembang sepatu kuning, oleh gnuckx (CC0).</p>{/snippet}
-
-<div class="kepala"><div><h1>Tanam dari foto</h1><p>Pilih foto satu bunga dari dekat. Warnanya kami ambil untuk bunga 3D-mu.</p></div></div>
-<div class="dua">
+<div class="kepala"><div><h1>Tanam dari foto</h1><p>Pilih foto satu bunga dari dekat. Warnanya kami ambil untuk bunga 3D-mu, dan fotonya tidak diunggah.</p></div></div>
+<div class={['dua', { tunggal: !P }]}>
   <div>
     <!-- svelte-ignore a11y_no_static_element_interactions (seret hanya pelengkap tombol Pilih foto) -->
-    <div class={['taruh', { kosongan: !P, seret }]} style:--ar={P ? (P.img.width / P.img.height).toFixed(4) : undefined}
+    <div class={['taruh', { kosongan: !P, seret, foto: P?.sample }]} style:--ar={P ? (P.img.width / P.img.height).toFixed(4) : undefined}
       ondragover={e => { e.preventDefault(); seret = true; }} ondragleave={() => { seret = false; }} ondrop={e => { e.preventDefault(); seret = false; baca(e.dataTransfer.files[0]); }}>
       {#if P}
         <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (padanan papan ketiknya tombol warna di bawah foto) -->
-        <img src={P.url} alt="Foto bunga yang kamu pilih" onclick={ketuk}>
+        <img src={P.url} alt="Foto bunga yang kamu pilih" aria-describedby={P.sample ? 'kredit-contoh' : undefined} onclick={ketuk}>
+        {#if P.sample}<p class="kredit" id="kredit-contoh">Foto contoh: kembang sepatu kuning, oleh gnuckx (CC0).</p>{/if}
         {#if P.pin}<span class="pin" style:left="{P.pin[0]}%" style:top="{P.pin[1]}%"></span>{/if}
         {#if !P.an}<p class="tunggu" role="status">Mengambil warna dari foto…</p>{/if}
       {:else}
@@ -102,13 +98,12 @@
         <button type="button" class="link" onclick={ganti} style="width:auto;border:0;background:none">Ganti foto</button>
       </div>
       <p style="margin-top:.5rem">Warna kelopak salah? Ketuk kelopak di foto, atau pilih warna di atas.</p>
-      {#if P.sample}{@render kredit()}{/if}
     {/if}
     <input type="file" accept="image/*" hidden bind:this={berkas} onchange={dariInput}>
     <input type="file" accept="image/*" capture="environment" hidden bind:this={kamera} onchange={dariInput}>
   </div>
-  <div class="kolom" id="panel" bind:this={panel}>
-    {#if P?.an}
+  {#if P}<div class="kolom" id="panel" bind:this={panel}>
+    {#if P.an}
       <!-- Kelopak terang butuh latar gelap supaya warnanya terbaca. -->
       <Hidup g={P.genom()} label="Pratinjau bunga 3D" gelap={G.hexLab(P.an.petal)[0] > .78} bentuk={P.form} />
       <form novalidate class="kolom" onsubmit={tanam}>
@@ -128,7 +123,5 @@
         <div class="langkah" role="group" aria-labelledby="lk"><button type="button" aria-label="Kurangi kelopak" onclick={() => setN(P.n - 1)}>−</button><output>{P.n}</output><button type="button" aria-label="Tambah kelopak" onclick={() => setN(P.n + 1)}>+</button></div>
       </div>
     {/if}
-    {@render jujur()}
-    {#if !P}{@render kredit()}{/if}
-  </div>
+  </div>{/if}
 </div>
