@@ -47,7 +47,7 @@
   const petak = $derived([
     { id: 'aku', name: kebun.nama ? 'Petak ' + kebun.nama : 'Petakmu', aku: true, fl: kebun.flowers },
     ...lain,
-    ...(memuat ? [] : USERS.slice(0, Math.max(0, RAMAI - lain.length))).map(u => ({ id: u.id, name: 'Petak ' + u.name, note: u.note[0].toUpperCase() + u.note.slice(1) + '.', fake: true, fl: SHARED.filter(f => f.user === u.id) }))
+    ...(memuat ? [] : USERS.slice(0, Math.max(0, RAMAI - lain.length))).map(u => ({ id: u.id, name: 'Petak ' + u.name, note: u.note[0].toUpperCase() + u.note.slice(1) + '.', fl: SHARED.filter(f => f.user === u.id) }))
   ].map((p, i) => ({ ...p, b: BAND[i % 5], s: SOIL[i % 5], fl: p.fl.filter(cocok) })).filter(p => p.fl.length));
 </script>
 
@@ -66,7 +66,7 @@
 <div bind:this={daftar} class={{ bergambar: !petak.length && !memuat }} style:--sisa="31rem">
   {#each petak as p, i (p.id)}
     <section class="petak" style:--b={p.b} style:--s={p.s} aria-label={p.name}>
-      <header><h2>{p.name}</h2>{#if p.note}<p>{p.note}</p>{/if}{#if p.fake}<p class="catat">Pengguna contoh</p>{/if}{#if p.aku}<p>{akun.kode && akun.tampil && !akun.sembunyi ? 'Tampil untuk semua orang.' : 'Hanya kamu yang melihat petak ini.'}</p><button type="button" class="link" onclick={() => { mengatur = true; }}>{akun.kode && akun.tampil ? 'Atur' : 'Tampilkan ke semua orang'}</button>{/if}</header>
+      <header><h2>{p.name}</h2>{#if p.note}<p>{p.note}</p>{/if}{#if p.aku}<p>{akun.kode && akun.tampil && !akun.sembunyi ? 'Tampil untuk semua orang.' : 'Hanya kamu yang melihat petak ini.'}</p><button type="button" class="link" onclick={() => { mengatur = true; }}>{akun.kode && akun.tampil ? 'Atur' : 'Tampilkan ke semua orang'}</button>{/if}</header>
       <div class="baris">{#each p.fl as f, k (f.id)}<BungaTombol {f} i={k + i} onclick={() => { buka = f; }} />{/each}</div>
     </section>
   {:else}{#if !memuat}

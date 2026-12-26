@@ -210,7 +210,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Memuat kebun orang lain | Petak sendiri tampil dulu, "Memuat kebun orang lain…" di bawahnya |
 | Kebun orang lain gagal dimuat | Pengguna contoh mengisi taman, dengan "Coba lagi" di bawahnya |
 | Masih ada kebun lain | Dibuka dengan 10 kebun, lalu "Tampilkan 10 kebun lagi" di bawahnya. Saat pencarian kosong, tombolnya menjadi "Cari di 10 kebun berikutnya" <!-- 2026-12-26: "ketika buka batasi hanya 10 saja, nanti bisa view more dong untuk menampilkan 10 berikutnya" --> |
-| Kebun sungguhan kurang dari empat | Pengguna contoh mengisi sampai empat petak, tetap berlabel "Pengguna contoh" |
+| Kebun sungguhan kurang dari empat | Pengguna contoh mengisi sampai empat petak, tanpa label |
 | Petak sendiri di taman | Selalu menyebut siapa yang bisa melihatnya |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
@@ -228,7 +228,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "tanda [U+00B7] hilangkan dari keseluruhan projek tandurasa dan ganti menjadi |" -->
 - Judul tab: `<nama layar> | Tandurasa`. Halaman depan hanya `Tandurasa`.
-- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya "Pengguna contoh" di petak. Layar silang tidak memakai keterangan simulasi atau penjelasan cara undian.
+- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya di layar foto. Petak pengguna contoh tidak diberi label <!-- 2026-12-26: "jangan tampilkan kata kata "Pengguna contoh" dong" -->. Layar silang tidak memakai keterangan simulasi atau penjelasan cara undian.
   <!-- 2026-12-26: "ini hapus saja" (penjelasan undian), "ini juga hilangkan" (baris Simulasi di layar silang) -->
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "hapus ini" (kotak di halaman depan), "ini hilangkan juga" (kaki layar) -->
