@@ -7,7 +7,7 @@
 
   const FORMS = [['hibiscus-rosa-sinensis', 'Lebar bergelombang'], ['cosmos-sulphureus', 'Kenikir'], ['catharanthus-roseus', 'Datar'], ['plumeria-rubra', 'Memuntir'], ['helianthus-annuus', 'Matahari'], ['dahlia-pinnata', 'Berlapis'], ['rosa-chinensis', 'Mawar'], ['tulipa-gesneriana', 'Cawan'], ['phalaenopsis-amabilis', 'Anggrek']].map(([s, l]) => [PRESET[s], l]).concat(PILIHAN.map(([k, l]) => [BENTUK_LAIN[k], l]));
 
-  const ilmiah = c => (species(c.slug) ?? c.jenis).scientific_name, sebutan = c => c.nama ?? species(c.slug).common_name;
+  const ilmiah = c => (species(c.slug) ?? c.jenis).scientific_name, sebutan = c => c.nama ?? species(c.slug).common_name, kunci = c => c && (c.slug ?? c.jenis.gbif);
 
   class Foto {
     dasar = $state.raw(FORMS[0][0]); // genom yang diwarnai
@@ -20,7 +20,7 @@
     sw = $state(null);
     kenal = $state('');       // '' | 'cari' | pesan gagal
     hasil = $state.raw(null); // { calon, yakin } dari /api/kenali
-    calon = $state.raw(null); // calon yang dipilih
+    calon = $state.raw(null); // jenis yang dipilih, wajib ada sebelum ditanam
     #nama = '';               // nama yang terisi otomatis, boleh diganti calon berikutnya
     constructor(img, url, thumb, sample) { Object.assign(this, { img, url, thumb, sample }); }
     genom() {
@@ -31,9 +31,12 @@
       return { ...g, c: [a.petal, a.tip, a.eye], pat: a.hasEye ? 'eye' : b.pat === 'spot' ? 'spot' : 'vein', eye: a.hasEye ? .3 : b.eye, cc: [c2, G.shift(c2, .16, 1.1)] };
     }
     bentuk(g) { this.dasar = g; this.n = Math.min(24, g.n); }
+    /** Calon dari Pl@ntNet, ditambah yang dipilih sendiri dari daftar. */
+    get pilihan() { const h = this.hasil?.calon ?? []; return this.calon && !h.some(c => kunci(c) === kunci(this.calon)) ? [...h, this.calon] : h; }
     pakai(c) {
-      const s = c && (species(c.slug) ?? c.jenis), g = s && bentukMirip(s); this.calon = c; this.milik = g && !FORMS.some(([q]) => q === g) ? g : null; if (g) this.bentuk(g);
-      if (this.name === this.#nama) this.name = this.#nama = c ? sebutan(c).slice(0, 32) : '';
+      if (this.kenal !== 'cari') this.kenal = '';
+      const g = bentukMirip(species(c.slug) ?? c.jenis); this.calon = c; this.milik = g && !FORMS.some(([q]) => q === g) ? g : null; if (g) this.bentuk(g);
+      if (this.name === this.#nama) this.name = this.#nama = sebutan(c).slice(0, 32);
     }
   }
   // Foto yang sedang dikerjakan bertahan saat pindah layar.
@@ -49,10 +52,11 @@
   import Hidup from '#lib/komponen/Hidup.svelte';
   import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
   import Lencana from '#lib/komponen/Lencana.svelte';
+  import PilihJenis from '#lib/komponen/PilihJenis.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
 
   const sentuh = matchMedia('(pointer:coarse)').matches;
-  let err = $state(''), salah = $state(''), seret = $state(false);
+  let err = $state(''), salah = $state(''), seret = $state(false), memilih = $state(false);
   let berkas = $state(), kamera = $state(), pilih = $state(), nama = $state(), panel = $state(), jawaban = $state();
   let ditanam = false;
   onDestroy(() => { job++; if (P && (!P.an || ditanam)) P = null; });
@@ -68,7 +72,7 @@
       const s = Math.min(c.width, c.height), th = document.createElement('canvas'); th.width = th.height = 176; th.getContext('2d').drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, 176, 176);
       const me = P = new Foto(c, c.toDataURL('image/jpeg', .85), th.toDataURL('image/jpeg', .72), sample); err = '';
       setTimeout(async () => {
-        if (P !== me) return; me.auto = me.an = G.analyze(me.img); await tick();
+        if (P !== me) return; me.auto = me.an = G.analyze(me.img); if (sample) me.pakai({ slug: 'hibiscus-rosa-sinensis' }); await tick();
         if (phone.current) panel?.querySelector('.hidup')?.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
       }, calm.matches ? 60 : 900);
     }; im.src = src;
@@ -83,15 +87,18 @@
     const me = P; if (me.kenal === 'cari') return; me.kenal = 'cari';
     try {
       const body = await new Promise(r => me.img.toBlob(r, 'image/jpeg', .9)), r = await fetch('/api/kenali', { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body, signal: AbortSignal.timeout(65000) }); if (!r.ok) throw r.status;
-      me.hasil = await r.json(); me.kenal = ''; if (me.hasil.yakin) me.pakai(me.hasil.calon[0]);
-    } catch (e) { me.kenal = e === 429 ? 'Terlalu sering mencoba. Tunggu satu menit, lalu coba lagi.' : e === 503 ? 'Jatah pengenalan hari ini sudah habis. Kamu tetap bisa menanamnya sekarang.' : 'Bunganya belum bisa dikenali karena layanannya tidak menjawab. Coba lagi, atau langsung tanam.'; return; }
+      me.hasil = await r.json(); me.kenal = ''; if (me.hasil.yakin && !me.calon) me.pakai(me.hasil.calon[0]); // yang sudah dipilih sendiri tidak ditimpa
+    } catch (e) { me.kenal = e === 429 ? 'Terlalu sering mencoba. Tunggu satu menit, lalu coba lagi.' : e === 503 ? 'Jatah pengenalan hari ini sudah habis. Pilih sendiri jenisnya dari daftar.' : 'Bunganya belum bisa dikenali karena layanannya tidak menjawab. Coba lagi, atau pilih sendiri jenisnya.'; return; }
     await tick(); if (P === me) jawaban?.focus({ preventScroll: true });
   }
   async function ganti() { job++; P = null; err = salah = ''; await tick(); pilih.focus(); }
   const setN = n => { P.n = Math.max(Math.min(3, P.dasar.n), Math.min(24, n)); };
+  async function pakai(c) { P.pakai(c); salah = ''; await tick(); jawaban?.focus({ preventScroll: true }); }
   function tanam(e) {
-    e.preventDefault(); const name = P.name.trim(); if (!name) { salah = 'Beri nama dulu supaya bisa ditanam.'; nama.focus(); return; }
-    const f = { origin: 'foto', name, slug: P.calon?.slug ?? null, g: P.genom(), thumb: P.thumb }; if (P.calon?.jenis) f.jenis = P.calon.jenis; if (P.sample) f.sample = true; ditanam = true; kebun.tanam(f);
+    e.preventDefault();
+    if (!P.calon) { if (P.pilihan.length) { salah = 'Pilih dulu jenisnya di atas.'; jawaban.querySelector('button').focus(); } else memilih = true; return; }
+    const name = P.name.trim(); if (!name) { salah = 'Beri nama dulu supaya bisa ditanam.'; nama.focus(); return; }
+    const f = { origin: 'foto', name, slug: P.calon.slug ?? null, g: P.genom(), thumb: P.thumb }; if (P.calon.jenis) f.jenis = P.calon.jenis; if (P.sample) f.sample = true; ditanam = true; kebun.tanam(f);
   }
 </script>
 
@@ -106,7 +113,7 @@
       {#if P}
         <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (padanan papan ketiknya tombol warna di bawah foto) -->
         <img src={P.url} alt="Foto bunga yang kamu pilih" aria-describedby={P.sample ? 'kredit-contoh' : undefined} onclick={ketuk}>
-        {#if P.sample}<p class="kredit" id="kredit-contoh">Foto contoh: kembang sepatu kuning, oleh gnuckx (CC0).</p>{/if}
+        {#if P.sample}<p class="kredit" id="kredit-contoh">Foto: kembang sepatu kuning, oleh gnuckx (CC0).</p>{/if}
         {#if P.pin}<span class="pin" style:left="{P.pin[0]}%" style:top="{P.pin[1]}%"></span>{/if}
         {#if !P.an}<p class="tunggu" role="status">Mengambil warna dari foto…</p>{/if}
       {:else}
@@ -134,22 +141,25 @@
     {#if P.an}
       <!-- Kelopak terang butuh latar gelap supaya warnanya terbaca. -->
       <Hidup g={P.genom()} label="Pratinjau bunga 3D" gelap={G.hexLab(P.an.petal)[0] > .78} bentuk={P.dasar} />
-      {#if P.hasil}
+      {#if P.hasil || P.calon}
         <div tabindex="-1" bind:this={jawaban} role="group" aria-labelledby="ljenis">
-          {#if P.hasil.calon.length}
-            <p class="label" id="ljenis">{P.hasil.yakin ? 'Sepertinya ini' : 'Mungkin salah satu dari ini'}</p>
+          {#if P.pilihan.length}
+            <p class="label" id="ljenis">{!P.hasil?.calon.length ? 'Jenisnya' : P.hasil.yakin ? 'Sepertinya ini' : 'Mungkin salah satu dari ini'}</p>
             <div class="calon">
-              {#each P.hasil.calon as c (c.slug ?? c.jenis.gbif)}<button type="button" aria-pressed={P.calon === c} onclick={() => P.pakai(c)}><b>{sebutan(c)}</b>{#if sebutan(c) !== ilmiah(c)}<em>{ilmiah(c)}</em>{/if}<Lencana f={c} /></button>{/each}
-              <button type="button" aria-pressed={!P.calon} onclick={() => P.pakai(null)}><b>Tidak yakin</b><span>Tanam tanpa jenis</span></button>
+              {#each P.pilihan as c (kunci(c))}<button type="button" aria-pressed={kunci(P.calon) === kunci(c)} onclick={() => { P.pakai(c); salah = ''; }}><b>{sebutan(c)}</b>{#if sebutan(c) !== ilmiah(c)}<em>{ilmiah(c)}</em>{/if}<Lencana f={c} /></button>{/each}
+              <button type="button" onclick={() => { memilih = true; }}><b>{P.pilihan.length > (P.hasil?.calon.length ?? 0) ? 'Ganti jenis' : 'Bukan ini'}</b><span>Pilih sendiri dari daftar</span></button>
             </div>
-            <p class="catat">Dikenali oleh <a href="https://plantnet.org/" target="_blank" rel="noreferrer">Pl@ntNet</a>, dan bisa saja keliru.</p>
+            {#if P.hasil?.calon.length}<p class="catat">Dikenali oleh <a href="https://plantnet.org/" target="_blank" rel="noreferrer">Pl@ntNet</a>, dan bisa saja keliru.</p>{/if}
           {:else}
-            <p id="ljenis">Bunga ini belum bisa dikenali. Coba foto yang lebih dekat dan terang, atau langsung tanam.</p>
+            <p id="ljenis" style="margin-bottom:.6rem">Bunga ini belum bisa dikenali. Coba foto yang lebih dekat dan terang, atau pilih sendiri jenisnya.</p>
+            <button type="button" class="btn alt" onclick={() => { memilih = true; }}>Pilih sendiri</button>
           {/if}
         </div>
-      {:else}
+      {/if}
+      {#if !P.hasil}
         <div class="minta">
           <button type="button" class="btn alt" aria-disabled={P.kenal === 'cari'} aria-describedby="kirim" onclick={kenali}>{P.kenal === 'cari' ? 'Mengenali…' : 'Kenali bunga ini'}</button>
+          {#if !P.calon}<button type="button" class="btn alt" onclick={() => { memilih = true; }}>Pilih sendiri</button>{/if}
           <p class="catat" id="kirim" role="status">{P.kenal === 'cari' ? 'Biasanya beberapa detik, kadang sampai setengah menit.' : 'Fotonya dikirim ke Pl@ntNet untuk dikenali, dan tidak disimpan.'}</p>
           <p class="salah" role="alert">{P.kenal === 'cari' ? '' : P.kenal}</p>
         </div>
@@ -173,3 +183,5 @@
     {/if}
   </div>{/if}
 </div>
+
+{#if memilih}<PilihJenis petal={P.an.petal} onpilih={pakai} onclose={() => { memilih = false; }} />{/if}

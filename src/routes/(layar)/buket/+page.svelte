@@ -87,7 +87,7 @@
   <div class="bergambar">
     <div class="kepala"><div><h1>Rangkai buket</h1></div></div>
     <Ilustrasi adegan={adeganBuket} />
-    <div class="kosong"><h2>Belum ada bunga untuk dirangkai</h2><p>Buket memakai bunga dari kebunmu: preset, dari foto, dan hasil persilangan.</p><div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div></div>
+    <div class="kosong"><h2>Belum ada bunga untuk dirangkai</h2><p>Buket memakai bunga yang tumbuh di kebunmu.</p><div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam dari koleksi</button><a class="btn alt" href="/foto">Tanam dari foto</a></div></div>
   </div>
 {:else}
   <!-- svelte-ignore a11y_no_static_element_interactions (hanya menutup daftar) -->
@@ -108,7 +108,7 @@
       </div>
     {/if}
     <div class="sisi kiri">
-      {#if F.length}{@render sisi(F.slice(0, half), 0)}{:else}<div class="ajak"><p>Kebunmu kosong. Buket ini tetap bisa diatur, tapi butuh bunga baru untuk ditambah.</p><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button></div>{/if}
+      {#if F.length}{@render sisi(F.slice(0, half), 0)}{:else}<div class="ajak"><p>Kebunmu kosong. Buket ini tetap bisa diatur, tapi butuh bunga baru untuk ditambah.</p><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam dari koleksi</button></div>{/if}
     </div>
     <div class="pentas">
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_no_interactive_element_to_noninteractive_role (bisa diatur penuh dengan papan ketik) -->

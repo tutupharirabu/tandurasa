@@ -1,5 +1,4 @@
-/* DATA CONTOH. Bentuk objeknya mengikuti respons daftar tanaman Trefle v1 supaya nanti bisa ditukar.
- id, image_url, year = null artinya belum diambil dari Trefle. Nama ilmiah, penulis, dan suku dicek di GBIF;
+/* Koleksi 12 jenis. Bentuk objeknya mengikuti respons Trefle v1, sama dengan spesies.json. Nama ilmiah, penulis, dan suku dicek di GBIF;
  sebaran dan fakta singkat dicek di Wikipedia (bahasa Inggris) pada 26 Des 2026. */
 const T = (slug, id_name, sci, author, family, famId, native, fact) => ({
   id: null, common_name: id_name, slug, scientific_name: sci, year: null, bibliography: null, author, status: 'accepted', rank: 'species',
@@ -7,7 +6,6 @@ const T = (slug, id_name, sci, author, family, famId, native, fact) => ({
   links: { self: '/api/v1/species/' + slug, plant: '/api/v1/plants/' + slug }, x_sebaran: native, x_fakta: fact
 });
 const TREFLE_SAMPLE = {
-  meta: { sample: true, total: 12 },
   data: [
     T('hibiscus-rosa-sinensis', 'Kembang sepatu', 'Hibiscus rosa-sinensis', 'L.', 'Malvaceae', 'kapas-kapasan', 'Hibrida budidaya dari Pasifik Barat', 'Bunga nasional Malaysia. Hibrida kuno ini diciptakan orang Polinesia dari dua jenis Hibiscus.'),
     T('jasminum-sambac', 'Melati putih', 'Jasminum sambac', '(L.) Aiton', 'Oleaceae', 'zaitun-zaitunan', 'Bhutan dan India', 'Salah satu dari tiga bunga nasional Indonesia. Harumnya dipakai untuk parfum dan teh melati.'),
@@ -55,17 +53,17 @@ const F = (id, user, origin, name, slug, g, extra) => Object.assign({ id, user, 
 const P = (id, user, slug) => F(id, user, 'preset', TREFLE_SAMPLE.data.find(d => d.slug === slug).common_name, slug, PRESET[slug]);
 const SHARED = [
   P('s1', 'ratih', 'hibiscus-rosa-sinensis'), P('s2', 'ratih', 'dahlia-pinnata'), P('s3', 'ratih', 'tulipa-gesneriana'),
-  F('s4', 'ratih', 'foto', 'Merah pagar tetangga', null, mod('cosmos-sulphureus', { n: 11, c: ['#C81E3C', '#F0567A', '#4A0A1E'], cc: ['#FBD24A', '#7A1E12'], seed: 51 })),
-  F('s5', 'ratih', 'silang', 'Bara senja', null, mod('dahlia-pinnata', { n: 9, wid: .25, layers: 4, c: ['#F47A12', '#E0342B', '#5A0A20'], pat: 'eye', eye: .3, seed: 52 }), { parents: ['Dahlia', 'Kembang sepatu'] }),
-  F('s6', 'bima', 'foto', 'Ungu depan stasiun', null, mod('helianthus-annuus', { n: 14, c: ['#7A5BD0', '#B9A2F2', '#33175E'], cc: ['#4A0E1E', '#F9B61E'], seed: 53 })),
+  F('s4', 'ratih', 'foto', 'Merah pagar tetangga', null, mod('cosmos-sulphureus', { n: 11, c: ['#C81E3C', '#F0567A', '#4A0A1E'], cc: ['#FBD24A', '#7A1E12'], seed: 51 }), { slug: 'cosmos-bipinnatus' }),
+  F('s5', 'ratih', 'silang', 'Bara senja', null, mod('dahlia-pinnata', { n: 9, wid: .25, layers: 4, c: ['#F47A12', '#E0342B', '#5A0A20'], pat: 'eye', eye: .3, seed: 52 }), { slug: 'dahlia-coccinea', parents: ['Dahlia', 'Kembang sepatu'] }),
+  F('s6', 'bima', 'foto', 'Ungu depan stasiun', null, mod('helianthus-annuus', { n: 14, c: ['#7A5BD0', '#B9A2F2', '#33175E'], cc: ['#4A0E1E', '#F9B61E'], seed: 53 }), { slug: 'echinacea-purpurea' }),
   P('s7', 'bima', 'helianthus-annuus'), P('s8', 'bima', 'catharanthus-roseus'),
-  F('s9', 'bima', 'foto', 'Biru gang tiga', null, mod('catharanthus-roseus', { n: 6, c: ['#4C7FE0', '#A9C8F7', '#1C2C74'], cc: ['#FCE27A', '#FFF'].map(x => x === '#FFF' ? '#FFFFFF' : x), wid: .4, seed: 54 })),
+  F('s9', 'bima', 'foto', 'Biru gang tiga', null, mod('catharanthus-roseus', { n: 6, c: ['#4C7FE0', '#A9C8F7', '#1C2C74'], cc: ['#FCE27A', '#FFF'].map(x => x === '#FFF' ? '#FFFFFF' : x), wid: .4, seed: 54 }), { slug: 'vinca-major' }),
   P('s10', 'sekar', 'phalaenopsis-amabilis'),
-  F('s11', 'sekar', 'silang', 'Anggrek api', null, mod('phalaenopsis-amabilis', { c: ['#F9A01B', '#F4552D', '#A3163A'], pat: 'spot', mix: .8, ruf: .14, cc: ['#FCE27A', '#7A1040'], seed: 55 }), { parents: ['Anggrek bulan', 'Dahlia'] }),
-  F('s12', 'sekar', 'silang', 'Teratai malam', null, mod('nelumbo-nucifera', { c: ['#C9B8F5', '#5B3FB8', '#2A1660'], n: 10, seed: 56 }), { parents: ['Seroja', 'Ungu depan stasiun'] }),
+  F('s11', 'sekar', 'silang', 'Anggrek api', null, mod('phalaenopsis-amabilis', { c: ['#F9A01B', '#F4552D', '#A3163A'], pat: 'spot', mix: .8, ruf: .14, cc: ['#FCE27A', '#7A1040'], seed: 55 }), { slug: 'phalaenopsis-cornu-cervi', parents: ['Anggrek bulan', 'Dahlia'] }),
+  F('s12', 'sekar', 'silang', 'Dahlia malam', null, mod('nelumbo-nucifera', { c: ['#C9B8F5', '#5B3FB8', '#2A1660'], n: 10, seed: 56 }), { slug: 'dahlia-imperialis', parents: ['Seroja', 'Ungu depan stasiun'] }),
   P('s13', 'sekar', 'rosa-chinensis'),
   P('s14', 'togar', 'jasminum-sambac'), P('s15', 'togar', 'plumeria-rubra'), P('s16', 'togar', 'cananga-odorata'), P('s17', 'togar', 'cosmos-sulphureus'),
-  F('s18', 'togar', 'foto', 'Kuning kebun nenek', null, mod('nelumbo-nucifera', { layers: 2, n: 9, elev: .4, c: ['#FFF3C4', '#F9C531', '#E88A1A'], ctr: 'disc', cr: .22, cc: ['#8A9A2D', '#F9B61E'], seed: 57 }))
+  F('s18', 'togar', 'foto', 'Kuning kebun nenek', null, mod('nelumbo-nucifera', { layers: 2, n: 9, elev: .4, c: ['#FFF3C4', '#F9C531', '#E88A1A'], ctr: 'disc', cr: .22, cc: ['#8A9A2D', '#F9B61E'], seed: 57 }), { slug: 'gazania-rigens' })
 ];
 // Hamparan di halaman depan memakai genom yang sama dengan taman.
 const FIELD = [

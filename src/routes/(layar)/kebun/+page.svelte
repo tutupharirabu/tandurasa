@@ -21,14 +21,14 @@
 
 <div class="kepala">
   <div><h1>Kebunku</h1>
-    <p>{kebun.nama ? `Halo, ${kebun.nama}. ` : ''}{fl.length ? `${fl.length} bunga tumbuh di sini, ${tempat}` : 'Tanahnya masih kosong. Mulai dengan satu bunga preset, atau foto bunga di dekatmu.'}</p>
+    <p>{kebun.nama ? `Halo, ${kebun.nama}. ` : ''}{fl.length ? `${fl.length} bunga tumbuh di sini, ${tempat}` : 'Tanahnya masih kosong. Mulai dengan satu bunga dari koleksi, atau foto bunga di dekatmu.'}</p>
     {#if akun.berakhir}<p>Perangkat ini tidak lagi tersambung ke kebun permanenmu. Masukkan kodemu untuk menyambungkannya.</p>{/if}
     <div class="simpanan">
       {#if akun.kode}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>Lihat kode kebun</button>
       {:else}{#if !akun.berakhir}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>Simpan permanen</button>{/if}<button type="button" class="link" onclick={() => { kode = 'masuk'; }}>Punya kode kebun?</button>{/if}
     </div>
   </div>
-  <div class="aksi"><button type="button" class="btn" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
+  <div class="aksi"><button type="button" class="btn" onclick={() => { memilih = true; }}>Tanam dari koleksi</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
 </div>
 <div class="lahan">
   {#each larik as baris, r (r)}

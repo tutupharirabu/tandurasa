@@ -47,10 +47,12 @@ class Kebun {
   lebur(f, induk) {
     const n = { id: uid(), ...f }; this.flowers = [...this.flowers.filter(x => !induk.includes(x.id)), n]; this.tunas = n.id; this.simpan(); return n.id;
   }
-  // Antar perangkat bunga hanya dibandingkan lewat id, jadi yang berganti nama mendapat id baru.
-  namai(id, name) {
-    const f = this.cari(id); if (!f || f.name === name) return id;
-    const n = { ...f, id: uid(), name }; this.flowers = this.flowers.map(x => x === f ? n : x); if (this.tunas === id) this.tunas = n.id; this.simpan(); return n.id;
+  namai(id, name) { const f = this.cari(id); return !f || f.name === name ? id : this.#ubah(f, { name }); }
+  /** Mencatat jenis bunga foto lama yang dulu boleh ditanam tanpa jenis. */
+  kenalkan(id, { slug = null, jenis }) { const f = this.cari(id); if (!f) return; this.#ubah(f, { slug, ...(jenis && { jenis }) }); beri('Jenis ' + f.name + ' sudah dicatat.'); }
+  // Antar perangkat bunga hanya dibandingkan lewat id, jadi yang isinya berubah mendapat id baru.
+  #ubah(f, isi) {
+    const n = { ...f, ...isi, id: uid() }; this.flowers = this.flowers.map(x => x === f ? n : x); if (this.tunas === f.id) this.tunas = n.id; this.simpan(); return n.id;
   }
   cabut(id) {
     const i = this.flowers.findIndex(f => f.id === id); if (i < 0) return; const f = this.flowers[i];

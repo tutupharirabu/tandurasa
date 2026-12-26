@@ -77,7 +77,7 @@ const MARGA = daftar({
   lupin: 'Lupinus Muscari Liatris', delfinium: 'Delphinium Consolida Aconitum Matthiola', digitalis: 'Digitalis Penstemon Antirrhinum Angelonia', hiasin: 'Hyacinthus Pontederia Eichhornia Agave', salvia: 'Salvia Leonotis Pachystachys Justicia Russelia Erythrina', gladiol: 'Gladiolus Crocosmia Freesia Canna', helikonia: 'Heliconia Strelitzia',
   kala: 'Zantedeschia Spathiphyllum Arum Colocasia', narsis: 'Narcissus', amarilis: 'Hippeastrum Amaryllis Crinum Zephyranthes Lycoris Hymenocallis Hemerocallis', telang: 'Clitoria Centrosema Lathyrus Pisum', flamboyan: 'Delonix Caesalpinia Senna Cassia Peltophorum',
   popi: 'Papaver Eschscholzia Paeonia Oenothera', kamelia: 'Camellia Gardenia Ranunculus', kastuba: 'Euphorbia Clematis', daisi: 'Bellis Leucanthemum Aster Symphyotrichum Erigeron Anthemis Matricaria Argyranthemum Osteospermum Coreopsis Bidens Tridax Sphagneticola Wedelia',
-  krisan: 'Chrysanthemum Taraxacum Sonchus Calendula Callistephus', tapakliman: 'Cirsium Centaurea Carduus Vernonia Ageratum Cyanthillium Emilia', violces: 'Viola Torenia Impatiens'
+  krisan: 'Chrysanthemum Taraxacum Sonchus Calendula Callistephus', tapakliman: 'Cirsium Centaurea Carduus Vernonia Ageratum Cyanthillium Emilia Elephantopus', violces: 'Viola Torenia Impatiens'
 });
 const SUKU = daftar({
   bugenvil: 'Nyctaginaceae', hortensia: 'Hydrangeaceae Adoxaceae Viburnaceae', asoka: 'Rubiaceae', tembelekan: 'Verbenaceae', geranium: 'Geraniaceae Primulaceae Polemoniaceae Crassulaceae Boraginaceae Saxifragaceae', azalea: 'Ericaceae Caprifoliaceae', bungur: 'Lythraceae Sapindaceae',

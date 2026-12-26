@@ -10,8 +10,8 @@ export const emptyB = () => ({ items: [], paper: 0, tissue: 0, card: { to: '', f
 export const species = slug => JENIS.get(slug);
 /** Jenis sebuah bunga: dari katalog lewat `slug`, atau `jenis` hasil pengenalan foto untuk yang di luar katalog. */
 export const jenisnya = f => species(f.slug) ?? f.jenis;
-/** Label di bawah nama bunga. Bunga dari foto bisa saja belum dikenali, dan silangan lama memang rekaan. */
-export const tingkat = f => { const s = jenisnya(f); return s ? kelangkaan(s) : f.origin === 'silang' ? 'Rekaan' : 'Belum dikenali'; };
+/** Label di bawah nama bunga. Bunga dari foto bisa saja belum dikenali, dan silangan lama tidak punya jenis. */
+export const tingkat = f => { const s = jenisnya(f); return s ? kelangkaan(s) : f.origin === 'silang' ? 'Silangan' : 'Belum dikenali'; };
 export const uid = () => 'f' + Date.now().toString(36) + (Math.random() * 1e4 | 0).toString(36);
 export const presetFlower = slug => ({ origin: 'preset', name: species(slug).common_name, slug, g: PRESET[slug] });
 

@@ -17,7 +17,7 @@ inclusion: always
 | Masuk, keluar, dan sinkronisasi | `src/lib/akun.svelte.js` |
 | Bentuk kode kebun dan penggabungan, tanpa DOM dan jaringan | `src/lib/sinkron.js` |
 | Yang boleh dilihat orang lain dari sebuah kebun, tanpa DOM dan jaringan | `src/lib/taman.js` |
-| Pengenalan bunga dari foto | `src/lib/kenali.js` memilih jawaban yang layak ditawarkan; `src/lib/server/kenali.js` memanggil Pl@ntNet dan GBIF, dari `src/routes/api/kenali/` |
+| Pengenalan bunga dari foto | `src/lib/kenali.js` memilih jawaban yang layak ditawarkan, dan menyusun daftar untuk `PilihJenis.svelte` dari katalog dan `bunga/umum.json` (buatan `scripts/umum.js`); `src/lib/server/kenali.js` memanggil Pl@ntNet dan GBIF, dari `src/routes/api/kenali/` |
 | Laporan masalah dari pengunjung | `src/lib/lapor.js` menyusun isinya; `src/lib/server/lapor.js` membuat issue GitHub, dari `src/routes/api/lapor/` |
 | Akses database dan cookie sesi | `src/lib/server/kebun.js`, dipanggil `src/routes/api/` |
 | Skema database | File baru bernomor di `migrations/`. Jangan mengubah yang lama |

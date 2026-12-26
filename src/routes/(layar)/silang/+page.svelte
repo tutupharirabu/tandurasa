@@ -66,7 +66,7 @@
     <Ilustrasi adegan={kebun.flowers.length ? pot.satu : pot.kosong} />
     <div class="kosong">
       <h2>{kebun.flowers.length ? 'Tinggal satu bunga lagi' : 'Butuh dua bunga di kebunmu'}</h2><p>Persilangan memakai bunga yang sudah kamu tanam.</p>
-      <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
+      <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam dari koleksi</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
     </div>
   </div>
 {:else}

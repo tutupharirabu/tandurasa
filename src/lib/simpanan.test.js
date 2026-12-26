@@ -28,7 +28,7 @@ test('bunga rusak dilewati dan dihitung, sisanya aman', () => {
 test('label kelangkaan ada untuk semua preset, dan jujur untuk bunga tanpa jenis', () => {
   for (const s of Object.keys(PRESET)) assert.match(tingkat(presetFlower(s)), /^(Umum|Jarang|Langka|Sangat langka)$/);
   assert.equal(tingkat({ origin: 'foto', slug: null }), 'Belum dikenali');
-  assert.equal(tingkat({ origin: 'silang', slug: null }), 'Rekaan');
+  assert.equal(tingkat({ origin: 'silang', slug: null }), 'Silangan');
 });
 
 test('jenis hasil foto disimpan kalau lengkap, dan hanya untuk bunga dari foto', () => {

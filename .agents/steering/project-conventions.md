@@ -21,9 +21,9 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 
 | Sungguhan | Simulasi |
 |---|---|
-| Model 3D, warna dari foto, pengenalan jenis lewat Pl@ntNet, buket, simpanan browser, kebun orang lain yang tampil, data dan foto 65 spesies hasil silang | Bentuk 3D dari foto, empat pengguna contoh, hubungan induk dan hasil silang, data 12 preset |
+| Model 3D, warna dari foto, pengenalan jenis lewat Pl@ntNet, buket, simpanan browser, kebun orang lain yang tampil, data 12 bunga koleksi, data dan foto 65 spesies hasil silang | Bentuk 3D dari foto, empat pengguna contoh, hubungan induk dan hasil silang |
 
-Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu dan teks di layar bersamaan.
+Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu. Layar tidak memberi label simulasi atau contoh, tetapi juga tidak menyebut yang masih simulasi sebagai sungguhan.
 
 `README.md` adalah halaman perkenalan untuk calon pengguna, bukan panduan pengembangan. Info teknis ditulis di `.agents/steering/`. Yang masih simulasi tidak boleh dijanjikan di sana.
 <!-- 2026-12-26: "informasi ini seperti informasi marketing aja dong bukan readme untuk pengembangan" -->
@@ -42,13 +42,14 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 |---|---|---|
 | Parameter pembentuk satu bunga | tidak ditampilkan | genom, `g` |
 | Asal bunga | hanya di detail bunga | `origin`: `preset`, `foto`, `silang` |
-| Jenis hasil pengenalan foto | nama ilmiah, atau "Belum dikenali" | `slug` kalau ada di katalog, selain itu `jenis`; dibaca lewat `jenisnya()` |
+| Jenis bunga dari foto, dikenali atau dipilih sendiri | nama ilmiah; "Belum dikenali" hanya di simpanan lama | `slug` kalau ada di katalog, selain itu `jenis`; dibaca lewat `jenisnya()` |
 | Label di bawah nama bunga | tingkat kelangkaan | `tingkat()` di `simpanan.js` |
 | Kebun satu pengguna di taman | petak | `petak`; salinan umumnya di server kolom `petak` |
 | Tempat kosong di kebun | Tanam di sini | `.lubang` |
 | Bunga di dalam buket | tangkai | `items` |
 | Hasil silang | nama spesiesnya | `kid.sp`, dari `SPESIES` |
 | Jumlah catatan temuan di GBIF | Umum, Jarang, Langka, Sangat langka | `kelangkaan()` |
+| 12 bunga yang bisa langsung ditanam | koleksi | `PRESET` |
 | Rahasia pembuka kebun permanen | kode kebun | `kode`, 12 karakter; di layar `MEKAR-XXXX-XXXX-XXXX` |
 | Isi terakhir yang sama di server dan perangkat | tidak ditampilkan | catatan, `kebun.sinkron` |
 | Mencabut bunga | Cabut | `cabut()`, bisa dikembalikan dari `bin` |
@@ -82,4 +83,5 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Bunga merek `HERO` | `bunga/data.js`, tiga berkas logo di `DESIGN.md` §1 |
 | Spesies hasil silang | `FOTO` di `scripts/katalog.js`, `BENTUK` dan `NAMA` di `bunga/spesies.js`, lalu `npm run katalog` |
 | Bentuk bunga di luar katalog | `BENTUK_LAIN`, `MARGA`, `SUKU`, dan `PILIHAN` di `bunga/bentuk.js`; jumlahnya juga di `structure.md` dan `catatan.txt` |
+| Jenis yang bisa dipilih sendiri di layar foto | `NAMA` di `scripts/umum.js`, lalu `node scripts/umum.js`; tiap bentuk di `bentuk.js` minimal punya satu jenis |
 | Token `:root` | `style.css`, `design/themes/tandurasa/tokens.json`, `DESIGN.md` |

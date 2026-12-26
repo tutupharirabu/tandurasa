@@ -108,10 +108,10 @@ Menutup dialog?
 
 ```svelte
 <!-- Benar: kebun/+page.svelte -->
-<button type="button" class="btn">Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a>
+<button type="button" class="btn">Tanam dari koleksi</button><a class="btn alt" href="/foto">Tanam dari foto</a>
 
 <!-- Salah: dua tombol utama berdampingan -->
-<button type="button" class="btn">Tanam bunga preset</button><a class="btn" href="/foto">Tanam dari foto</a>
+<button type="button" class="btn">Tanam dari koleksi</button><a class="btn" href="/foto">Tanam dari foto</a>
 ```
 
 Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
@@ -209,18 +209,19 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi buket |
 | Alamat tidak ditemukan | "Tidak ada yang tumbuh di sini" dengan ilustrasi lubang, tombol ke Taman bersama dan ke Kebunku |
 | Halaman gagal dibuka | "Halaman ini gagal dibuka" dengan "Muat ulang" dan "Ke Taman bersama", di bawah ilustrasi bunga layu |
-| Bunga tanpa jenis | Di tempat tingkat kelangkaan tertulis "Belum dikenali" (dari foto) atau "Rekaan" (silangan lama) |
+| Bunga tanpa jenis | Tidak bisa ditanam lagi <!-- 2026-12-26: "jangan tanam tanpa jenis kan kelihatan lewat label ya, coba cari cara workaround" -->. Yang sudah telanjur tersimpan berlabel "Belum dikenali" (dari foto, dengan tombol "Pilih jenisnya" di kartunya) atau "Silangan" (silangan lama) |
 | Memuat kebun orang lain | Petak sendiri tampil dulu, "Memuat kebun orang lain…" di bawahnya |
 | Kebun orang lain gagal dimuat | Pengguna contoh mengisi taman, dengan "Coba lagi" di bawahnya |
 | Masih ada kebun lain | Dibuka dengan 10 kebun, lalu "Tampilkan 10 kebun lagi" di bawahnya. Saat pencarian kosong, tombolnya menjadi "Cari di 10 kebun berikutnya" <!-- 2026-12-26: "ketika buka batasi hanya 10 saja, nanti bisa view more dong untuk menampilkan 10 berikutnya" --> |
-| Kebun sungguhan kurang dari empat | Pengguna contoh mengisi sampai empat petak, tanpa label |
+| Kebun sungguhan kurang dari empat | Ratih, Bima, Sekar, dan Togar mengisi sampai empat petak, tanpa label. Namanya tetap, tidak diganti petak bertema <!-- 2026-12-27: "engga tetap ratih, bima, sekar, dan togar tetap ada aja" --> |
 | Petak sendiri di taman | Selalu menyebut siapa yang bisa melihatnya |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
 | Belum ada foto | Area taruh foto sendirian di tengah <!-- 2026-12-26: "dikanan itu ga perlu ga sih jadinya taruh tengah aja langsung" --> |
 | Foto sudah dipilih | Kolom kiri selebar fotonya, dan pratinjau mengisi sisanya tanpa ruang kosong di tengah. Hanya dua jarak: 1.4rem antar bagian dan 0.6rem di dalam satu bagian <!-- 2026-12-26: "spacing nya tolong diperbaiki agar sama dong antara semua komponen yang ada disini" --> <!-- 2026-12-26: "jangan sisakan banyak whitespace dong jadi itu yang grid kanan nya perbesar saja hingga kiri" --> |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
-| Mengenali bunga | Tombol "Kenali bunga ini" dengan keterangan ke mana fotonya dikirim, lalu "Mengenali…". Paling banyak tiga calon ditambah "Tidak yakin"; calon pertama terpilih sendiri hanya kalau jauh lebih unggul <!-- 2026-12-26: "aku inginnya bisa teridentifikasi sehingga bisa saja sebuah petak milik pengguna itu unik" --> |
-| Bunga tidak dikenali, jatah habis, atau layanan mati | Penjelasan di tempat tombolnya, dan bunganya selalu tetap bisa ditanam sebagai "Belum dikenali" |
+| Mengenali bunga | Tombol "Kenali bunga ini" dengan keterangan ke mana fotonya dikirim, lalu "Mengenali…". Paling banyak tiga calon ditambah "Bukan ini", yang membuka daftar jenis; calon pertama terpilih sendiri hanya kalau jauh lebih unggul <!-- 2026-12-26: "aku inginnya bisa teridentifikasi sehingga bisa saja sebuah petak milik pengguna itu unik" --> |
+| Bunga tidak dikenali, jatah habis, atau layanan mati | Penjelasan di tempat tombolnya, dan "Pilih sendiri" membuka daftar jenis yang jalan tanpa jaringan, diurutkan dari warna yang paling mirip dengan fotonya |
+| Menanam sebelum ada jenisnya | Daftar jenis langsung terbuka, atau pesan untuk memilih salah satu calon kalau sudah ada |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
 | Belum punya kode kebun | "tersimpan di peramban ini saja" dengan "Simpan permanen" di Kebunku. Tidak pernah memaksa |
@@ -235,9 +236,9 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "tanda [U+00B7] hilangkan dari keseluruhan projek tandurasa dan ganti menjadi |" -->
 - Judul tab: `<nama layar> | Tandurasa`. Halaman depan hanya `Tandurasa`.
-- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya "Belum dikenali" di bunga dari foto. Layar foto tidak memakai keterangan sungguhan dan simulasi, dan kredit foto contohnya di tooltip foto <!-- 2026-12-26: "foto contoh ini taruh di tooltip aja", "itu hilangkan saja" -->. Petak pengguna contoh tidak diberi label <!-- 2026-12-26: "jangan tampilkan kata kata "Pengguna contoh" dong" -->. Layar silang tidak memakai keterangan simulasi atau penjelasan cara undian.
+- **Tidak ada kata "prototipe", "data contoh", "simulasi", "rekaan", atau "preset" di layar mana pun** <!-- 2026-12-26: "ini data contoh hilangkan dong kerasa masih prototype banget kalau gitu" -->. Keterangan yang akan tidak benar dihilangkan barisnya, bukan diganti klaim lain. "Pakai foto contoh" tetap, karena itu nama tombolnya. Layar foto tidak memakai keterangan sungguhan dan simulasi, dan kredit foto contohnya di tooltip foto <!-- 2026-12-26: "foto contoh ini taruh di tooltip aja", "itu hilangkan saja" -->. Petak pengguna contoh tidak diberi label <!-- 2026-12-26: "jangan tampilkan kata kata "Pengguna contoh" dong" -->. Layar silang tidak memakai keterangan simulasi atau penjelasan cara undian.
   <!-- 2026-12-26: "ini hapus saja" (penjelasan undian), "ini juga hilangkan" (baris Simulasi di layar silang) -->
-  Alasan: tidak disebutkan user.
+  Alasan: terasa seperti prototipe.
   <!-- 2026-12-26: "hapus ini" (kotak di halaman depan), "ini hilangkan juga" (kaki layar) -->
 
 ## 9. Penyimpangan yang diketahui
