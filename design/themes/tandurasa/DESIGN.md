@@ -66,7 +66,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 ## 4. Bentuk dan tata letak
 
-- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, dan pin foto.
+- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, dan pin foto. Ujung melengkung penuh hanya untuk dock HP dan pilnya.
 - Garis kontrol 2px `currentColor`.
 - Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
 - Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar` dan `.bawah` (pilihan bungkus) di buket, serta `.layang` di kebun.
@@ -77,7 +77,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 |---|---|
 | ≤ 1000px (hanya di `media.js`) | Kebun 4 kolom, dari 6 |
 | ≤ 900px | Buket jadi satu kolom, bunga pindah ke bawahnya |
-| ≤ 720px | Navigasi pindah ke bawah layar dengan ikon, kebun 3 kolom, dialog satu kolom |
+| ≤ 720px | Navigasi jadi dock `--tinta` yang melayang di bawah layar dengan ujung melengkung penuh (99px, juga pilnya), dengan ikon, label, dan pil `--mentega` untuk yang aktif. Jaraknya dari bawah dipakai bersama lewat `--dock`. Kebun 3 kolom, dialog satu kolom |
 | ≤ 350px | Alat buket dirapatkan |
 
 Di layar kosong berilustrasi (`.bergambar`), gambar berada di tengah sisa layar dengan teks dan tombol rata tengah di bawahnya; judul layar seperti "Rangkai buket" tetap di kiri atas <!-- 2026-12-26: "taruh ditengah ga sih maksudku ini" -->. Tingginya mengikuti tinggi layar dikurangi `--sisa` (tinggi semua yang bukan gambar, diisi per layar), dan di 1280x720 maupun 390x844 judul, teks, dan kedua tombol tetap terlihat tanpa menggulir. Ukuran gambar ikut `viewBox`, jadi tempatnya sudah dipesan dan tidak ada geser tata letak.

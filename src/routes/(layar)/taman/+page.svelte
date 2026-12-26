@@ -57,7 +57,7 @@
   <div><h1>Taman bersama</h1><p>Buka satu bunga untuk melihatnya dari segala sisi.</p></div>
   <div class="saring" role="group" aria-label="Saring bunga" {@attach luncur(filt.o)}>
     {#each SARING as k (k)}<button type="button" class="chip" aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}>{k}</button>{/each}
-    <input class="cari" type="search" aria-label="Cari nama bunga" placeholder="Cari nama bunga" bind:value={filt.q} bind:this={cari}>
+    <div class="kotakcari"><input class="cari" type="search" aria-label="Cari nama bunga" placeholder="Cari nama bunga" bind:value={filt.q} bind:this={cari}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20 20"/></svg></div>
   </div>
 </div>
 {#snippet tambah()}<button type="button" class="btn alt" aria-disabled={menambah} bind:this={tombol} onclick={lanjut}>{menambah ? 'Memuat…' : petak.length ? 'Tampilkan 10 kebun lagi' : 'Cari di 10 kebun berikutnya'}</button>{/snippet}

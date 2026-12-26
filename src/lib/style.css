@@ -78,7 +78,8 @@ main,main:focus-visible{flex:1;outline:0}
 .saring{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .chip{min-height:44px;padding:0 .95rem;border:0;border-radius:var(--r);background:transparent;box-shadow:inset 0 0 0 2px currentColor;font-weight:500}
 .chip[aria-pressed=true]{color:#fff;box-shadow:none}
-.cari{min-height:44px;width:12.5rem;padding:0 .9rem;border:2px solid currentColor;border-radius:var(--r);background:transparent}
+.kotakcari{position:relative;width:13.5rem}.kotakcari svg{position:absolute;left:.8rem;top:50%;translate:0 -50%;pointer-events:none}
+.cari{min-height:44px;width:100%;padding:0 .9rem 0 2.6rem;border:2px solid currentColor;border-radius:var(--r);background:transparent}
 .cari::placeholder{color:inherit;opacity:.7}
 
 /* navigasi dan saringan: ditekan, disapu saat disorot, dan satu pil yang meluncur ke pilihan aktif (geraknya di luncur.js) */
@@ -275,17 +276,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
 }
 @media (max-width:720px){
   .bentuk{flex-wrap:nowrap}
-  html{scroll-padding-bottom:calc(64px + 1rem + env(safe-area-inset-bottom))}
-  .nav{position:fixed;inset:auto 0 0;z-index:20;background:var(--tinta);color:#fff;justify-content:space-around;gap:0;padding:.3rem .3rem max(.3rem,env(safe-area-inset-bottom))}
-  .nav a{flex:1;flex-direction:column;justify-content:center;gap:.1rem;min-height:54px;padding:0;font-size:.8125rem}.nav svg{display:block}.nav i{display:none}
-  .nav a[aria-current]{color:var(--mentega)}.nav a[aria-current]::before{display:none}.nav .cta{box-shadow:none;margin:0}
-  body:not([data-view=depan]){padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-  #toast{bottom:calc(74px + env(safe-area-inset-bottom))}.layang{bottom:calc(76px + env(safe-area-inset-bottom))}
-  .bawah{bottom:calc(62px + .6rem + env(safe-area-inset-bottom))}body:has(.bawah) #toast{bottom:calc(62px + 8.5rem + env(safe-area-inset-bottom))}
+  /* --dock: tinggi navigasi yang melayang beserta jaraknya dari tepi bawah layar */
+  :root{--tepi:max(.6rem,env(safe-area-inset-bottom));--dock:calc(54px + .75rem + var(--tepi))}
+  html{scroll-padding-bottom:calc(var(--dock) + 1rem)}
+  .nav{--ink:var(--mentega);--ground:var(--tinta);position:fixed;inset:auto .75rem var(--tepi);z-index:20;background:var(--tinta);color:#fff;gap:.15rem;padding:.375rem;border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.28)}.nav a,.nav a::before,.nav a::after,.nav a[aria-current]::before{border-radius:99px}
+  .nav a{flex:1 1 auto;min-width:52px;flex-direction:column;justify-content:center;gap:.1rem;min-height:54px;padding:0;font-size:.8125rem}.nav svg{display:block}.nav i{display:none}
+  .nav .cta{box-shadow:none;margin:0}
+  body:not([data-view=depan]){padding-bottom:calc(var(--dock) + .6rem)}
+  /* tanah kebun diteruskan sampai di bawah navigasi */
+  body[data-view=kebun]{padding-bottom:0}.kaki{min-height:calc(var(--dock) + 5rem);padding-bottom:calc(var(--dock) + 1rem)}
+  #toast,.layang{bottom:calc(var(--dock) + .75rem)}
+  .bawah{bottom:calc(var(--dock) + .5rem)}body:has(.bawah) #toast{bottom:calc(var(--dock) + 8.5rem)}
   .hero h1 span{display:block}
   .sapa{flex-direction:column;width:min(100%,19rem)}.sapa .teks{flex:none}
   .petak{grid-template-columns:1fr}.petak header{padding:1.3rem 1rem 0}.baris{padding:1rem 1rem 0;scroll-snap-type:x proximity}.bunga{scroll-snap-align:center}
-  .cari{flex:1;min-width:9rem}
+  .kotakcari{flex:1;min-width:11.5rem}
   .larik .bunga b{font-size:.875rem}.larik{padding:1.1rem .3rem 0}
   .dua,.det,.kartu{grid-template-columns:1fr}
   .taruh{width:min(100%,calc(64vh*var(--ar,1)))}
