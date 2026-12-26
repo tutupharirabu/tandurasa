@@ -113,7 +113,16 @@ body:is([data-view=silang],[data-view=buket]) .nav a[aria-current]::before{box-s
 .kaki{padding:.6rem clamp(1rem,3vw,2.5rem) 1rem;min-height:6rem}
 .layang{position:fixed;right:clamp(1rem,3vw,2.5rem);bottom:1.4rem;z-index:10;width:52px;height:52px;border:0;border-radius:var(--r);background:var(--tinta);color:var(--krem);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:background-color .16s}.layang:hover{background:var(--tinta-muda)}
 .gagal{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;padding:.5rem clamp(1rem,3vw,2.5rem);background:var(--tinta);color:var(--krem)}.gagal p{max-width:75ch}
-.kosong{padding:3rem clamp(1rem,3vw,2.5rem) 5rem;max-width:40rem}.kosong h2{font-size:1.9rem;margin-bottom:.6rem}.kosong .aksi{margin-top:1.2rem}
+.kosong{padding:3rem clamp(1rem,3vw,2.5rem) 5rem;max-width:40rem}.kosong :is(h1,h2){font-size:1.9rem;margin-bottom:.6rem}.kosong .aksi{margin-top:1.2rem}
+
+/* layar kosong berilustrasi: judul layar tetap di kiri atas, gambar dan teksnya di tengah sisa layar */
+main:has(>.bergambar){display:flex;flex-direction:column}
+.bergambar{flex:1;display:flex;flex-direction:column;align-items:center}
+.bergambar>.kepala:first-child{align-self:stretch;padding-bottom:0}
+/* tingginya mengikuti sisa layar, supaya tombol di bawahnya terlihat tanpa menggulir; --sisa adalah tinggi semua yang bukan gambar */
+.ilustrasi{display:block;width:clamp(14rem,(100dvh - var(--sisa,27rem))*1.25,34rem);max-width:calc(100% - 2rem);height:auto;margin-top:auto}
+.bergambar>:last-child{margin-bottom:auto;padding-top:1rem;padding-bottom:2rem;text-align:center}
+.bergambar>:last-child p{margin-inline:auto}.bergambar>:last-child .aksi{justify-content:center;margin-top:1.2rem}
 
 /* kebunku */
 .lahan{padding:0 0 1rem}
@@ -133,7 +142,7 @@ body:is([data-view=silang],[data-view=buket]) .nav a[aria-current]::before{box-s
 .taruh{position:relative;--ar:1;aspect-ratio:var(--ar);width:min(100%,calc(58vh*var(--ar)));border-radius:var(--r);background:var(--taruh);display:grid;place-items:center;text-align:center;overflow:hidden}
 .taruh.kosongan{width:100%;aspect-ratio:auto;min-height:min(58vh,26rem);border:3px dashed var(--tinta)}
 .taruh.seret{background:var(--taruh-aktif)}
-.taruh .isi{padding:1.5rem;display:grid;gap:.9rem;justify-items:center}.taruh .isi h2{font-size:1.8rem}
+.taruh .isi{padding:1.5rem;display:grid;gap:.9rem;justify-items:center}.taruh .ilustrasi{width:15rem;max-width:none;margin:0}.taruh .isi h2{font-size:1.8rem}
 .taruh img{width:100%;height:100%;object-fit:cover;cursor:crosshair}
 .taruh .pin{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--tinta);pointer-events:none}
 .taruh .tunggu{position:absolute;inset:auto 0 0;background:var(--tinta);color:#fff;padding:.8rem 1rem;text-align:left}
@@ -260,6 +269,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .kartu .lihat{position:sticky;top:0;z-index:2;padding:.6rem}.kartu .lihat canvas{width:auto;height:min(40dvh,22rem)}.kartu form{padding:1.2rem;scroll-padding-top:42dvh}
   .alat h1{font-size:1.5rem;width:100%}
   .setir .kecil{padding:0 .4rem}
+  .ilustrasi{width:min(17rem,34dvh)}
 }
 @media (max-width:350px){.setir .kecil{padding:0 .3rem;min-width:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

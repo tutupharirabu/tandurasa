@@ -26,8 +26,10 @@
   import { onDestroy, tick } from 'svelte';
   import { FOTO_CONTOH } from '#lib/bunga/foto-contoh.js';
   import { kebun } from '#lib/kebun.svelte.js';
+  import adeganKamera from '#lib/ilustrasi/kamera.js';
   import { calm, phone } from '#lib/media.js';
   import Hidup from '#lib/komponen/Hidup.svelte';
+  import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
 
   const sentuh = matchMedia('(pointer:coarse)').matches;
@@ -85,6 +87,7 @@
         {#if !P.an}<p class="tunggu" role="status">Mengambil warna dari foto…</p>{/if}
       {:else}
         <div class="isi">
+          <Ilustrasi adegan={adeganKamera} />
           <h2>{sentuh ? 'Ambil atau pilih foto' : 'Taruh foto di sini'}</h2>
           {#if err}<p class="salah" role="alert">{err}</p>{/if}
           <button type="button" class="btn" bind:this={pilih} onclick={() => berkas.click()}>Pilih foto</button>

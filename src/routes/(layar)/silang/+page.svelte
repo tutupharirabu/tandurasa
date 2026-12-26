@@ -5,7 +5,9 @@
   import { satukan } from '#lib/fusi.js';
   import { kebun, persilangan as X } from '#lib/kebun.svelte.js';
   import { calm, phone } from '#lib/media.js';
+  import * as pot from '#lib/ilustrasi/pot.js';
   import Hidup from '#lib/komponen/Hidup.svelte';
+  import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
   import Lencana from '#lib/komponen/Lencana.svelte';
   import Picker from '#lib/komponen/Picker.svelte';
   import Spesies from '#lib/komponen/Spesies.svelte';
@@ -60,9 +62,12 @@
 {/snippet}
 
 {#if kebun.flowers.length < 2 && !X.kid}
-  <div class="kosong">
-    <h2>{kebun.flowers.length ? 'Tinggal satu bunga lagi' : 'Butuh dua bunga di kebunmu'}</h2><p>Persilangan memakai bunga yang sudah kamu tanam.</p>
-    <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
+  <div class="bergambar" style:--sisa="32rem">
+    <Ilustrasi adegan={kebun.flowers.length ? pot.satu : pot.kosong} />
+    <div class="kosong">
+      <h2>{kebun.flowers.length ? 'Tinggal satu bunga lagi' : 'Butuh dua bunga di kebunmu'}</h2><p>Persilangan memakai bunga yang sudah kamu tanam.</p>
+      <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
+    </div>
   </div>
 {:else}
   <div class={['meja', X.kid && 'melebur', menyilang && 'menyilang', panggung && !menyilang && 'mekar']} bind:this={meja}>

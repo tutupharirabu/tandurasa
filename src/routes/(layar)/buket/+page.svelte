@@ -1,9 +1,11 @@
 <script>
   import { tick } from 'svelte';
   import * as B from '#lib/bunga/bouquet.js';
+  import adeganBuket from '#lib/ilustrasi/buket.js';
   import { kebun, rangkaian as R } from '#lib/kebun.svelte.js';
   import { narrow } from '#lib/media.js';
   import { MAX } from '#lib/simpanan.js';
+  import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
   import Lencana from '#lib/komponen/Lencana.svelte';
   import Kartu from '#lib/komponen/Kartu.svelte';
   import Lepas from '#lib/komponen/Lepas.svelte';
@@ -75,8 +77,11 @@
 {#snippet sisi(list, mulai)}{#each list as f, i (f.id)}<Lepas {f} i={i + mulai} penuh={n >= MAX} ontambah={() => R.tambah(f)} onjatuh={e => jatuh(f, e)} />{/each}{/snippet}
 
 {#if !F.length && !n}
-  <div class="kepala"><div><h1>Rangkai buket</h1></div></div>
-  <div class="kosong"><h2>Belum ada bunga untuk dirangkai</h2><p>Buket memakai bunga dari kebunmu: preset, dari foto, dan hasil persilangan.</p><div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div></div>
+  <div class="bergambar">
+    <div class="kepala"><div><h1>Rangkai buket</h1></div></div>
+    <Ilustrasi adegan={adeganBuket} />
+    <div class="kosong"><h2>Belum ada bunga untuk dirangkai</h2><p>Buket memakai bunga dari kebunmu: preset, dari foto, dan hasil persilangan.</p><div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div></div>
+  </div>
 {:else}
   <!-- svelte-ignore a11y_no_static_element_interactions (hanya menutup daftar) -->
   <div class="rangkai" onkeydown={e => { if (e.key === 'Escape' && terbuka) { e.preventDefault(); terbuka = false; dalam.focus(); } }} onpointerdown={e => { if (terbuka && !daftar.contains(e.target) && !dalam.contains(e.target)) terbuka = false; }}>

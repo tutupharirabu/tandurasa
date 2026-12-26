@@ -80,6 +80,8 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 | ≤ 720px | Navigasi pindah ke bawah layar dengan ikon, kebun 3 kolom, dialog satu kolom |
 | ≤ 350px | Alat buket dirapatkan |
 
+Di layar kosong berilustrasi (`.bergambar`), gambar berada di tengah sisa layar dengan teks dan tombol rata tengah di bawahnya; judul layar seperti "Rangkai buket" tetap di kiri atas <!-- 2026-12-26: "taruh ditengah ga sih maksudku ini" -->. Tingginya mengikuti tinggi layar dikurangi `--sisa` (tinggi semua yang bukan gambar, diisi per layar), dan di 1280x720 maupun 390x844 judul, teks, dan kedua tombol tetap terlihat tanpa menggulir. Ukuran gambar ikut `viewBox`, jadi tempatnya sudah dipesan dan tidak ada geser tata letak.
+
 Urutan tumpukan: isi 1 sampai 3, bilah atas 5, daftar buket 8, tombol melayang 10, navigasi HP 20, bunga yang diseret 40, tautan lewati 50. Dialog dan toast berada di top layer browser.
 
 ## 5. Komponen
@@ -128,6 +130,34 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | `Lencana` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit`, langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
 | `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
 
+### Ilustrasi layar kosong
+
+`Ilustrasi` memasang satu adegan dari `src/lib/ilustrasi/`. Gambarnya `aria-hidden`: judul dan teks di sebelahnya sudah menjelaskan.
+<!-- 2026-12-26: "gas, pakai ovnfs ya lalu gaya gambarnya krayon tanpa garis tepi seperti saranmu. dengan geraknya adalah bergerak lalu istirahat dalam jangka waktu tertentu yang akan looping begitu. untuk saat ini cakupannya cukup buket dan 404 dulu untuk lihat hasilnya" -->
+
+| Dipakai di | Adegan | Latar |
+|---|---|---|
+| Buket tanpa bunga | Buket dalam corong kertas: tiga tangkai keluar, corong terbuka jadi lembaran, digulung lagi, tangkai kembali | `--daun` |
+| Halaman tidak ditemukan | Petak tanah berlubang dan sekop; bunga ungu mengintip, mencari ke kiri dan kanan, lalu masuk | `--langit` |
+| Silangkan, belum ada bunga | Dua pot kosong bergantian melompat, lalu saling melongok | `--marun` |
+| Silangkan, baru satu bunga | Bunga di pot kiri melongok ke pot kanan yang kosong, menunggu pasangan | `--marun` |
+| Taman, pencarian tanpa hasil | Kaca pembesar memeriksa tiga lubang; tunas muncul di belakangnya, tepat saat ia tidak melihat | `--langit` |
+| Area taruh foto | Kamera menarik fotonya, memotret, lalu bunga berdiri dari hasil cetaknya | `--taruh` |
+| Halaman gagal dibuka, atau tanpa WebGL2 | Bunga layu mencoba mengangkat kepala, lalu terkulai lagi. Sengaja kecil dan tenang | semua, jadi bayangannya `--tinta` tembus |
+
+<!-- 2026-12-26: "oke udah cocok, lanjut untuk halaman lainnya yang tadi butuh untuk ada animasi nya ketika kosong atau error ya" -->
+
+Tidak dipakai di Kebunku kosong (lubang tanamnya sudah jadi gambarnya) dan di lingkaran "Pilih induk". Keduanya sengaja tanpa ilustrasi.
+
+Gaya gambarnya:
+
+- Isometrik datar (dimetrik 2:1), **tanpa garis tepi**. Sisi dibedakan warna: atas paling terang, kiri sedang, kanan paling gelap, semuanya turunan satu warna palet lewat `shift()`.
+- Permukaan besar punya goresan krayon terang dan gelap searah bidangnya, di dalam bentuknya, dan ikut diproyeksikan. Acaknya `rng(seed)`, sekali saat adegan dibangun, jadi tidak berkedip.
+- Tepi sedikit tidak rata. Tanpa gradien, kilau, buram, atau partikel hiasan.
+- Warnanya dari palet yang sudah ada: tanah, kertas `PAPERS`, tisu `TISSUES`, daun, dan warna preset. Jangan membuat palet baru.
+- Bayangan lantai jejak datar yang lebih gelap dari latarnya.
+- Bunganya SVG, bukan `sprite()`, supaya tetap tampil tanpa WebGL2.
+
 ### Dialog dan pemberitahuan
 
 | Komponen | Dipakai untuk |
@@ -156,6 +186,9 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
 | 1700ms | Bunga tumbuh setelah ditanam |
 | 5s | Ayunan bunga di tanah |
+| 7400ms | Satu putaran ilustrasi layar kosong: istirahat 800ms (atau 900ms di 404) supaya judulnya terbaca, bergerak 3400ms, lalu diam total sampai putaran berikutnya |
+
+Selama ilustrasi istirahat, DOM-nya tidak disentuh. Ilustrasi berhenti saat di luar layar dan saat tab tersembunyi. Dengan reduced motion ia satu gambar diam tanpa loop.
 
 Di halaman depan, bunga menoleh ke kursor. Di HP bunga mengikuti kemiringan HP, bukan sentuhan. iPhone meminta izin sensor saat hamparan bunga pertama kali diketuk; kalau ditolak atau tidak ada sensor, bunga tetap mengikuti sentuhan.
 <!-- 2026-12-26: "pergerakan bunga nya disesuaikan dengan gyro nya mobile alih alih sentuhan atau cursor" -->
@@ -169,7 +202,10 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Sebelum menyilang | Kalimat di atas tombol menyebut kedua induk langsung habis dan tidak bisa diulang <!-- 2026-12-26: "ketika bersilang bisakah bunga yang lama hilangkan sehingga ada efek gamification nya"; "tanpa ulang aja biar lebih menantang" --> |
 | Selesai menyilang | Kelangkaan selalu tampil di atas model lewat `Lencana`. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
 | Kebun kosong | Lubang tanam dengan "Tanam di sini" |
-| Kurang dari dua bunga di silang, atau tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam |
+| Kurang dari dua bunga di silang | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi pot yang mengikuti jumlah bunganya |
+| Tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi buket |
+| Alamat tidak ditemukan | "Tidak ada yang tumbuh di sini" dengan ilustrasi lubang, tombol ke Taman bersama dan ke Kebunku |
+| Halaman gagal dibuka | "Halaman ini gagal dibuka" dengan "Muat ulang" dan "Ke Taman bersama", di bawah ilustrasi bunga layu |
 | Bunga tanpa jenis | Di tempat tingkat kelangkaan tertulis "Belum dikenali" (dari foto) atau "Rekaan" (silangan lama) |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |

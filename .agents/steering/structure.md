@@ -20,6 +20,8 @@ inclusion: always
 | Bentuk data tersimpan dan pemeriksaannya | `src/lib/simpanan.js`, tanpa DOM supaya bisa diuji di Node |
 | Penghubung canvas dengan mesin bunga | `src/lib/gambar.js` |
 | Animasi melebur di Silangkan | `src/lib/fusi.js` |
+| Ilustrasi layar kosong | Satu berkas adegan di `src/lib/ilustrasi/`, dipasang dengan `komponen/Ilustrasi.svelte` |
+| Halaman tidak ditemukan dan kegagalan di luar grup `(layar)` | `src/routes/+error.svelte` |
 | Batas layar dan reduced motion | `src/lib/media.js` |
 | Gerak pil pilihan aktif | `src/lib/luncur.js` |
 | Mesin bunga | `src/lib/bunga/` |
@@ -29,6 +31,8 @@ inclusion: always
 ## Arah dependensi
 
 `routes` → `komponen` → `akun.svelte.js` → `kebun.svelte.js`, `gambar.js` → `simpanan.js`, `media.js`, `toast.svelte.js` → `bunga/`
+
+`routes` dan `komponen` → `ilustrasi/` → `bunga/`. `ilustrasi/` JavaScript biasa tanpa Svelte dan tanpa DOM.
 
 `bunga/` tidak mengimpor Svelte, state, atau komponen. Di dalamnya: `flower3d.js` paling dasar, lalu `genes.js` dan `data.js`, lalu `spesies.js`, `bouquet.js`, dan `field.js`.
 
@@ -45,6 +49,23 @@ inclusion: always
 
 - Semua gambar bunga memakai satu konteks WebGL (`getStudio()`), ditambah satu untuk hamparan depan. Jangan membuat konteks per komponen: browser membatasi jumlahnya.
 - `Painter` melempar `Error('no-webgl2')`. Pesan itu diteruskan `handleError` di `hooks.client.js` ke `<svelte:boundary>` di `(layar)/+layout.svelte`.
+
+## Ilustrasi
+
+| File | Isi |
+|---|---|
+| `ilustrasi/iso.js` | Proyeksi, tepi digores, goresan krayon, potongan (bidang tanah atau batas lain seperti bibir lubang), dan easing |
+| `ilustrasi/tangkai.js` | Batang, daun, dan kepala bunga yang dipakai adegan |
+| `ilustrasi/buket.js`, `lubang.js`, `kaca.js`, `kamera.js`, `layu.js` | Satu adegan per berkas |
+| `ilustrasi/pot.js` | Dua adegan, `kosong` dan `satu`, dengan `kotak` yang sama |
+
+Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak: [mulai, selesai], bingkai(t) }`, lalu `<Ilustrasi adegan={...} />`.
+
+- `kotak` adalah `viewBox` dalam satuan dunia. `lama` 7 sampai 8 detik, `gerak` paling lama 3,5 detik.
+- `bingkai(t)` murni: daftar `[kunci, d, warna, opasitas]` menurut urutan lukis. `d` dari `jalur()`, yang menulis koordinat `SKALA` kali lipat; komponennya yang mengecilkan kembali.
+- Daftar kuncinya tetap sama di semua waktu (bentuk yang hilang ber-`d` kosong), dan semua waktu di luar `gerak` menghasilkan bingkai yang sama. Komponennya hanya menggambar selama `gerak`.
+- Goresan dan tepi dibuat sekali di tingkat modul. Yang dihitung ulang tiap bingkai hanya proyeksinya.
+- Tambahkan adegannya ke daftar di `ilustrasi/ilustrasi.test.js`.
 
 ## Kontrak state
 
