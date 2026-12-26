@@ -16,7 +16,27 @@ const rgbToHex = c => '#' + c.map(v => Math.round(Math.max(0, Math.min(1, v)) * 
 
 /* ---------- mesh ---------- */
 // 16 angka per titik: A(part,t,s,acak) B(phi,L,hw,r0 | xyz,_) C(elev,curl,cup,y0) D(ruf,twist,layer,W)
-const PETAL = 0, DOME = 1, BEAD = 2, STEM = 3, LEAF = 4, SEPAL = 5, TUBE = 6, LIP = 7;
+const PETAL = 0, DOME = 1, BEAD = 2, STEM = 3, LEAF = 4, SEPAL = 5, TUBE = 6, LIP = 7, GAGANG = 8; // GAGANG: hijau seperti batang, tapi ikut kepala bunga
+
+/* ---------- susunan: banyak kuntum kecil di satu batang ---------- */
+// susun: 1 tandan, 2 bola atau payung, 3 berseling kiri dan kanan. m kuntum berukuran uk, selebar lb, setinggi tg.
+// Dibatasi juga oleh jumlah kelopaknya, karena mesh-nya sebesar perkalian keduanya.
+const kuntum = g => Math.max(1, Math.min(90, Math.round(g.m || 12), 700 / (g.n * g.layers) | 0));
+/** Letak tiap kuntum: { p, arah, uk, buka }. `arah` sumbu kuntumnya, `buka` kurang dari 1 untuk kuncup di ujung tandan. */
+function letak(g) {
+  const m = kuntum(g), lb = g.lb || .4, tg = g.tg || 1.2, uk = g.uk || .3, naik = g.naik ?? .35, out = [];
+  for (let i = 0; i < m; i++) {
+    const t = m > 1 ? i / (m - 1) : 0, norm = (x, y, z) => { const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+    if (g.susun === 2) {
+      const y = 1 - (i + .5) / m * 2 * (g.cap || .5), r = Math.sqrt(1 - y * y), a = i * GOLD, d = [Math.cos(a) * r, y, -Math.sin(a) * r];
+      out.push({ p: [d[0] * lb, (d[1] - 1 + 2 * (g.cap || .5) * .5) * lb * (g.pipih || 1) + (g.gagang ? lb * .6 : 0), d[2] * lb], arah: norm(d[0], d[1] + (g.gagang ? .5 : 0), d[2]), uk, buka: 1 });
+    } else {
+      const a = g.susun === 3 ? (i % 2 ? Math.PI : 0) + .35 : i * GOLD, w = lb * (1 - (g.runcing ?? .5) * t);
+      out.push({ p: [Math.cos(a) * w, t * tg, -Math.sin(a) * w], arah: norm(Math.cos(a), naik, -Math.sin(a) + (g.susun === 3 ? 1.1 : 0)), uk: uk * (1 - (g.runcing ?? .5) * t), buka: 1 - Math.max(0, t - .6) / .4 * (g.kuncup ?? .7) });
+    }
+  }
+  return out;
+}
 
 function outline(g) {
   const p = g.p, q = g.q, r = g.r, f = t => Math.pow(t, p) * Math.pow(Math.max(0, 1 - Math.pow(t, q)), r);
@@ -26,9 +46,10 @@ function outline(g) {
 
 function buildMesh(g, lod) {
   const v = [], idx = [], R = rng(g.seed || 7);
-  const hi = lod === 0, NT = hi ? 12 : lod === 1 ? 6 : 4, NS = hi ? 8 : lod === 1 ? 4 : 2;
-  let n = 0;
-  const push = (...a) => { for (let i = 0; i < 16; i++) v.push(a[i] || 0); return n++; };
+  // Kuntum di dalam susunan kecil, jadi mesh-nya sekasar bunga yang jauh.
+  const majemuk = !!g.susun, hi = lod === 0 && !majemuk, NT = hi ? 12 : lod === 1 || majemuk && !lod ? 6 : 4, NS = hi ? 8 : lod === 1 && !majemuk ? 4 : 2;
+  let n = 0, K = null; const e = majemuk ? [] : null; // e: letak dan arah kuntum tiap titik
+  const push = (...a) => { for (let i = 0; i < 16; i++) v.push(a[i] || 0); if (e) K ? e.push(...K.p, K.uk, ...K.arah, K.buka) : e.push(0, 0, 0, 1, 0, 1, 0, 1); return n++; };
 
   function petal(part, phi, L, W, r0, elev, curl, cup, y0, ruf, tw, layer, shape, notch) {
     const rnd = R(), base = n;
@@ -76,10 +97,11 @@ function buildMesh(g, lod) {
   }
 
   const shape = outline(g), LY = g.layers;
+  function kepala() {
   for (let l = 0; l < LY; l++) {
     const f = LY > 1 ? l / (LY - 1) : 0;
     if (lod === 2 && LY > 3 && l % 2) continue;
-    const cnt = Math.max(3, Math.round(g.n * (1 - f * (g.thin || 0))));
+    const cnt = Math.max(Math.min(3, g.n), Math.round(g.n * (1 - f * (g.thin || 0))));
     const L = g.len * (1 - f * g.shrink), W = g.wid * (1 - f * g.shrink * .8);
     const off = l * (LY > 2 ? GOLD : Math.PI / cnt) + Math.PI / 2;
     for (let i = 0; i < cnt; i++) {
@@ -90,7 +112,7 @@ function buildMesh(g, lod) {
     }
   }
   // kelopak hijau di belakang
-  if (g.sepal !== 0) {
+  if (g.sepal !== 0 && !majemuk) {
     const sh = outline({ p: .4, q: 1.5, r: 1 }), c = 5;
     for (let i = 0; i < c; i++) petal(SEPAL, i / c * TAU + .3, g.len * .42, .13, .03, g.elev - .12, .35, .2, -.05, 0, 0, 0, sh, 0);
   }
@@ -132,8 +154,27 @@ function buildMesh(g, lod) {
     [-Math.PI / 2, -Math.PI / 2 + .85, -Math.PI / 2 - .85].forEach((a, i) =>
       petal(LIP, a, g.len * (i ? .36 : .52), .17, .05, i ? 1.0 : .75, i ? -.4 : .9, .9, .08, .1, 0, i ? 1 : 0, sh, 0));
     for (let i = 0; i < 3; i++) bead((i - 1) * .05, .13, -.03, .055, .2 + i * .1);
+  } else if (g.ctr === 'spadix') {
+    // tongkol di tengah seludang
+    const H = cr * 5, pts = []; for (let i = 0; i <= 6; i++) pts.push([0, i / 6 * H, 0]);
+    tube(TUBE, pts, t => cr * .62 * Math.sqrt(1 - Math.pow(t, 6)), hi ? 9 : 5);
+    const k = hi ? 110 : 30; for (let i = 0; i < k; i++) { const t = .04 + i / k * .94, a = i * GOLD, w = cr * .6 * Math.sqrt(1 - Math.pow(t, 6)); bead(Math.cos(a) * w, t * H, Math.sin(a) * w, cr * .17, i % 3 / 3); }
+  } else if (g.ctr === 'corong') {
+    // mahkota tengah narsis
+    const H = cr * 1.5, S = hi ? 28 : 12, b = n; for (let i = 0; i <= 5; i++) for (let j = 0; j <= S; j++) { const t = i / 5, a = j / S * TAU, w = cr * (.55 + t * t * .55) * (1 + (j % 2 ? .06 : -.06) * t); push(TUBE, t, j / S * 2 - 1, .5, Math.cos(a) * w, t * H, Math.sin(a) * w); }
+    grid(b, 5, S); for (let i = 0; i < 6; i++) bead(Math.cos(i / 6 * TAU) * cr * .25, H * .55, Math.sin(i / 6 * TAU) * cr * .25, cr * .13, .9);
+  } else if (majemuk) {
+    bead(0, .04, 0, cr, .2);
   } else {
     for (let i = 0; i < 5; i++) bead(Math.cos(i / 5 * TAU) * cr * .4, .05, Math.sin(i / 5 * TAU) * cr * .4, cr * .38, i / 5);
+  }
+  }
+  if (!majemuk) kepala();
+  else {
+    const L = letak(g); L.forEach(k => { K = k; kepala(); }); K = null;
+    // sumbu tandan, atau tangkai kecil yang menyebar dari ujung batang
+    if (g.susun !== 2) { const pts = []; for (let i = 0; i <= 6; i++) pts.push([0, i / 6 * (g.tg || 1.2), 0]); tube(GAGANG, pts, t => .042 - t * .022, 5); }
+    else L.forEach(({ p }) => tube(GAGANG, [[0, 0, 0], [p[0] * .55, p[1] * .7, p[2] * .55], p], g.gagang ? .016 : .022, 3));
   }
   // tangkai dan daun
   const H = g.stem;
@@ -143,7 +184,7 @@ function buildMesh(g, lod) {
     tube(STEM, pts, t => .055 - t * .018, hi ? 7 : 4);
     const lf = outline({ p: .55, q: 1.5, r: 1 }), nl = lod === 2 ? 1 : 2;
     for (let k = 0; k < nl; k++) {
-      const h0 = H * (.24 + k * .2), phi = k ? 2.75 : .35, L = H * .36, W = g.leafW || .17, e0 = .95, c = 1.1, b = n, rnd = R();
+      const h0 = H * (.24 + k * .2), phi = k ? 2.75 : .35, L = H * (g.leafL || .36), W = g.leafW || .17, e0 = .95, c = 1.1, b = n, rnd = R();
       const nt = hi ? 9 : 4, ns = hi ? 4 : 2, bx = Math.sin(h0 / H * Math.PI) * bend;
       for (let i = 0; i <= nt; i++) for (let j = 0; j <= ns; j++) {
         const t = i / nt, s = j / ns * 2 - 1, hw = lf(t) * W, x = s * hw, rad = L * (Math.sin(e0) - Math.sin(e0 - c * t)) / c;
@@ -153,18 +194,19 @@ function buildMesh(g, lod) {
       grid(b, nt, ns);
     }
   }
-  return { v: new Float32Array(v), i: n > 65535 ? new Uint32Array(idx) : new Uint16Array(idx) };
+  return { v: new Float32Array(v), e: e && new Float32Array(e), i: n > 65535 ? new Uint32Array(idx) : new Uint16Array(idx) };
 }
 
 /* ---------- shader ---------- */
 const VS = `#version 300 es
 precision highp float;
 layout(location=0) in vec4 A; layout(location=1) in vec4 B; layout(location=2) in vec4 C; layout(location=3) in vec4 D;
+layout(location=7) in vec4 K0; layout(location=8) in vec4 K1; // letak + ukuran, dan arah + bukaan kuntum
 layout(location=4) in vec4 iPos; layout(location=5) in vec4 iRot; layout(location=6) in vec4 iVar;
 uniform mat4 uVP, uView; uniform float uTime, uStemH, uStemOn, uSway, uGrow; uniform vec4 uPtr;
 out vec4 vA; out vec4 vD; out vec3 vP; out float vOpen; out vec2 vL; out float vSeed;
 void main(){
-  float o=clamp(iRot.z,0.,1.6); o=o<1.?o*o*(3.-2.*o):o;
+  float o=clamp(iRot.z*K1.w,0.,1.6); o=o<1.?o*o*(3.-2.*o):o;
   float part=A.x; vec3 p; bool head=true;
   if(part<.5||part==5.||part==7.){
     float a0=C.x, c=C.y, hw=B.z;
@@ -182,6 +224,10 @@ void main(){
     p=B.xyz; vL=vec2(A.z*D.w,A.y);
     if(part==3.||part==4.) head=false;
     else p*=mix(.25,1.,min(o,1.));
+  }
+  if(head){
+    vec3 ay=K1.xyz, ax=abs(ay.y)>.999?vec3(1.,0.,0.):normalize(cross(vec3(0.,1.,0.),ay));
+    p=(ax*p.x+ay*p.y+cross(ax,ay)*p.z)*K0.w+K0.xyz;
   }
   float yaw=iRot.x, pit=iRot.y;
   if(uPtr.w>0.){ vec3 d=uPtr.xyz-(iPos.xyz+vec3(0.,uStemH*iPos.w,0.)); float k=uPtr.w*smoothstep(16.,2.,length(d));
@@ -238,7 +284,7 @@ void main(){
       col=mix(gg,col,gk);
     }
     if(!gl_FrontFacing&&part!=4) col=mix(col,col*vec3(.74,.68,.8),.3);
-  } else if(part==3){ col=mix(uG[0],uG[1],smoothstep(.45,.55,texture(uN,vec2(s*.5,t*.8)+rn).r)); }
+  } else if(part==3||part==8){ col=mix(uG[0],uG[1],smoothstep(.45,.55,texture(uN,vec2(s*.5,t*.8)+rn).r)); }
   else if(part==6){ col=mix(uK[0],uK[1],smoothstep(.2,.9,t)*.35); }
   else if(part==2){ float q=t+(fract(rn*13.7)-.5)*.5; col=mix(uK[0],uK[1],step(.55,q)); col=mix(col,col*.62,step(.72,fract(rn*31.3))); if(vOpen<.4) col=mix(uG[0],col,vOpen/.4); }
   else { col=mix(uK[0],uK[1],step(.62,t+(b.r-.5)*.5))*.62; if(vOpen<.4) col=mix(uG[0],col,vOpen/.4); }
@@ -295,6 +341,7 @@ class Painter {
     const gl = this.gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!gl) throw new Error('no-webgl2');
     this.canvas = canvas; this.cache = new Map();
+    gl.vertexAttrib4f(7, 0, 0, 0, 1); gl.vertexAttrib4f(8, 0, 1, 0, 1); // bunga tunggal: satu kuntum, tegak, di pusat
     this.prog = this.link(VS, FS); this.ground = null;
     gl.enable(gl.DEPTH_TEST);
     this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex);
@@ -315,14 +362,16 @@ class Painter {
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW);
     for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 64, i * 16); }
+    const kb = m.e && gl.createBuffer();
+    if (kb) { gl.bindBuffer(gl.ARRAY_BUFFER, kb); gl.bufferData(gl.ARRAY_BUFFER, m.e, gl.STATIC_DRAW); for (let i = 0; i < 2; i++) { gl.enableVertexAttribArray(7 + i); gl.vertexAttribPointer(7 + i, 4, gl.FLOAT, false, 32, i * 16); } }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.i, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, nb);
     for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(4 + i); gl.vertexAttribPointer(4 + i, 4, gl.FLOAT, false, 48, i * 16); gl.vertexAttribDivisor(4 + i, 1); }
     gl.bindVertexArray(null);
-    return { g, vao, nb, vb, ib, n: m.i.length, type: m.i instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,
+    return { g, vao, nb, vb, ib, kb, n: m.i.length, type: m.i instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT,
       c: g.c.flatMap(hexToRgb), k: g.cc.flatMap(hexToRgb), gr: (g.leaf || ['#146B4A', '#3FA77F']).flatMap(hexToRgb) };
   }
-  free(b) { const gl = this.gl; gl.deleteVertexArray(b.vao); [b.nb, b.vb, b.ib].forEach(x => gl.deleteBuffer(x)); }
+  free(b) { const gl = this.gl; gl.deleteVertexArray(b.vao); [b.nb, b.vb, b.ib, b.kb].forEach(x => gl.deleteBuffer(x)); }
   begin(w, h) {
     const gl = this.gl; if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
     gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -358,11 +407,21 @@ let studio = null;
 const getStudio = () => studio && !studio.gl.isContextLost() ? studio : (studio = new Painter(document.createElement('canvas')));
 // jangkauan kepala bunga (jari-jari dan tinggi di sepanjang sumbunya)
 function reach(g) {
+  if (!g.susun) return jangkau(g);
+  const s = jangkau(g); let R = .1, lo = 0, hi = .1;
+  for (const { p, arah: a, uk } of letak(g)) {
+    const d = Math.sqrt(1 - a[1] * a[1]), up = Math.max(s.hi * a[1], s.lo * a[1]) + s.R * d, dn = Math.min(s.hi * a[1], s.lo * a[1]) - s.R * d;
+    R = Math.max(R, Math.hypot(p[0], p[2]) + uk * Math.max(s.hi * d + s.R * Math.abs(a[1]), s.R * .7)); hi = Math.max(hi, p[1] + uk * up); lo = Math.min(lo, p[1] + uk * dn);
+  }
+  return { R, lo, hi, mid: (lo + hi) / 2 };
+}
+function jangkau(g) {
   let R = g.cr, lo = 0, hi = .1;
   for (let l = 0; l < g.layers; l++) {
     const f = g.layers > 1 ? l / (g.layers - 1) : 0, a0 = g.elev + f * g.rise, c = g.curl * (1 - f * .5) || .02, L = g.len * (1 - f * g.shrink), r0 = g.r0 * (g.layers > 2 ? 1 - f * .6 : 1);
     for (let t = .25; t <= 1; t += .25) { const a = a0 - c * t, y = f * .12 + L * (Math.cos(a) - Math.cos(a0)) / c; R = Math.max(R, r0 + L * (Math.sin(a0) - Math.sin(a)) / c); lo = Math.min(lo, y); hi = Math.max(hi, y); }
   }
+  if (g.wid > .56) R = Math.hypot(R, g.wid * .6); // sudut kelopak yang sangat lebar
   return { R: Math.max(R, g.wid) * 1.04, lo, hi, mid: (lo + hi) / 2 };
 }
 
@@ -371,10 +430,10 @@ function render(target, g, o) {
   o = o || {}; const p = getStudio(), w = target.width, h = target.height, ss = o.live ? 1 : 2, B = reach(g), R = B.R, as = w / h;
   let view, vp, nod = o.nod;
   if (o.mode === 'head') {
-    nod = nod === undefined ? (g.nod ? .8 : 1.25) : nod; const f = .32, ex = Math.hypot(R, (B.hi - B.lo) / 2 * Math.cos(nod)), d = ex * 1.1 / Math.tan(f / 2) / Math.min(1, as) + B.hi, cy = g.stem + B.mid * Math.cos(nod);
+    nod = nod === undefined ? (g.susun ? g.nod || .5 : g.nod ? .8 : 1.25) : nod; const f = .32, ex = Math.hypot(R, (B.hi - B.lo) / 2 * Math.cos(nod)), d = ex * 1.1 / Math.tan(f / 2) / Math.min(1, as) + B.hi, cy = g.stem + B.mid * Math.cos(nod);
     view = M.look([0, cy + d * .06, d], [0, cy, 0]); vp = M.mul(M.persp(f, as, d * .3, d * 3), view);
   } else {
-    nod = nod === undefined ? (g.nod || .95) : nod; const top = g.stem + Math.max(R * Math.sin(nod) + Math.max(0, B.mid) * Math.cos(nod), B.hi * Math.cos(nod) + R * .4 * Math.sin(nod)) * 1.04, bot = o.mode === 'live' ? g.stem * .22 : -.02, H = top - bot, f = .34;
+    nod = nod === undefined ? (g.nod || .95) : nod; const top = g.stem + Math.max(g.n === 1 && !g.susun ? R * Math.sin(nod) + B.hi * Math.cos(nod) : 0, R * Math.sin(nod) + Math.max(0, B.mid) * Math.cos(nod), B.hi * Math.cos(nod) + R * .4 * Math.sin(nod)) * 1.04, bot = o.mode === 'live' ? g.stem * .22 : -.02, H = top - bot, f = .34;
     // Bunga berdiri ditambatkan di pangkal batang: bunga lebar dikecilkan agar muat, dan tidak boleh ikut terangkat dari tanah.
     const half = Math.max(H / 2, R * 1.08 / as), d = half * (o.mode === 'live' ? 1.24 : 1.03) / Math.tan(f / 2), cy = bot + (o.mode === 'live' ? H / 2 : half), yaw = o.yaw || 0, pit = o.pitch === undefined ? .12 : o.pitch;
     view = M.look([Math.sin(yaw) * Math.cos(pit) * d, cy + Math.sin(pit) * d, Math.cos(yaw) * Math.cos(pit) * d], [0, cy, 0]); vp = M.mul(M.persp(f, as, d * .2, d * 3), view);
@@ -393,4 +452,4 @@ function sprite(g, mode, w, h) {
   return c;
 }
 
-export { Painter, M, GVS, GFS, rng, hexToRgb, rgbToHex, render, sprite, TAU };
+export { Painter, buildMesh, M, GVS, GFS, rng, hexToRgb, rgbToHex, render, sprite, TAU };
