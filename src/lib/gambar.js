@@ -48,9 +48,11 @@ export function hidupkan(c, g) {
 }
 
 /* ---------- tekstur krayon untuk tanah ---------- */
+// Alamat blob, bukan data URL: browser mengurai ulang isi variabel CSS tiap kali gaya dihitung, dan data URL panjangnya ratusan ribu huruf.
+const alamat = c => `url(${URL.createObjectURL(new Blob([Uint8Array.from(atob(c.toDataURL().split(',')[1]), h => h.charCodeAt(0))], { type: 'image/png' }))})`;
 export function pasangTekstur() {
   const q = rng(9), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1800; c.height = 52; x.fillStyle = '#000'; x.beginPath(); x.moveTo(0, 52);
   for (let i = 0; i <= 300; i++) { const t = i / 300, y = 20 + Math.sin(t * 6.283 * 3) * 6 + Math.sin(t * 6.283 * 7 + 1) * 5 + (i % 300 ? (q() - .5) * 9 : 0); x.lineTo(t * 1800, y); } x.lineTo(1800, 52); x.fill();
-  const s = document.documentElement.style; s.setProperty('--rough', `url(${c.toDataURL()})`);
-  c.width = 480; c.height = 220; x.lineCap = 'round'; for (let i = 0; i < 520; i++) { const a = q() * 480, b = q() * 220, l = 14 + q() * 44; x.strokeStyle = q() < .55 ? 'rgba(255,220,170,.10)' : 'rgba(0,0,0,.17)'; x.lineWidth = 1.5 + q() * 4; [-480, 0, 480].forEach(o => { x.beginPath(); x.moveTo(a + o, b); x.lineTo(a + o + l, b + (q() - .5) * 9); x.stroke(); }); } s.setProperty('--crayon', `url(${c.toDataURL()})`);
+  const s = document.documentElement.style; s.setProperty('--rough', alamat(c));
+  c.width = 480; c.height = 220; x.lineCap = 'round'; for (let i = 0; i < 520; i++) { const a = q() * 480, b = q() * 220, l = 14 + q() * 44; x.strokeStyle = q() < .55 ? 'rgba(255,220,170,.10)' : 'rgba(0,0,0,.17)'; x.lineWidth = 1.5 + q() * 4; [-480, 0, 480].forEach(o => { x.beginPath(); x.moveTo(a + o, b); x.lineTo(a + o + l, b + (q() - .5) * 9); x.stroke(); }); } s.setProperty('--crayon', alamat(c));
 }
