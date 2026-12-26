@@ -1,0 +1,161 @@
+# Design system Tandurasa
+
+Status: **AKTIF**, menggambarkan kode per 2026-12-26.
+
+Sumbernya `src/lib/style.css`: token di `:root`, lalu komponen per bagian berkomentar. `tokens.json` di sebelah file ini menyalin `:root`. Kalau kode dan file ini berbeda, perbaiki salah satunya di perubahan yang sama.
+
+## 1. Tampilan
+
+**Kebun krayon.** Bunga 3D bergores krayon di atas bidang warna rata, tanah bertepi kasar, dan judul serif besar. Hanya ada tema terang.
+
+1. **Bunga adalah isinya.** Kontrol di sekitarnya rata, tanpa bayangan dan gradien.
+2. **Setiap layar punya satu warna latar.** Pindah layar terasa seperti pindah tempat.
+3. **Tekstur digambar kode.** Tepi tanah (`--rough`) dan goresannya (`--crayon`) dibuat `pasangTekstur()` di `gambar.js`, bukan file gambar.
+
+## 2. Warna
+
+### Latar per layar
+
+`body[data-view]` mengisi `--ground` dan `--ink`. Komponen yang tampil di beberapa layar memakai dua token itu, bukan nama warnanya.
+
+| Layar | `--ground` | `--ink` | Kontras |
+|---|---|---|---|
+| Depan, taman | `--langit` `#CBE7EA` | `--tinta` | 13,55 |
+| Kebun | `--lila` `#CDBDF0` | `--tinta` | 10,18 |
+| Foto | `--mentega` `#F6CF57` | `--tinta` | 11,73 |
+| Silang | `--marun` `#3E0B1B` | `--krem` | 14,97 |
+| Buket | `--daun` `#12604A` | `--krem` | 6,79 |
+
+### Peran lain
+
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `--tinta` | `#1C1626` | Teks, tombol utama, toast, navigasi HP |
+| `--tinta-muda` | `#35294A` | Hover tombol utama |
+| `--krem` | `#FBF3DF` | Dialog, tombol di layar gelap, teks di atas tanah |
+| `--mentega` | `#F6CF57` | Pilihan aktif dan fokus di layar gelap, aksi toast |
+| `--ungu` | `#6F4FCB` | Garis fokus di layar terang dan dialog, hover lubang tanam |
+| `--salah` | `#9C1408` | Pesan salah di latar terang. Di layar silang memakai `--mentega` |
+| `--rimbun` | `#2E4A3B` | Latar pratinjau foto untuk kelopak terang |
+| `--taruh`, `--taruh-aktif` | `#E9B93A`, `#FFE28A` | Area taruh foto, biasa dan saat diseret |
+
+Garis fokus `--ungu` paling lemah di `--lila`: 3,32, masih di atas batas 3:1. Jangan dipakai untuk teks di sana.
+
+Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilustrasi, bukan token. Teks krem di atas semua warna tanah minimal 9,56.
+
+## 3. Tipografi
+
+- **Young Serif** untuk `h1` sampai `h3`, nama aplikasi, nama induk, dan nama ilmiah. **Schibsted Grotesk** untuk sisanya.
+- Judul layar `clamp(2.3rem,5vw,4.25rem)`, judul dialog 1,8 sampai 2,7rem, judul depan sampai 7,2rem.
+- Teks isi 1rem. Keterangan `.catat` 0,875rem. Yang terkecil 0,8125rem, untuk asal bunga dan label navigasi HP.
+- Field memakai ukuran 1rem, karena iOS memperbesar halaman untuk field yang lebih kecil.
+- Judul memakai `text-wrap: balance`, paragraf `pretty`. Lebar paragraf judul layar 38ch.
+
+## 4. Bentuk dan tata letak
+
+- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Lingkaran hanya untuk lubang tanam, tanda plus, pin foto, dan serbuk.
+- Garis kontrol 2px `currentColor`.
+- Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
+- Bayangan jatuh hanya untuk `.daftar`, karena melayang di atas buket.
+
+| Batas | Perubahan |
+|---|---|
+| ≤ 1000px (hanya di `media.js`) | Kebun 4 kolom, dari 6 |
+| ≤ 900px | Buket jadi satu kolom, bunga pindah ke bawahnya |
+| ≤ 720px | Navigasi pindah ke bawah layar dengan ikon, kebun 3 kolom, dialog satu kolom |
+| ≤ 350px | Alat buket dirapatkan |
+
+Urutan tumpukan: isi 1 sampai 3, bilah atas 5, daftar buket 8, navigasi HP 20, bunga yang diseret 40, tautan lewati 50. Dialog dan toast berada di top layer browser.
+
+## 5. Komponen
+
+### Tombol
+
+```text
+Menutup dialog?
+├── Ya → .tutup
+└── Tidak
+    ├── Alat di dalam layar buket? → .kecil
+    ├── Saringan yang bisa aktif? → .chip dengan aria-pressed
+    ├── Tindakan sampingan atau yang mengurangi isi? → .link
+    ├── Tindakan utama layar?
+    │   ├── Latar terang → .btn
+    │   └── Latar gelap (silang, buket) → .btn.terang
+    └── Pilihan kedua di samping tombol utama → .btn.alt
+```
+
+`.big` hanya memperbesar `.btn` untuk langkah penutup sebuah alur. Tidak ada gaya tombol umum lain.
+
+```svelte
+<!-- Benar: kebun/+page.svelte -->
+<button type="button" class="btn">Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a>
+
+<!-- Salah: dua tombol utama berdampingan -->
+<button type="button" class="btn">Tanam bunga preset</button><a class="btn" href="/foto">Tanam dari foto</a>
+```
+
+Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
+
+### Bunga
+
+| Komponen | Dipakai untuk | Bukan untuk |
+|---|---|---|
+| `Sprite` | Gambar bunga diam | Bunga yang diputar |
+| `Hidup` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
+| `BungaTombol` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
+| `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
+
+### Dialog dan pemberitahuan
+
+| Komponen | Dipakai untuk |
+|---|---|
+| `Dialog` | Dasar semua dialog: Escape, klik di luar, dan fokus kembali |
+| `Detail`, `Picker`, `Kartu` | Detail bunga, pilihan preset, kartu buket |
+| `Tanya` | Konfirmasi. Fokus awal di "Batal" |
+| Toast lewat `beri()` | Hasil tindakan, dengan tombol pengembali kalau ada yang dihapus |
+| `Gagal` | Simpanan gagal. Menetap sampai berhasil lagi |
+
+## 6. Gerak
+
+| Nilai | Dipakai untuk |
+|---|---|
+| 160ms | Tekan dan hover tombol |
+| 250ms | Bunga terangkat saat hover |
+| 280ms | Dialog masuk |
+| 300ms | Toast |
+| 450ms | Warna latar saat pindah layar |
+| 850ms | Menyelam dari halaman depan ke taman |
+| 1300ms | Serbuk saat menyilang |
+| 1700ms | Bunga tumbuh setelah ditanam |
+| 5s | Ayunan bunga di tanah |
+
+Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga langsung mekar, dan halaman depan langsung berpindah.
+
+## 7. State
+
+| State | Perlakuan |
+|---|---|
+| Kebun kosong | Lubang tanam dengan "Tanam di sini" |
+| Kurang dari dua bunga di silang, atau tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam |
+| Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
+| Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
+| Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
+| Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
+| Simpanan rusak | Toast menyebut jumlah yang dilewati, salinan aslinya disimpan |
+| Tanpa WebGL2 | Penjelasan di tempat isi layar; halaman depan tetap tampil tanpa hamparan |
+
+## 8. Teks
+
+- **Pemisah teks selalu `|`, tidak pernah titik tengah (U+00B7).** Contoh: `Kebunku | Tandurasa`. Diperiksa `npm run check` di seluruh proyek.
+  Alasan: tidak disebutkan user.
+  <!-- 2026-12-26: "tanda [U+00B7] hilangkan dari keseluruhan projek tandurasa dan ganti menjadi |" -->
+- Judul tab: `<nama layar> | Tandurasa`. Halaman depan hanya `Tandurasa`.
+- Simulasi disebut di tempat pengguna melihat hasilnya, misalnya "Simulasi: ini aturan permainan, bukan genetika tanaman sungguhan."
+
+## 9. Penyimpangan yang diketahui
+
+Jangan ditambah. Perbaiki hanya saat diminta.
+
+- `schibsted.woff2` tidak punya ketebalan lain: 400 dan 700 tergambar sama persis, padahal CSS memakai 500 sampai 700. Tombol dan label jadi tidak tebal.
+- Ukuran teks belum menjadi token; nilainya ditulis langsung di `style.css`.
+- `#fff` dipakai langsung untuk teks di atas `--tinta` dan isi field.

@@ -10,7 +10,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-kit sync && svelte-check --fail-on-warnings",
+    "check": "node scripts/check-design.js && svelte-kit sync && svelte-check --fail-on-warnings",
     "test": "node --test",
     "prepare": "svelte-kit sync || echo ''"
   },

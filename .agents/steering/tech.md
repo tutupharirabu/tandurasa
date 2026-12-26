@@ -1,0 +1,51 @@
+---
+inclusion: always
+---
+
+# Tandurasa: Tech
+
+## Stack
+
+| Bagian | Pilihan |
+|---|---|
+| Framework | SvelteKit 3, Svelte 5 dengan runes, `ssr = false` dan `prerender = true` |
+| Build | Vite 8, `@sveltejs/adapter-static`, hasil di `build/` |
+| Bahasa | JavaScript. TypeScript hanya dipakai `svelte-check`, dan ditahan di versi 6 karena versi 7 butuh `@sveltejs/ts-content-mapper` |
+| 3D | WebGL2 tanpa library |
+| Gaya | Satu file CSS biasa dengan token di `:root` |
+| Font | Young Serif dan Schibsted Grotesk, di-host sendiri |
+| Runtime | Node 22.17 atau lebih baru, npm |
+
+SvelteKit 3 berbeda dari versi 2: konfigurasinya di `vite.config.js` (tidak ada `svelte.config.js`), dan alias library adalah `#lib` dari `package.json`. Sintaks `class:` dan `{@const}` sudah usang. Cek https://svelte.dev/docs/kit sebelum memakai API dari ingatan.
+
+## Perintah
+
+```sh
+npm install
+npm run dev       # http://127.0.0.1:8765
+npm run check     # aturan desain, lalu svelte-check; peringatan dianggap gagal
+npm test          # node --test
+npm run build
+npm run preview   # alamat yang sama dengan dev, jadi matikan dev dulu
+```
+
+Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build diulang: daftar filenya dibaca saat server mulai.
+
+## Verifikasi
+
+| Perubahan | Minimal yang dijalankan |
+|---|---|
+| Dokumen, token, atau teks | `npm run check` |
+| `simpanan.js` | `npm test`, dengan kasus baru untuk bentuk data baru |
+| Komponen atau CSS | `npm run check`, lalu cek visual di 390px dan 1280px |
+| `kebun.svelte.js` | Tanam, cabut, tanam lagi, kosongkan, lalu muat ulang |
+| Buket | Tambah, seret di dalam dan dari samping, urungkan, ulangi, keyboard, simpan PNG, muat ulang |
+| Foto | Foto contoh, ketuk kelopak, pilih warna, tanpa nama, file yang bukan gambar |
+| Rute atau layout | Buka langsung, pindah lewat navigasi, Back, dan tautan `#/kebun` |
+| `gambar.js` atau `bunga/` | Tanpa WebGL2 dan reduced motion |
+
+Uji di profil browser terpisah, supaya kebun asli pengguna tidak ikut berubah.
+
+## Belum ada
+
+- Deploy, CI, dan server. Trefle atau akun butuh server route, jadi `adapter-static` harus diganti adapter lain saat itu dikerjakan.
