@@ -19,6 +19,7 @@ inclusion: always
 | Skema database | File baru bernomor di `migrations/`. Jangan mengubah yang lama |
 | Bentuk data tersimpan dan pemeriksaannya | `src/lib/simpanan.js`, tanpa DOM supaya bisa diuji di Node |
 | Penghubung canvas dengan mesin bunga | `src/lib/gambar.js` |
+| Animasi melebur di Silangkan | `src/lib/fusi.js` |
 | Batas layar dan reduced motion | `src/lib/media.js` |
 | Mesin bunga | `src/lib/bunga/` |
 | Gaya | `src/lib/style.css`, di bagian berkomentar yang sesuai |

@@ -1,6 +1,7 @@
 <script>
-  import { onDestroy, tick } from 'svelte';
+  import { tick } from 'svelte';
   import { kelangkaan, silang } from '#lib/bunga/spesies.js';
+  import { satukan } from '#lib/fusi.js';
   import { kebun, persilangan as X } from '#lib/kebun.svelte.js';
   import { calm, phone } from '#lib/media.js';
   import { ORIGIN } from '#lib/simpanan.js';
@@ -13,27 +14,28 @@
   for (const k of ['a', 'b']) if (!kebun.cari(X[k])) { X[k] = null; X.kid = null; }
   if (!X.a) X.slot = 'a';
 
-  let memilih = $state(false), menyilang = $state(false), salah = $state(''), tunda;
-  let hasil = $state(), rak = $state(), anak = $state();
+  let memilih = $state(false), menyilang = $state(false), panggung = $state.raw(null), salah = $state('');
+  let meja = $state(), hasil = $state(), rak = $state(), anak = $state(), lewati = $state();
   const a = $derived(kebun.cari(X.a)), b = $derived(kebun.cari(X.b));
   const gulir = () => calm.matches ? 'auto' : 'smooth';
-  const batal = () => { clearTimeout(tunda); menyilang = false; };
-  onDestroy(() => clearTimeout(tunda));
+  const batal = () => { menyilang = false; panggung = null; };
 
   async function ambil(id) {
     batal(); const o = X.slot === 'a' ? 'b' : 'a'; if (X[o] === id) X[o] = null; X[X.slot] = id; X.kid = null; X.slot = o; await tick();
     if (X.a && X.b && phone.current) hasil.scrollIntoView({ block: 'center', behavior: gulir() });
   }
   async function silangkan() {
-    batal(); X.kid = null; salah = ''; menyilang = true;
-    tunda = setTimeout(async () => {
-      menyilang = false; if (!a || !b) return; // induknya bisa dicabut dari perangkat lain
-      X.kid = silang(a, b, (Math.random() * 1e9) | 0); X.name = X.kid.sp.common_name; await tick();
-      if (!phone.current) { anak.focus({ preventScroll: true }); return; }
-      hasil.querySelector('.hidup').focus({ preventScroll: true }); hasil.querySelector('.namai .btn').scrollIntoView({ block: 'end', behavior: gulir() });
-    }, calm.matches ? 80 : 1300);
-    await tick(); hasil.querySelector('[role=status]')?.focus({ preventScroll: true });
+    // Letak induk diukur sebelum hasilnya dipasang, karena tata letaknya ikut bergeser.
+    const M = meja.getBoundingClientRect(), letak = [...meja.querySelectorAll('.induk canvas')].map(c => { const r = c.getBoundingClientRect(); return { x: r.left - M.left + r.width / 2, y: r.top - M.top + r.height / 2, w: r.width }; });
+    const laju = X.kid ? 1.65 : 1; // mengulang tidak perlu menunggu selama yang pertama
+    batal(); salah = ''; X.kid = silang(a, b, (Math.random() * 1e9) | 0); X.name = X.kid.sp.common_name;
+    if (!calm.matches) { const { sp } = X.kid; menyilang = true; panggung = { induk: [a, b].map((f, i) => ({ g: f.g, ...letak[i] })), warna: sp.g.c.slice(0, 2), ramai: sp.catatan >= 1000 ? 18 : sp.catatan >= 100 ? 34 : 52, laju, mekar: tampilkan, habis: () => { panggung = null; } }; }
+    await tick(); if (phone.current) hasil.querySelector('.namai .btn').scrollIntoView({ block: 'end', behavior: gulir() });
+    if (menyilang) lewati.focus({ preventScroll: true }); else fokuskan();
   }
+  const fokuskan = () => (phone.current ? hasil.querySelector('.hidup') : anak).focus({ preventScroll: true });
+  async function tampilkan() { menyilang = false; await tick(); fokuskan(); }
+  function selesai() { panggung = null; tampilkan(); }
   function tanam(e) {
     e.preventDefault(); const name = X.name.trim(); if (!name) { salah = 'Beri nama dulu supaya bisa ditanam.'; anak.focus(); return; }
     const f = { origin: 'silang', name, slug: X.kid.sp.slug, g: X.kid.sp.g, parents: [a.name, b.name] }; X.kid = X.a = X.b = null; X.slot = 'a'; kebun.tanam(f);
@@ -54,12 +56,11 @@
     <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>Tanam bunga preset</button><a class="btn alt" href="/foto">Tanam dari foto</a></div>
   </div>
 {:else}
-  <div class="meja">
+  <div class={['meja', menyilang && 'menyilang', panggung && !menyilang && 'mekar']} bind:this={meja}>
     {@render induk('a', a, 'pertama')}
     <div class="hasil" bind:this={hasil}>
-      {#if menyilang}
-        <div class="serbuk" aria-hidden="true">{#each { length: 12 }, i}<i style:--i={i}></i>{/each}</div><p role="status" tabindex="-1">Menyilangkan…</p>
-      {:else if X.kid && a && b}
+      {#if menyilang}<div class="menunggu"><p role="status">Menyilangkan…</p><button type="button" class="link" bind:this={lewati} onclick={selesai}>Lewati</button></div>{/if}
+      {#if X.kid && a && b}
         <p class={['langka', X.kid.sp.catatan < 1000 && 'penuh']}>Kelangkaan: {kelangkaan(X.kid.sp).toLowerCase()}</p>
         <Hidup g={X.kid.sp.g} label="Model 3D {X.kid.sp.scientific_name}" />
         <p class="ilmiah"><em>{X.kid.sp.scientific_name}</em> {X.kid.sp.author}</p>
@@ -76,9 +77,11 @@
       {/if}
     </div>
     {@render induk('b', b, 'kedua')}
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (tombol Lewati melakukan hal yang sama) -->
+    {#if panggung && a && b}<canvas class="panggung" aria-hidden="true" onclick={selesai} {@attach c => satukan(c, panggung)}></canvas>{/if}
   </div>
   {#if X.kid && a && b}
-    <div style="padding:0 clamp(1rem,3vw,2.5rem)">
+    <div style="padding:0 clamp(1rem,3vw,2.5rem)" style:visibility={menyilang ? 'hidden' : null}>
       <Spesies sp={X.kid.sp} />
       <table class="waris">
         <caption style="text-align:left;font:400 1.5rem var(--serif);padding-bottom:.4rem">Sifat yang dicari</caption>

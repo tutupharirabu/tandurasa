@@ -66,7 +66,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 ## 4. Bentuk dan tata letak
 
-- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, pin foto, dan serbuk.
+- Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, dan pin foto.
 - Garis kontrol 2px `currentColor`.
 - Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
 - Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar` di buket dan `.layang` di kebun.
@@ -145,7 +145,7 @@ Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
 | 300ms | Toast |
 | 450ms | Warna latar saat pindah layar |
 | 850ms | Menyelam dari halaman depan ke taman |
-| 1300ms | Serbuk saat menyilang |
+| 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Mengulang 1,65 kali lebih cepat, dan selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
 | 1700ms | Bunga tumbuh setelah ditanam |
 | 5s | Ayunan bunga di tanah |
 

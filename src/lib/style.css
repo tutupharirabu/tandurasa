@@ -140,8 +140,11 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .induk b{font:400 1.35rem/1.15 var(--serif)}
 .hasil{min-height:22rem;display:grid;align-content:center;justify-items:center;gap:.9rem}
 .hasil .hidup{max-width:400px;max-height:46vh}
-.serbuk{position:relative;width:180px;height:180px}.serbuk i{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--mentega);animation:serbuk 1.3s var(--out) infinite;animation-delay:calc(var(--i)*70ms)}
-@keyframes serbuk{0%{transform:rotate(calc(var(--i)*30deg)) translateX(110px) scale(.4);opacity:0}40%{opacity:1}100%{transform:rotate(calc(var(--i)*30deg + 200deg)) translateX(0) scale(1.2);opacity:.2}}
+/* Selama menyilang, hasilnya sudah terpasang tapi disembunyikan, jadi tata letaknya tidak melompat saat mekar. */
+.meja,.hasil{position:relative}.panggung{position:absolute;inset:-4rem 0 0;width:100%;height:calc(100% + 4rem);z-index:1}.mekar .panggung{pointer-events:none}
+.menyilang .hasil>:not(.menunggu),.menyilang .induk{visibility:hidden}.menunggu{position:absolute;inset:auto 0 0;z-index:2;display:grid;justify-items:center}
+.mekar .langka{animation:naik .4s var(--out) backwards}.mekar :is(.ilmiah,.namai,.hasil>.link){animation:pudar .3s ease .12s backwards}.mekar .induk{animation:pudar .4s ease backwards}
+@keyframes pudar{from{opacity:0}}
 .meja+div .asli{width:min(100%,46rem);margin:1.6rem auto 0}.hasil .ilmiah{margin:0}
 .waris{width:min(100%,46rem);margin:1.2rem auto 0;border-collapse:collapse;text-align:left}
 .waris th,.waris td{padding:.6rem .5rem;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);vertical-align:top}.waris th{font-weight:600}.waris thead th{font-size:.875rem;font-weight:500;opacity:.85}
@@ -229,7 +232,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .dua,.det,.kartu{grid-template-columns:1fr}
   .taruh{width:min(100%,calc(64vh*var(--ar)))}
   .det .model{min-height:0;height:46vh}.det .model .hidup{min-height:0}.det .info{padding:1.4rem 1.2rem}
-  .meja{grid-template-columns:1fr 1fr;align-items:end}.induk canvas,.induk .nihil{width:132px}.induk .nihil{padding:.8rem}.induk b{font-size:1.125rem}.hasil{grid-column:1/-1;grid-row:2;min-height:6rem}.hasil .hidup{max-height:38vh}
+  .meja{grid-template-columns:1fr 1fr;align-items:end}.induk canvas,.induk .nihil{width:132px}.induk .nihil{padding:.8rem}.induk b{font-size:1.125rem}.hasil{grid-column:1/-1;grid-row:2;min-height:6rem}.menunggu{bottom:4rem}.hasil .hidup{max-height:38vh}
   /* buketnya menempel di atas selama kartu diisi */
   .kartu .lihat{position:sticky;top:0;z-index:2;padding:.6rem}.kartu .lihat canvas{width:auto;height:min(40dvh,22rem)}.kartu form{padding:1.2rem;scroll-padding-top:42dvh}
   .alat h1{font-size:1.5rem;width:100%}
