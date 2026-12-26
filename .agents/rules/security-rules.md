@@ -41,7 +41,7 @@ Risikonya ada di kode kebun, foto pengguna, isi `localStorage` yang bisa diubah 
 - `TREFLE_TOKEN` hanya dipakai `scripts/katalog.js` di komputer pengembang. Situs tidak pernah memanggil Trefle atau GBIF dan tidak memegang tokennya.
 - `.env` tidak di-commit. `.env.example` tanpa nilai asli.
 - Foto disalin ke `static/spesies/`, bukan dimuat dari server lain, supaya alamat IP pengunjung tidak sampai ke pihak ketiga.
-- Skrip katalog menolak foto selain CC BY-SA. Nama pemotret, lisensi, dan "Data: Trefle.io (CC BY 4.0)" wajib tampil di sebelah datanya.
+- Skrip katalog menolak foto selain CC BY-SA. Nama pemotret, lisensi, dan "Data: Trefle.io (CC BY 4.0)" wajib bisa dibuka dari fotonya: tooltip `.kredit` lewat hover, ketukan, atau keyboard.
 
 ## Dependensi
 

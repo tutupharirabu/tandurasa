@@ -53,7 +53,7 @@
 
 <svelte:head><title>Silangkan | Tandurasa</title></svelte:head>
 
-<div class="kepala"><div><h1>Silangkan dua bunga</h1><p>Sifat kedua induk dicocokkan dengan bunga asli yang mirip. Sesekali yang muncul spesies langka. Sekali disilangkan, kedua induknya habis.</p><p class="catat">Simulasi: bunganya asli, tapi bukan keturunan kedua induknya.</p></div></div>
+<div class="kepala"><div><h1>Silangkan dua bunga</h1><p>Sifat kedua induk dicocokkan dengan bunga asli yang mirip. Sesekali yang muncul spesies langka. Sekali disilangkan, kedua induknya habis.</p></div></div>
 
 {#snippet induk(k, f, l)}
   <div><button type="button" class="induk" aria-pressed={X.slot === k} aria-label="Induk {l}: {!f ? 'belum dipilih' : f.name + (X.kid ? ', sudah melebur' : ', ketuk untuk mengganti')}" onclick={() => { X.slot = k; rak.querySelector('button').focus(); }}>{#if f}<Sprite g={f.g} mode="head" w={440} /><b>{f.name}</b>{:else}<span class="nihil">Pilih induk {l}</span>{/if}</button></div>
@@ -95,11 +95,10 @@
     <div style="padding:0 clamp(1rem,3vw,2.5rem)" style:visibility={menyilang ? 'hidden' : null}>
       <Spesies sp={X.kid.sp} />
       <table class="waris">
-        <caption style="text-align:left;font:400 1.5rem var(--serif);padding-bottom:.4rem">Sifat yang dicari</caption>
+        <caption style="text-align:left;font:400 1.5rem var(--serif);padding-bottom:1rem">Sifat yang dicari</caption>
         <thead><tr><th scope="col">Sifat</th><th scope="col">Hasil</th><th scope="col">Dari</th></tr></thead>
         <tbody>{#each X.kid.traits as t (t.k)}<tr><th scope="row">{t.k}</th><td>{t.v}</td><td>{{ A: a.name, B: b.name, AB: 'keduanya', M: 'mutasi' }[t.from]}</td></tr>{/each}</tbody>
       </table>
-      <p class="catat bawahwaris">Dari delapan bunga asli yang paling mirip, dengan mendahulukan marga dan suku induknya, satu diundi. Makin langka bunganya, makin kecil peluangnya. Model 3D-nya pendekatan dari foto.</p>
     </div>
   {/if}
   <div class="pilih">

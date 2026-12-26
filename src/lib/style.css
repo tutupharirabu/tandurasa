@@ -31,7 +31,7 @@ dialog :focus-visible{outline-color:var(--ungu)!important}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}.btn.alt:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
 .btn.terang{background:var(--krem);color:var(--tinta)}.btn.terang:hover{background:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.link{background:none;border:0;padding:.6rem .2rem;min-height:44px;text-decoration:underline;text-underline-offset:.2em;font-weight:500}
+.link{background:none;border:0;padding:.6rem 0;min-height:44px;text-decoration:underline;text-underline-offset:.2em;font-weight:500}
 
 /* bilah atas */
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,3vw,2.5rem);position:relative;z-index:5}
@@ -163,9 +163,9 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .menyilang .hasil>:not(.menunggu),.menyilang .induk{visibility:hidden}.menunggu{position:absolute;inset:auto 0 0;z-index:2;display:grid;justify-items:center}
 .mekar .langka{animation:naik .4s var(--out) backwards}.mekar :is(.ilmiah,.namai,.hasil>.link){animation:pudar .3s ease .12s backwards}.mekar .induk{animation:pudar .4s ease backwards}.melebur .induk canvas{opacity:.35}
 @keyframes pudar{from{opacity:0}}
-.meja+div .asli{width:min(100%,46rem);margin:1.6rem auto 0}.hasil .ilmiah{margin:0}
-.waris{width:min(100%,46rem);margin:1.2rem auto 0;border-collapse:collapse;text-align:left}
-.waris th,.waris td{padding:.6rem .5rem;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);vertical-align:top}.waris th{font-weight:600}.waris thead th{font-size:.875rem;font-weight:500;opacity:.85}
+.meja+div .asli{width:min(100%,46rem);margin:4rem auto 0}.meja+div+.pilih{padding-top:4rem}.hasil .ilmiah{margin:0}
+.waris{width:min(100%,46rem);margin:3.5rem auto 0;border-collapse:collapse;text-align:left}
+.waris th,.waris td{padding:.9rem .5rem;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);vertical-align:top}.waris th{font-weight:600}.waris thead th{font-size:.875rem;font-weight:500;opacity:.85}
 .pilih{padding:1.4rem clamp(1rem,3vw,2.5rem) 1rem}
 .rak{display:flex;gap:.6rem;overflow-x:auto;padding:4px;margin:0 -4px;list-style:none}
 .rak button{flex:none;width:116px;border:0;border-radius:var(--r);background:color-mix(in srgb,currentColor 11%,transparent);color:inherit;padding:.5rem .4rem .6rem;display:grid;justify-items:center;gap:.25rem;line-height:1.2;font-size:.9375rem}
@@ -216,7 +216,11 @@ dialog[open]{animation:naik .28s var(--out)}
 .ilmiah{margin-top:.5rem;font-size:1.0625rem}.ilmiah em{font-family:var(--serif)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opacity:.8}dd{margin:0;font-weight:600}
 .det img{width:88px;height:88px;object-fit:cover;border-radius:var(--r)}
-.asli{display:grid;grid-template-columns:9rem 1fr;gap:.7rem 1.1rem;align-items:start}.asli img{width:100%;height:auto;aspect-ratio:1;border-radius:var(--r)}.asli dl{grid-template-columns:1fr;gap:0}.asli dd+dt{margin-top:.5rem}.asli .catat{grid-column:1/-1}.asli a{color:inherit}
+.asli{display:grid;grid-template-columns:9rem 1fr;gap:.7rem 1.6rem;align-items:start}.asli img{width:100%;height:auto;aspect-ratio:1;border-radius:var(--r)}.asli dl{grid-template-columns:1fr;gap:0}.asli dd+dt{margin-top:1rem}.asli a{color:inherit}
+.foto{position:relative}.foto button{display:block;width:100%;padding:0;border:0;border-radius:var(--r);background:none;cursor:help}
+.kredit{position:absolute;z-index:4;left:0;top:calc(100% + .4rem);width:max-content;max-width:min(17rem,calc(100vw - 4rem));padding:.55rem .75rem;border-radius:var(--r-kecil);background:var(--tinta);color:var(--krem);font-size:.875rem;text-align:left;visibility:hidden;opacity:0;transition:opacity .15s ease,visibility .15s}
+.kredit::before{content:"";position:absolute;inset:-.5rem 0 auto;height:.5rem} /* jembatan supaya kursor bisa pindah ke tautannya */
+.foto:is(:hover,:focus-within) .kredit{visibility:visible;opacity:1}[data-view=silang] main .kredit{background:var(--krem);color:var(--tinta)}
 .tutup{position:absolute;right:.8rem;top:.8rem;z-index:3;width:44px;height:44px;border:0;border-radius:var(--r);background:var(--tinta);color:#fff;font-size:1.35rem;line-height:1}
 .catat{font-size:.875rem;opacity:.85}
 .pick{background:var(--langit);padding:1.8rem;position:relative}.pick h2{font-size:2rem;margin-right:3rem}.pick>p{margin:.5rem 0 1rem}
