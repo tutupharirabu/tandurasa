@@ -40,6 +40,5 @@
     <p>Foto bunga yang kamu temui, tanam di kebunmu, rangkai jadi buket.</p>
     <a class="btn big" id="masuk" href="/taman" onclick={masuk}>Masuk ke taman</a>
   </div>
-  <p class="contoh">Prototipe. Data dan pengguna lain adalah contoh.</p>
 </section>
 <Gagal />

@@ -23,4 +23,3 @@
     {/snippet}
   </svelte:boundary>
 </main>
-<p class="proto">Prototipe. Pengguna lain fiktif, data tanaman adalah contoh, dan fotomu tidak pernah meninggalkan perangkat ini.</p>

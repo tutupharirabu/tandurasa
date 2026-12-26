@@ -150,7 +150,9 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "tanda [U+00B7] hilangkan dari keseluruhan projek tandurasa dan ganti menjadi |" -->
 - Judul tab: `<nama layar> | Tandurasa`. Halaman depan hanya `Tandurasa`.
-- Simulasi disebut di tempat pengguna melihat hasilnya, misalnya "Simulasi: ini aturan permainan, bukan genetika tanaman sungguhan."
+- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya "Pengguna contoh" di petak atau "Simulasi: ini aturan permainan, bukan genetika tanaman sungguhan."
+  Alasan: tidak disebutkan user.
+  <!-- 2026-12-26: "hapus ini" (kotak di halaman depan), "ini hilangkan juga" (kaki layar) -->
 
 ## 9. Penyimpangan yang diketahui
 
