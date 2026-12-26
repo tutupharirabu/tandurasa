@@ -12,6 +12,19 @@ Sumbernya `src/lib/style.css`: token di `:root`, lalu komponen per bagian berkom
 2. **Setiap layar punya satu warna latar.** Pindah layar terasa seperti pindah tempat.
 3. **Tekstur digambar kode.** Tepi tanah (`--rough`) dan goresannya (`--crayon`) dibuat `pasangTekstur()` di `gambar.js`, bukan file gambar.
 
+### Logo
+
+Bunga ungu dari halaman depan (`HERO` di `bunga/data.js`), digambar mesin bunga yang sama.
+
+| File | Dipakai untuk |
+|---|---|
+| `static/logo.png` | Ikon tab dan logo di bilah atas |
+| `static/apple-touch-icon.png` | Ikon di layar utama iPhone, dengan latar `--langit` |
+| `design/themes/tandurasa/logo.png` | Berkas induk 1024px berlatar transparan, untuk keperluan lain |
+
+- Ketiganya dibuat dari `HERO`. Kalau `HERO` berubah, gambar ulang ketiganya.
+- Di sebelah nama "Tandurasa", logonya hiasan: `alt=""`.
+
 ## 2. Warna
 
 ### Latar per layar

@@ -36,7 +36,6 @@ dialog :focus-visible{outline-color:var(--ungu)!important}
 /* bilah atas */
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,3vw,2.5rem);position:relative;z-index:5}
 .brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font:400 1.375rem/1 var(--serif);min-height:44px}
-.brand canvas{width:36px;height:36px}
 .nav{display:flex;align-items:center;gap:.35rem}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;text-decoration:none;font-weight:500;border-radius:var(--r)}
 .nav a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}

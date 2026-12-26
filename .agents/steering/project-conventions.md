@@ -70,4 +70,5 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Panjang teks kartu 24 dan 140 | `Kartu.svelte`, `cleanState()` di `simpanan.js` |
 | Skala bunga 0,6 sampai 1,7 | `aksi()` di `buket/+page.svelte`, `cleanState()` |
 | Nama font | `@font-face` di `style.css`, `poster()`, `Kartu.svelte` |
+| Bunga merek `HERO` | `bunga/data.js`, tiga berkas logo di `DESIGN.md` §1 |
 | Token `:root` | `style.css`, `design/themes/tandurasa/tokens.json`, `DESIGN.md` |
