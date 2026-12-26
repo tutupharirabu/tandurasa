@@ -69,7 +69,9 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 - Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, pin foto, dan serbuk.
 - Garis kontrol 2px `currentColor`.
 - Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
-- Bayangan jatuh hanya untuk `.daftar`, karena melayang di atas buket.
+- Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar` di buket dan `.layang` di kebun.
+- Baris kebun yang berisi bunga diberi jarak 3rem dari baris di atasnya, supaya bunga tinggi tidak menutupi label.
+  <!-- 2026-12-26: "buat jaraknya agak lebih renggang dong sehingga bisa lebih tampak per bunga nya" -->
 
 | Batas | Perubahan |
 |---|---|
@@ -78,7 +80,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 | ≤ 720px | Navigasi pindah ke bawah layar dengan ikon, kebun 3 kolom, dialog satu kolom |
 | ≤ 350px | Alat buket dirapatkan |
 
-Urutan tumpukan: isi 1 sampai 3, bilah atas 5, daftar buket 8, navigasi HP 20, bunga yang diseret 40, tautan lewati 50. Dialog dan toast berada di top layer browser.
+Urutan tumpukan: isi 1 sampai 3, bilah atas 5, daftar buket 8, tombol melayang 10, navigasi HP 20, bunga yang diseret 40, tautan lewati 50. Dialog dan toast berada di top layer browser.
 
 ## 5. Komponen
 
@@ -90,12 +92,15 @@ Menutup dialog?
 └── Tidak
     ├── Alat di dalam layar buket? → .kecil
     ├── Saringan yang bisa aktif? → .chip dengan aria-pressed
+    ├── Mengosongkan kebun? → .layang, ikon melayang di kanan bawah dengan aria-label dan title
     ├── Tindakan sampingan atau yang mengurangi isi? → .link
     ├── Tindakan utama layar?
     │   ├── Latar terang → .btn
     │   └── Latar gelap (silang, buket) → .btn.terang
     └── Pilihan kedua di samping tombol utama → .btn.alt
 ```
+
+<!-- 2026-12-26: "kosongkan kebun itu ganti dengan button flying aja dengan ikon alih alih tulisan" -->
 
 `.big` hanya memperbesar `.btn` untuk langkah penutup sebuah alur. Tidak ada gaya tombol umum lain.
 

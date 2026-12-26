@@ -44,8 +44,8 @@
 </div>
 <div class="kaki">
   {#if tercabut}<button type="button" class="link" onclick={() => kebun.kembalikan()}>Tanam lagi yang baru dicabut ({tercabut})</button>{/if}
-  {#if fl.length}<button type="button" class="link" onclick={() => { bertanya = true; }}>Kosongkan kebun</button>{/if}
 </div>
+{#if fl.length}<button type="button" class="layang" title="Kosongkan kebun" aria-label="Kosongkan kebun" onclick={() => { bertanya = true; }}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button>{/if}
 
 {#if kode}<Akun masuk={kode === 'masuk'} onclose={() => { kode = null; }} />{/if}
 {#if buka}<Detail f={buka} onclose={() => { buka = null; }} />{/if}

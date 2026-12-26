@@ -88,7 +88,8 @@ main,main:focus-visible{flex:1;outline:0}
 .bunga b{font-weight:600;line-height:1.2;margin-top:28px;display:flex;align-items:center;min-height:2.4em}
 .bunga small{font-size:.8125rem;padding-bottom:.85rem;opacity:.92}
 .simpanan{display:flex;flex-wrap:wrap;gap:0 1.2rem}
-.kaki{padding:0 clamp(1rem,3vw,2.5rem) 1rem;display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.kaki{padding:.6rem clamp(1rem,3vw,2.5rem) 1rem;min-height:6rem}
+.layang{position:fixed;right:clamp(1rem,3vw,2.5rem);bottom:1.4rem;z-index:10;width:52px;height:52px;border:0;border-radius:var(--r);background:var(--tinta);color:var(--krem);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:background-color .16s}.layang:hover{background:var(--tinta-muda)}
 .gagal{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;padding:.5rem clamp(1rem,3vw,2.5rem);background:var(--tinta);color:var(--krem)}.gagal p{max-width:75ch}
 .kosong{padding:3rem clamp(1rem,3vw,2.5rem) 5rem;max-width:40rem}.kosong h2{font-size:1.9rem;margin-bottom:.6rem}.kosong .aksi{margin-top:1.2rem}
 
@@ -96,6 +97,9 @@ main,main:focus-visible{flex:1;outline:0}
 .lahan{padding:0 0 1rem}
 .larik{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--k),1fr);padding:0 clamp(.5rem,3vw,2.5rem);margin-top:-1.6rem;justify-items:center;align-items:end}
 .larik:first-child{margin-top:0}
+.lahan{overflow-x:clip} /* ujung bunga yang berayun */
+/* bunga tinggi mengisi penuh gambarnya, jadi butuh langit supaya tidak menutupi label baris di atasnya */
+.larik:has(.bunga):not(:first-child){margin-top:0;padding-top:3rem}
 .larik::after{content:"";position:absolute;inset:auto 0 0;height:7.4rem;z-index:1;pointer-events:none;background:var(--crayon),var(--s);-webkit-mask:var(--rough) 0 0/900px 26px repeat-x,linear-gradient(#000,#000) 0 25px/100% 100% no-repeat;mask:var(--rough) 0 0/900px 26px repeat-x,linear-gradient(#000,#000) 0 25px/100% 100% no-repeat}
 .larik .bunga{width:min(100%,176px)}
 .lubang{position:relative;z-index:2;border:0;background:none;color:var(--krem);width:100%;max-width:176px;min-height:9.4rem;padding:0 0 .7rem;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:.35rem;font-weight:500}
@@ -216,7 +220,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .nav a{flex:1;flex-direction:column;justify-content:center;gap:.1rem;min-height:54px;padding:0;font-size:.8125rem}.nav svg{display:block}.nav i{display:none}
   .nav a[aria-current]{background:none;color:var(--mentega)}.nav .cta{box-shadow:none;margin:0}
   body:not([data-view=depan]){padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-  #toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(74px + env(safe-area-inset-bottom))}.layang{bottom:calc(76px + env(safe-area-inset-bottom))}
   .hero h1 span{display:block}
   .sapa{flex-direction:column;width:min(100%,19rem)}.sapa .teks{flex:none}
   .petak{grid-template-columns:1fr}.petak header{padding:1.3rem 1rem 0}.baris{padding:1rem 1rem 0;scroll-snap-type:x proximity}.bunga{scroll-snap-align:center}
