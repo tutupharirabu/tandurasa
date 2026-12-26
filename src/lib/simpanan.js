@@ -45,7 +45,7 @@ export function cleanState(d) {
   });
   (Array.isArray(b.items) ? b.items : []).slice(0, MAX).forEach(i => {
     const g = i && cleanGenome(i.g); if (!g) { lost++; return; }
-    out.bouquet.items.push(clamp({ fid: str(i.fid, 40), name: str(i.name, 48).trim() || 'Tanpa nama', o: ASAL.includes(i.o) ? i.o : 'preset', g, x: num(i.x, 0, W, 500), y: num(i.y, 0, H, 400), s: num(i.s, .6, 1.7, 1), r: num(i.r, -1e3, 1e3, 0) }));
+    out.bouquet.items.push(clamp({ fid: str(i.fid, 40), name: str(i.name, 48).trim() || 'Tanpa nama', o: ASAL.includes(i.o) ? i.o : 'preset', g, x: num(i.x, 0, W, 500), y: num(i.y, 0, H, 400), s: num(i.s, .6, 1.7, 1), r: num(i.r, -1e3, 1e3, 0), ...(i.m === true && { m: true }) }));
   });
   if (PAPERS[b.paper]) out.bouquet.paper = +b.paper;
   if (TISSUES[b.tissue]) out.bouquet.tissue = +b.tissue;

@@ -77,7 +77,7 @@ function draw(ctx, st, sel) {
   const its = st.items;
   its.forEach(i => { ctx.strokeStyle = '#146B4A'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(i.x, i.y); ctx.quadraticCurveTo(500 + (i.x - 500) * .5, i.y + 200, 500, 880); ctx.stroke(); });
   const leaf = its.length && sprite(FOLIAGE, 'head', 300, 300);
-  its.forEach((i, k) => { const a = Math.atan2(i.y - 560, i.x - 500), z = SIZE * 1.04; ctx.save(); ctx.translate(i.x + Math.cos(a) * 40, i.y + Math.sin(a) * 40); ctx.rotate(k * 1.7); ctx.drawImage(leaf, -z / 2, -z / 2, z, z); ctx.restore(); });
+  its.forEach((i, k) => { const a = Math.atan2(i.y - 560, i.x - 500), z = SIZE * 1.04 * Math.max(1, i.s); ctx.save(); ctx.translate(i.x + Math.cos(a) * 40, i.y + Math.sin(a) * 40); ctx.rotate(k * 1.7); ctx.drawImage(leaf, -z / 2, -z / 2, z, z); ctx.restore(); });
   its.forEach((i, k) => {
     const z = SIZE * i.s; ctx.save(); ctx.translate(i.x, i.y); ctx.rotate(i.r); ctx.drawImage(sprite(i.g, 'head', 440, 440), -z / 2, -z / 2, z, z); ctx.restore();
   });
@@ -86,7 +86,21 @@ function draw(ctx, st, sel) {
 }
 // bunga tetap berada di mulut buket
 function clamp(i) { const dx = i.x - 500, dy = i.y - 395, ry = dy > 0 ? 200 : 255, a = Math.atan2(dy / ry, dx / 325), q = Math.hypot(dx / 325, dy / ry); if (q > 1) { i.x = 500 + Math.cos(a) * 325; i.y = 395 + Math.sin(a) * ry; } return i; }
-function spot(k) { const a = k * 2.399963 + 1.2, r = Math.sqrt(k) * 98; return clamp({ x: 500 + Math.cos(a) * r * 1.08, y: 400 + Math.sin(a) * r * .86 }); }
+// Lingkaran dari luar ke dalam untuk tiap jumlah bunga: [banyaknya, jarak dari pusat]. Yang di dalam digambar terakhir, jadi berada paling depan.
+const LINGKAR = n => n === 1 ? [[1, 0]] : n === 2 ? [[2, .46]] : n < 5 ? [[n, .5]] : n < 10 ? [[n - 1, .6 + n * .025], [1, 0]]
+  : n < 16 ? [[n - (n < 13 ? 3 : n < 15 ? 4 : 5), .95], [n < 13 ? 3 : n < 15 ? 4 : 5, .36]] : n < 20 ? [[n - 6, 1], [5, .52], [1, 0]] : n < 22 ? [[n - 8, 1], [7, .56], [1, 0]] : [[n - 10, 1], [8, .6], [2, .17]];
+const BESAR = n => n === 1 ? 1.6 : n === 2 ? 1.4 : n < 5 ? 1.24 : n < 8 ? 1.1 : n < 10 ? 1 : n < 16 ? .94 : .86;
+function tempat(n) {
+  const s = BESAR(n), out = [];
+  LINGKAR(n).forEach(([m, q], l) => { for (let i = 0; i < m; i++) { const a = (m === 2 ? 0 : n === 5 ? Math.PI / 4 : (l % 2 ? 1 : -1) * (m === 3 && !l ? -1 : 1) * Math.PI / 2) + (i + (n > 21 && l === 1 ? .5 : 0)) / m * TAU, dy = Math.sin(a) * q; out.push({ x: 500 + Math.cos(a) * q * 325, y: 395 + dy * (dy > 0 ? 200 : 255), s, r: Math.cos(a) * q * .3 }); } });
+  return out;
+}
+/** Menata semua bunga jadi buket yang seimbang. Yang pernah diatur sendiri (`m`) tidak dipindah, dan memakai tempat terdekatnya. */
+function tata(items) {
+  const T = tempat(items.length);
+  items.forEach(i => { if (i.m) T.splice(T.reduce((b, t, k) => Math.hypot(t.x - i.x, t.y - i.y) < Math.hypot(T[b].x - i.x, T[b].y - i.y) ? k : b, 0), 1); });
+  return items.map(i => i.m ? i : { ...i, ...T.shift() });
+}
 function hit(st, x, y) { for (let k = st.items.length - 1; k >= 0; k--) { const i = st.items[k]; if (Math.hypot(i.x - x, i.y - y) < SIZE * i.s * .43) return k; } return -1; }
 
 function wrapText(ctx, s, w) { const out = []; s.split('\n').forEach(par => { let l = ''; par.split(/\s+/).forEach(word => { while (ctx.measureText(word).width > w) { let n = word.length; while (ctx.measureText(word.slice(0, n)).width > w) n--; if (l) { out.push(l); l = ''; } out.push(word.slice(0, n)); word = word.slice(n); } const t = l ? l + ' ' + word : word; if (ctx.measureText(t).width > w && l) { out.push(l); l = word; } else l = t; }); out.push(l); }); return out; }
@@ -107,4 +121,4 @@ function poster(canvas, st, card) {
   nl.forEach((l, i) => x.fillText(l, 60, 1440 - (nl.length - 1 - i) * 32));
   return cut;
 }
-export { W, H, PAPERS, TISSUES, draw, clamp, spot, hit, poster };
+export { W, H, PAPERS, TISSUES, draw, clamp, tata, hit, poster };

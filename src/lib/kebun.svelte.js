@@ -2,7 +2,7 @@
    jadi riwayat buket cukup menyimpan rujukan ke isi yang lama. */
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
-import { spot, clamp } from './bunga/bouquet.js';
+import { clamp, tata } from './bunga/bouquet.js';
 import { KEY, KEY_LAMA, MAX, cleanState, emptyB, uid } from './simpanan.js';
 import { beri, basi } from './toast.svelte.js';
 
@@ -84,10 +84,10 @@ class Rangkaian {
 
   tambah(f, at) {
     const I = kebun.bouquet.items; if (I.length >= MAX) { beri('Buketnya sudah penuh, paling banyak ' + MAX + ' tangkai. Buang satu dulu untuk menambah.'); return; }
-    let p = at; if (!p) { let bd = -1; for (let k = 0; k < MAX * 2; k++) { const q = spot(k), d = I.length ? Math.min(...I.map(i => Math.hypot(i.x - q.x, i.y - q.y))) : 1e3 - k; if (!p || d > bd + 24) { bd = d; p = q; } } }
-    this.catat(); this.ubah({ items: [...I, clamp({ fid: f.id, name: f.name, o: f.origin, g: f.g, x: p.x, y: p.y, s: 1, r: (Math.random() - .5) * .5 })] }); this.sel = I.length;
+    const b = { fid: f.id, name: f.name, o: f.origin, g: f.g, x: 500, y: 395, s: 1, r: 0 }; // yang dijatuhkan sendiri tetap di tempat jatuhnya
+    this.catat(); this.ubah({ items: tata([...I, at ? clamp({ ...b, ...at, m: true }) : b]) }); this.sel = I.length;
   }
-  buang(k) { this.catat(); this.ubah({ items: kebun.bouquet.items.toSpliced(k, 1) }); this.sel = -1; }
+  buang(k) { this.catat(); this.ubah({ items: tata(kebun.bouquet.items.toSpliced(k, 1)) }); this.sel = -1; }
   mulaiLagi() {
     this.catat(true); this.ubah({ items: [], card: emptyB().card }); this.sel = -1;
     beri('Buket dikosongkan.', 'Kembalikan', () => this.urungkan(), 'buket');

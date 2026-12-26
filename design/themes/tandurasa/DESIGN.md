@@ -58,7 +58,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 ## 3. Tipografi
 
-- **Young Serif** untuk `h1` sampai `h3`, nama aplikasi, nama induk, dan nama ilmiah. **Schibsted Grotesk** untuk sisanya.
+- **Young Serif** untuk `h1` sampai `h3`, nama aplikasi, nama induk, dan nama ilmiah. **Schibsted Grotesk** untuk sisanya. Judul semua layar dalam memakai `.kepala`, jadi ukuran dan posisinya sama, termasuk di Buket.
 - Judul layar `clamp(2.3rem,5vw,4.25rem)`, judul dialog 1,8 sampai 2,7rem, judul depan sampai 7,2rem.
 - Teks isi 1rem. Keterangan `.catat` 0,875rem. Yang terkecil 0,8125rem, untuk tingkat kelangkaan di bawah nama bunga dan label navigasi HP.
 - Field memakai ukuran 1rem, karena iOS memperbesar halaman untuk field yang lebih kecil.
@@ -69,7 +69,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 - Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, dan pin foto.
 - Garis kontrol 2px `currentColor`.
 - Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
-- Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar` di buket dan `.layang` di kebun.
+- Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar` dan `.bawah` (pilihan bungkus) di buket, serta `.layang` di kebun.
 - Baris kebun yang berisi bunga diberi jarak 3rem dari baris di atasnya, supaya bunga tinggi tidak menutupi label.
   <!-- 2026-12-26: "buat jaraknya agak lebih renggang dong sehingga bisa lebih tampak per bunga nya" -->
 
@@ -82,7 +82,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 Di layar kosong berilustrasi (`.bergambar`), gambar berada di tengah sisa layar dengan teks dan tombol rata tengah di bawahnya; judul layar seperti "Rangkai buket" tetap di kiri atas <!-- 2026-12-26: "taruh ditengah ga sih maksudku ini" -->. Tingginya mengikuti tinggi layar dikurangi `--sisa` (tinggi semua yang bukan gambar, diisi per layar), dan di 1280x720 maupun 390x844 judul, teks, dan kedua tombol tetap terlihat tanpa menggulir. Ukuran gambar ikut `viewBox`, jadi tempatnya sudah dipesan dan tidak ada geser tata letak.
 
-Urutan tumpukan: isi 1 sampai 3, bilah atas 5, daftar buket 8, tombol melayang 10, navigasi HP 20, bunga yang diseret 40, tautan lewati 50. Dialog dan toast berada di top layer browser.
+Urutan tumpukan: isi 1 sampai 3, panel bungkus buket 3, bilah atas 5, daftar buket 8, tombol melayang 10, navigasi HP 20, tirai 30, bunga yang diseret 40, tautan lewati 50. Dialog dan toast berada di top layer browser.
 
 ## 5. Komponen
 
@@ -92,14 +92,14 @@ Urutan tumpukan: isi 1 sampai 3, bilah atas 5, daftar buket 8, tombol melayang 1
 Menutup dialog?
 ├── Ya → .tutup
 └── Tidak
-    ├── Alat di dalam layar buket? → .kecil
+    ├── Alat yang menempel di buket atau di daftarnya? → .kecil
     ├── Saringan yang bisa aktif? → .chip dengan aria-pressed
     ├── Mengosongkan kebun? → .layang, ikon melayang `--krem` di kanan bawah (terbaca di atas tanah) dengan aria-label dan title
     ├── Tindakan sampingan atau yang mengurangi isi? → .link
     ├── Tindakan utama layar?
     │   ├── Latar terang → .btn
     │   └── Latar gelap (silang, buket) → .btn.terang
-    └── Pilihan kedua di samping tombol utama → .btn.alt
+    └── Pilihan kedua di samping tombol utama, atau deretan tindakan di `.kepala` (buket) → .btn.alt
 ```
 
 <!-- 2026-12-26: "kosongkan kebun itu ganti dengan button flying aja dengan ikon alih alih tulisan" -->
@@ -181,6 +181,7 @@ Gaya gambarnya:
 | 250ms | Bunga terangkat saat hover |
 | 280ms | Dialog masuk |
 | 300ms | Toast |
+| 320ms | Bunga di buket meluncur ke tempat barunya setelah ditambah, dibuang, atau diacak. Tidak berlaku saat diseret |
 | 450ms | Warna latar saat pindah layar |
 | 520ms naik, 460ms turun | Tirai antara halaman depan dan layar dalam, dua arah, termasuk tombol Back dan Forward (`Tirai.svelte`, dipicu navigasinya sendiri): sepetak kebun menutup layar, bunga ungu tumbuh 760ms, dan tirainya baru turun setelah bunga yang terlihat selesai digambar. Antar layar dalam tetap langsung |
 | 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |

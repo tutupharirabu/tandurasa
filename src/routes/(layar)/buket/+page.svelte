@@ -3,7 +3,7 @@
   import * as B from '#lib/bunga/bouquet.js';
   import adeganBuket from '#lib/ilustrasi/buket.js';
   import { kebun, rangkaian as R } from '#lib/kebun.svelte.js';
-  import { narrow } from '#lib/media.js';
+  import { calm, narrow } from '#lib/media.js';
   import { MAX } from '#lib/simpanan.js';
   import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
   import Lencana from '#lib/komponen/Lencana.svelte';
@@ -27,14 +27,23 @@
 
   function kanvas(c) {
     const ctx = c.getContext('2d'); let raf = 0;
-    $effect(() => { const s = st, k = R.sel; cancelAnimationFrame(raf); raf = requestAnimationFrame(() => B.draw(ctx, s, k)); });
+    // Bunga meluncur dari tempat terakhirnya ke tempat barunya. Bunga yang sama bisa dipakai berkali-kali, jadi dipasangkan berurutan.
+    let kini = st.items;
+    $effect(() => {
+      const s = st, k = R.sel, sisa = [...kini], dari = s.items.map(i => { const j = sisa.findIndex(x => x.fid === i.fid); return j < 0 ? { ...i, s: i.s * .6 } : sisa.splice(j, 1)[0]; }), t0 = performance.now(), durasi = drag || calm.matches ? 0 : 320;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(function gambar() {
+        const t = durasi ? Math.min(1, (performance.now() - t0) / durasi) : 1, e = 1 - (1 - t) ** 3, m = (a, b) => a + (b - a) * e;
+        kini = t < 1 ? s.items.map((i, j) => ({ ...i, x: m(dari[j].x, i.x), y: m(dari[j].y, i.y), s: m(dari[j].s, i.s), r: m(dari[j].r, i.r) })) : s.items;
+        B.draw(ctx, { ...s, items: kini }, k); if (t < 1) raf = requestAnimationFrame(gambar);
+      });
+    });
     // Di layar sentuh, menggeser area kosong tetap menggulung halaman; hanya bunga yang menahan gulungan.
     const tahan = e => { const p = e.touches.length === 1 && xy(e.touches[0]); if (p && B.hit(kebun.bouquet, p[0], p[1]) >= 0) e.preventDefault(); };
     c.addEventListener('touchstart', tahan, { passive: false });
     return () => { cancelAnimationFrame(raf); c.removeEventListener('touchstart', tahan); };
   }
   const xy = e => { const r = pentas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * B.W, (e.clientY - r.top) / r.height * B.H]; };
-  const ganti = isi => R.ubah({ items: st.items.with(R.sel, { ...pilihan, ...isi }) });
+  const ganti = isi => R.ubah({ items: st.items.with(R.sel, { ...pilihan, ...isi, m: true }) });
 
   function aksi(a) {
     const i = pilihan; if (!i) return;
@@ -43,7 +52,7 @@
     if (a === 'kecil') ganti({ s: Math.max(.6, i.s - .12) });
     if (a === 'besar') ganti({ s: Math.min(1.7, i.s + .12) });
     if (a === 'putar') ganti({ r: i.r + Math.PI / 8 });
-    if (a === 'depan' || a === 'belakang') { const sisa = st.items.toSpliced(R.sel, 1), depan = a === 'depan'; R.ubah({ items: depan ? [...sisa, i] : [i, ...sisa] }); R.sel = depan ? sisa.length : 0; }
+    if (a === 'depan' || a === 'belakang') { const sisa = st.items.toSpliced(R.sel, 1), depan = a === 'depan'; const p = { ...i, m: true }; R.ubah({ items: depan ? [...sisa, p] : [p, ...sisa] }); R.sel = depan ? sisa.length : 0; }
   }
 
   function tekan(e) {
@@ -54,7 +63,7 @@
     const p = xy(e); if (!drag) { grab = B.hit(st, p[0], p[1]) >= 0; return; }
     const i = pilihan, x = p[0] + drag.dx, y = p[1] + drag.dy; if (!i || !drag.moved && Math.hypot(x - i.x, y - i.y) < 6) return;
     if (!drag.moved) { R.catat(); drag = { ...drag, moved: true }; }
-    kebun.bouquet = { ...st, items: st.items.with(R.sel, B.clamp({ ...i, x, y })) }; // disimpan saat dilepas
+    kebun.bouquet = { ...st, items: st.items.with(R.sel, B.clamp({ ...i, x, y, m: true })) }; // disimpan saat dilepas
   }
   function lepas() { if (!drag) return; if (drag.moved) kebun.simpan(); drag = null; }
   function tombol(e) {
@@ -65,10 +74,8 @@
 
   async function mundur() { R.urungkan(); await tick(); [undo, redo, pentas].find(b => b && !b.disabled)?.focus(); }
   async function maju() { R.ulangi(); await tick(); [redo, undo, pentas].find(b => b && !b.disabled)?.focus(); }
-  function acak() {
-    R.catat(); const o = st.items.map((_, i) => i).sort(() => Math.random() - .5), a = Math.random() * 6.28;
-    R.ubah({ items: st.items.map((i, k) => { const p = B.spot(o[k]), dx = p.x - 500, dy = (p.y - 400) * 1.15; return B.clamp({ ...i, x: 500 + dx * Math.cos(a) - dy * Math.sin(a), y: 400 + (dx * Math.sin(a) + dy * Math.cos(a)) * .87, r: (Math.random() - .5) * .7 }); }) }); R.sel = -1;
-  }
+  // Mengacak siapa di mana. Hasilnya tetap tertata, termasuk yang tadinya diatur sendiri.
+  function acak() { R.catat(); R.ubah({ items: B.tata(st.items.map(({ m, ...i }) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1])) }); R.sel = -1; }
   async function buangDariDaftar(k) { R.buang(k); await tick(); (daftar?.querySelector('[data-bu]') ?? pentas).focus(); }
 </script>
 
@@ -85,16 +92,15 @@
 {:else}
   <!-- svelte-ignore a11y_no_static_element_interactions (hanya menutup daftar) -->
   <div class="rangkai" onkeydown={e => { if (e.key === 'Escape' && terbuka) { e.preventDefault(); terbuka = false; dalam.focus(); } }} onpointerdown={e => { if (terbuka && !daftar.contains(e.target) && !dalam.contains(e.target)) terbuka = false; }}>
-    <div class="alat">
-      <h1>Rangkai buket</h1>
+    <div class="kepala alat">
+      <div><h1>Rangkai buket</h1><p>Ketuk bunga untuk menambah. Seret di buket untuk menggeser, ketuk satu bunga untuk mengaturnya.</p></div>
       <div>
-        <button type="button" class="kecil" bind:this={undo} disabled={!R.past.length} onclick={mundur}>Urungkan</button>
-        <button type="button" class="kecil" bind:this={redo} disabled={!R.next.length} onclick={maju}>Ulangi</button>
-        <button type="button" class="kecil" disabled={n < 2} onclick={acak}>Acak susunan</button>
-        <button type="button" class="kecil" disabled={!n} onclick={() => { bertanya = true; }}>Mulai lagi</button>
-        <button type="button" class="kecil" bind:this={dalam} disabled={!n} aria-expanded={terbuka} onclick={() => { terbuka = !terbuka; }}>Dalam buket ({n}/{MAX})</button>
+        <button type="button" class="btn alt" bind:this={undo} disabled={!R.past.length} onclick={mundur}>Urungkan</button>
+        <button type="button" class="btn alt" bind:this={redo} disabled={!R.next.length} onclick={maju}>Ulangi</button>
+        <button type="button" class="btn alt" disabled={n < 2} onclick={acak}>Acak susunan</button>
+        <button type="button" class="btn alt" disabled={!n} onclick={() => { bertanya = true; }}>Mulai lagi</button>
+        <button type="button" class="btn alt" bind:this={dalam} disabled={!n} aria-expanded={terbuka} onclick={() => { terbuka = !terbuka; }}>Dalam buket ({n}/{MAX})</button>
       </div>
-      <p class="catat">Ketuk bunga untuk menambah. Seret di buket untuk menggeser, ketuk satu bunga untuk mengaturnya.</p>
     </div>
     {#if terbuka}
       <div class="daftar" bind:this={daftar}>
@@ -117,9 +123,9 @@
     </div>
     <div class="sisi kanan">{@render sisi(F.slice(half), half)}</div>
     <div class="bawah">
-      {#each SWATCH as [k, l, L] (k)}
+      <div class="pilihwarna">{#each SWATCH as [k, l, L] (k)}
         <fieldset class="swatch"><legend>{l}</legend>{#each L as [nama, w], i (nama)}<button type="button" style:--w={w} aria-label="{l} {nama.toLowerCase()}" title={nama} aria-pressed={st[k] === i} onclick={() => { R.catat(); R.ubah({ [k]: i }); }}></button>{/each}</fieldset>
-      {/each}
+      {/each}</div>
       <button type="button" class="btn terang big" disabled={!n} onclick={() => { selesai = true; }}>Tulis kartu dan selesai</button>
     </div>
   </div>
