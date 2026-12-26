@@ -4,6 +4,12 @@ export default defineConfig({
   worker: {
     name: 'tandurasa',
     compatibilityDate: '2026-12-01',
+    // Sama dengan pengaturan di dashboard. Kalau berbeda, `cf deploy` berhenti, dan `--force` akan menimpanya.
+    domains: ['tandurasa.irfanzharauri.com'],
+    workersDev: false,
+    previewUrls: true,
+    placement: { mode: 'smart' },
+    observability: { logs: { enabled: true }, traces: { enabled: true }, issues: { enabled: false } },
     env: {
       // ID database produksi. `dev` dan `preview` memakai tiruan lokal dengan ID yang sama, lihat skrip "db" di package.json.
       DB: bindings.d1({ name: 'tandurasa', id: '91202ba1-3deb-45fe-a0da-9aa0e2cd3285' }),
