@@ -215,6 +215,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Petak sendiri di taman | Selalu menyebut siapa yang bisa melihatnya |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
 | Belum ada foto | Area taruh foto sendirian di tengah <!-- 2026-12-26: "dikanan itu ga perlu ga sih jadinya taruh tengah aja langsung" --> |
+| Foto sudah dipilih | Kolom kiri selebar fotonya, dan pratinjau mengisi sisanya tanpa ruang kosong di tengah. Hanya dua jarak: 1.4rem antar bagian dan 0.6rem di dalam satu bagian <!-- 2026-12-26: "spacing nya tolong diperbaiki agar sama dong antara semua komponen yang ada disini" --> <!-- 2026-12-26: "jangan sisakan banyak whitespace dong jadi itu yang grid kanan nya perbesar saja hingga kiri" --> |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |

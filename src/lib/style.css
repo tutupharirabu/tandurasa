@@ -147,27 +147,30 @@ body[data-view=kebun] main{display:flex;flex-direction:column}
 .lubang:hover span{background:var(--ungu)}
 
 /* foto */
-.dua{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem);padding:0 clamp(1rem,3vw,2.5rem) 2rem;align-items:start}
+/* kolom kiri selebar fotonya, paling lebar setengah; 21.5rem supaya deretan warna dan "Ganti foto" muat sebaris di bawah foto tegak.
+   Hanya dua jarak: 1.4rem antar bagian (sama dengan bawah .kepala), .6rem di dalam satu bagian. */
+.dua{display:grid;grid-template-columns:minmax(21.5rem,min(50%,58vh*var(--ar,1))) minmax(0,1fr);gap:1.4rem;padding:0 clamp(1rem,3vw,2.5rem) 2rem;align-items:start}
 .dua.tunggal{grid-template-columns:minmax(0,46rem);justify-content:center}
-.taruh{position:relative;--ar:1;aspect-ratio:var(--ar);width:min(100%,calc(58vh*var(--ar)));border-radius:var(--r);background:var(--taruh);display:grid;place-items:center;text-align:center;overflow:hidden}
+.taruh{position:relative;aspect-ratio:var(--ar,1);width:min(100%,calc(58vh*var(--ar,1)));border-radius:var(--r);background:var(--taruh);display:grid;place-items:center;text-align:center;overflow:hidden}
 .taruh.kosongan{width:100%;aspect-ratio:auto;min-height:min(58vh,26rem);border:3px dashed var(--tinta)}
 .taruh.seret{background:var(--taruh-aktif)}
 .taruh .isi{padding:1.5rem;display:grid;gap:.9rem;justify-items:center}.taruh .ilustrasi{width:15rem;max-width:none;margin:0}.taruh .isi h2{font-size:1.8rem}
 .taruh img{width:100%;height:100%;object-fit:cover;cursor:crosshair}
 .taruh .pin{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--tinta);pointer-events:none}
 .taruh .tunggu{position:absolute;inset:auto 0 0;background:var(--tinta);color:#fff;padding:.8rem 1rem;text-align:left}
-.warna{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem}
+.warna{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.4rem}.warna+p{margin-top:.6rem}
 .warna button{width:44px;height:44px;border-radius:var(--r);border:2px solid var(--tinta);background:var(--w)}
 .warna button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ground),0 0 0 6px var(--tinta)}
 .hidup{width:100%;aspect-ratio:1;max-height:52vh;touch-action:pan-y;cursor:grab;border-radius:var(--r)}.hidup:active{cursor:grabbing}
 .kolom{display:grid;gap:1.15rem}
 #panel .hidup{max-height:42vh;background:var(--langit);transition:background-color .25s var(--out)}#panel .hidup.gelap{background:var(--rimbun)}
-.namafoto{display:flex;flex-wrap:wrap;gap:.6rem}.namafoto .teks{flex:1 1 13rem;width:auto}.namafoto .btn{min-height:50px}.sesuai{font-size:1.35rem;margin-top:.4rem}
+.namafoto{display:flex;flex-wrap:wrap;gap:.6rem}.namafoto .teks{flex:1 1 13rem;width:auto}.namafoto .btn{min-height:50px}.sesuai{font-size:1.35rem}
 fieldset{border:0;padding:0;margin:0;min-width:0}legend,.label{font-weight:600;padding:0;margin-bottom:.45rem;display:block}
-.bentuk{display:flex;gap:.45rem;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin}
+.dua .kolom{gap:1.4rem}.dua :is(legend,.label){margin-bottom:.6rem;line-height:1.2}
+.bentuk{display:flex;gap:.6rem;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin}
 .bentuk button{flex:none;width:72px;height:72px;padding:6px;border:0;border-radius:var(--r);background:color-mix(in srgb,#fff 45%,transparent)}
 .bentuk button[aria-pressed=true]{box-shadow:0 0 0 3px var(--tinta);background:#fff}.bentuk canvas{width:100%;height:100%}
-.langkah{display:inline-flex;align-items:center;gap:.4rem}.langkah button{width:44px;height:44px;border:0;border-radius:var(--r);background:var(--tinta);color:#fff;font-size:1.3rem;line-height:1}.langkah output{min-width:3ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.langkah{display:flex;align-items:center;gap:.6rem}.langkah button{width:44px;height:44px;border:0;border-radius:var(--r);background:var(--tinta);color:#fff;font-size:1.3rem;line-height:1}.langkah output{min-width:3ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .teks{width:100%;min-height:50px;padding:.7rem .9rem;border:2px solid var(--tinta);border-radius:var(--r);background:#fff;color:var(--tinta)}
 textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .salah:empty{display:none}.salah{color:var(--salah);font-weight:600}
@@ -280,7 +283,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .cari{flex:1;min-width:9rem}
   .larik .bunga b{font-size:.875rem}.larik{padding:1.1rem .3rem 0}
   .dua,.det,.kartu{grid-template-columns:1fr}
-  .taruh{width:min(100%,calc(64vh*var(--ar)))}
+  .taruh{width:min(100%,calc(64vh*var(--ar,1)))}
   .det .model{min-height:0;height:46vh}.det .model .hidup{min-height:0}.det .info{padding:1.4rem 1.2rem}
   .meja{grid-template-columns:1fr 1fr;align-items:end}.induk canvas,.induk .nihil{width:132px}.induk .nihil{padding:.8rem}.induk b{font-size:1.125rem}.hasil{grid-column:1/-1;grid-row:2;min-height:6rem}.menunggu{bottom:4rem}.hasil .hidup{max-height:38vh}
   /* buketnya menempel di atas selama kartu diisi */

@@ -70,10 +70,10 @@
 <svelte:head><title>Tanam dari foto | Tandurasa</title></svelte:head>
 
 <div class="kepala"><div><h1>Tanam dari foto</h1><p>Pilih foto satu bunga dari dekat. Warnanya kami ambil untuk bunga 3D-mu, dan fotonya tidak diunggah.</p></div></div>
-<div class={['dua', { tunggal: !P }]}>
+<div class={['dua', { tunggal: !P }]} style:--ar={P ? (P.img.width / P.img.height).toFixed(4) : undefined}>
   <div>
     <!-- svelte-ignore a11y_no_static_element_interactions (seret hanya pelengkap tombol Pilih foto) -->
-    <div class={['taruh', { kosongan: !P, seret, foto: P?.sample }]} style:--ar={P ? (P.img.width / P.img.height).toFixed(4) : undefined}
+    <div class={['taruh', { kosongan: !P, seret, foto: P?.sample }]}
       ondragover={e => { e.preventDefault(); seret = true; }} ondragleave={() => { seret = false; }} ondrop={e => { e.preventDefault(); seret = false; baca(e.dataTransfer.files[0]); }}>
       {#if P}
         <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (padanan papan ketiknya tombol warna di bawah foto) -->
@@ -97,7 +97,7 @@
         {#each P.auto.swatches as c, i (i)}<button type="button" style:--w={c} aria-label="Pakai warna {G.colorName(c)}" aria-pressed={P.sw === i} onclick={() => pakaiWarna(i)}></button>{/each}
         <button type="button" class="link" onclick={ganti} style="width:auto;border:0;background:none">Ganti foto</button>
       </div>
-      <p style="margin-top:.5rem">Warna kelopak salah? Ketuk kelopak di foto, atau pilih warna di atas.</p>
+      <p>Warna kelopak salah? Ketuk kelopak di foto, atau pilih warna di atas.</p>
     {/if}
     <input type="file" accept="image/*" hidden bind:this={berkas} onchange={dariInput}>
     <input type="file" accept="image/*" capture="environment" hidden bind:this={kamera} onchange={dariInput}>
