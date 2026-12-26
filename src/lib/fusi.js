@@ -10,9 +10,9 @@ const masukKeluar = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 
 /**
  * @param c kanvas yang menutupi `.meja`
  * @param o induk: [{ g, x, y, w }] letak kepala bunga sebelum mulai, relatif terhadap `.meja`; warna: warna bunga baru; ramai: jumlah goresan semburan;
- *   laju: pengali kecepatan; mekar(): bunga baru mulai tampak; habis(): kanvas boleh dilepas
+ *   mekar(): bunga baru mulai tampak; habis(): kanvas boleh dilepas
  */
-export function satukan(c, { induk, warna, ramai, laju, mekar, habis }) {
+export function satukan(c, { induk, warna, ramai, mekar, habis }) {
   const x = c.getContext('2d'), anak = c.parentNode.querySelector('.hidup'), gaya = getComputedStyle(c), krem = gaya.getPropertyValue('--krem'), mentega = gaya.getPropertyValue('--mentega');
   const R = rng(induk[0].g.seed * 31 + induk[1].g.seed), t0 = performance.now(); let raf, sudahMekar = false;
 
@@ -29,7 +29,7 @@ export function satukan(c, { induk, warna, ramai, laju, mekar, habis }) {
   function gores(x1, y1, x2, y2, tebal, w, alfa) { x.globalAlpha = alfa; x.strokeStyle = w; x.lineWidth = tebal; x.lineCap = 'round'; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); x.globalAlpha = 1; }
 
   function bingkai(now) {
-    const t = Math.max(0, now - t0) * laju; if (t >= HABIS) { habis(); return; }
+    const t = Math.max(0, now - t0); if (t >= HABIS) { habis(); return; }
     // Diukur tiap bingkai, jadi tetap pas saat jendela berubah ukuran.
     const P = c.getBoundingClientRect(), M = c.parentNode.getBoundingClientRect(), H = anak.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5), lebar = Math.round(P.width * d), tinggi = Math.round(P.height * d);
     if (c.width !== lebar || c.height !== tinggi) { c.width = lebar; c.height = tinggi; }

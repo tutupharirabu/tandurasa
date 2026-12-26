@@ -22,7 +22,7 @@ SIMULASI
 - Jenis bunga tidak dikenali dari foto. Pengguna memilih bentuk yang paling mirip.
 - Foto tidak diubah menjadi model 3D. Hanya warnanya yang dipakai.
 - Data 12 bunga preset adalah contoh lokal di data.js, dengan nama kolom mirip Trefle.
-- Persilangan adalah aturan permainan: sifat kedua induk dicampur, lalu dicarikan spesies asli yang mirip. Bunganya bukan keturunan induknya.
+- Persilangan adalah aturan permainan: sifat kedua induk dicampur, lalu dicarikan spesies asli yang mirip. Bunganya bukan keturunan induknya. Kedua induk langsung habis dan tidak bisa dikembalikan.
 - Kelangkaan dihitung dari jumlah catatan di GBIF: umum mulai 10.000, jarang mulai 1.000, langka mulai 100, sisanya sangat langka. Artinya jarang tercatat, belum tentu hampir punah.
 - Bentuk 3D 65 spesies itu disetel tangan dengan membandingkan fotonya, bukan hasil pindaian.
 

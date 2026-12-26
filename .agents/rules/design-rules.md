@@ -42,7 +42,8 @@ Target WCAG 2.2 AA:
 
 - Kalimat lengkap yang santai dengan "kamu". Tombol menyebut hasilnya: "Tanam di kebunku", bukan "OK".
 - Pesan gagal menyebut apa yang terjadi dan langkah berikutnya.
-- Tindakan yang menghapus selalu bisa dikembalikan, dan teksnya menyebut caranya.
+- Tindakan yang menghapus selalu bisa dikembalikan, dan teksnya menyebut caranya. Kecuali menyilangkan: kedua induk habis untuk selamanya, dan itu ditulis tepat di atas tombolnya.
+  <!-- 2026-12-26: "tanpa ulang aja biar lebih menantang" -->
 - Pemisah teks memakai `|`, lihat `DESIGN.md` §8.
 
 ## 6. Mencatat koreksi

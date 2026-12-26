@@ -30,6 +30,8 @@ Pilih dua bunga dari kebunmu. Keduanya melebur, siluetnya berganti makin cepat, 
 
 Ada yang umum, ada yang jarang. Lima di antaranya sangat langka, seperti anggrek bulan raksasa di gambar ini. Berapa kali kamu harus menyilang sampai mendapatkannya?
 
+Pilih induknya baik-baik. Sekali disilangkan, keduanya habis apa pun hasilnya, dan tidak bisa diulang.
+
 <sub>Persilangannya permainan: bunganya asli, tapi bukan keturunan kedua induknya. Kelangkaan dihitung dari seberapa jarang spesies itu tercatat di GBIF.</sub>
 
 ## Rangkai buket untuk seseorang

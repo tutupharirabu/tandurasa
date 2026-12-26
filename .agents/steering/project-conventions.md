@@ -49,6 +49,7 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 | Rahasia pembuka kebun permanen | kode kebun | `kode`, 12 karakter; di layar `MEKAR-XXXX-XXXX-XXXX` |
 | Isi terakhir yang sama di server dan perangkat | tidak ditampilkan | catatan, `kebun.sinkron` |
 | Mencabut bunga | Cabut | `cabut()`, bisa dikembalikan dari `bin` |
+| Induk habis saat disilangkan | melebur, habis | `lebur()`, sengaja tidak masuk `bin` |
 
 Identifier domain berbahasa Indonesia (`tanam`, `cabut`, `silangkan`). Ikuti itu untuk kode baru.
 

@@ -161,7 +161,7 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 /* Selama menyilang, hasilnya sudah terpasang tapi disembunyikan, jadi tata letaknya tidak melompat saat mekar. */
 .meja,.hasil{position:relative}.panggung{position:absolute;inset:-4rem 0 0;width:100%;height:calc(100% + 4rem);z-index:1}.mekar .panggung{pointer-events:none}
 .menyilang .hasil>:not(.menunggu),.menyilang .induk{visibility:hidden}.menunggu{position:absolute;inset:auto 0 0;z-index:2;display:grid;justify-items:center}
-.mekar .langka{animation:naik .4s var(--out) backwards}.mekar :is(.ilmiah,.namai,.hasil>.link){animation:pudar .3s ease .12s backwards}.mekar .induk{animation:pudar .4s ease backwards}
+.mekar .langka{animation:naik .4s var(--out) backwards}.mekar :is(.ilmiah,.namai,.hasil>.link){animation:pudar .3s ease .12s backwards}.mekar .induk{animation:pudar .4s ease backwards}.melebur .induk canvas{opacity:.35}
 @keyframes pudar{from{opacity:0}}
 .meja+div .asli{width:min(100%,46rem);margin:1.6rem auto 0}.hasil .ilmiah{margin:0}
 .waris{width:min(100%,46rem);margin:1.2rem auto 0;border-collapse:collapse;text-align:left}
@@ -170,7 +170,7 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .rak{display:flex;gap:.6rem;overflow-x:auto;padding:4px;margin:0 -4px;list-style:none}
 .rak button{flex:none;width:116px;border:0;border-radius:var(--r);background:color-mix(in srgb,currentColor 11%,transparent);color:inherit;padding:.5rem .4rem .6rem;display:grid;justify-items:center;gap:.25rem;line-height:1.2;font-size:.9375rem}
 .rak button:hover{background:color-mix(in srgb,currentColor 20%,transparent)}.rak button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--mentega)}.rak canvas{width:84px;height:84px}.rak small{opacity:.85;font-size:.8125rem}
-.namai{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;width:100%;max-width:30rem}.namai .teks{flex:1 1 12rem}.namai .salah{width:100%;color:var(--mentega)}
+.namai{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;width:100%;max-width:30rem}.namai .teks{flex:1 1 12rem}.namai :is(.salah,.catat){width:100%}.namai .salah{color:var(--mentega)}
 .kepala .catat,.bawahwaris{max-width:52ch}.bawahwaris{width:min(100%,46rem);max-width:none;margin:.7rem auto 0}
 .langka{border:2px solid var(--mentega);color:var(--mentega);padding:.3rem .7rem;border-radius:var(--r);font-weight:700}.langka.penuh{background:var(--mentega);color:var(--tinta)}
 

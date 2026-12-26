@@ -49,7 +49,7 @@ inclusion: always
 ## Kontrak state
 
 - `kebun.flowers`, `kebun.bouquet`, dan riwayat buket memakai `$state.raw`. **Ganti isinya dengan objek baru, jangan diubah di tempat**: perubahan di tempat tidak tampil dan merusak riwayat, karena riwayat menyimpan rujukan ke isi lama.
-- Perubahan kebun lewat method `kebun` (`tanam`, `cabut`, `kosongkan`, `kembalikan`), perubahan buket lewat `rangkaian`. Keduanya menyimpan sendiri.
+- Perubahan kebun lewat method `kebun` (`tanam`, `lebur`, `namai`, `cabut`, `kosongkan`, `kembalikan`), perubahan buket lewat `rangkaian`. Keduanya menyimpan sendiri.
 - Panggil `rangkaian.catat()` sebelum `ubah()` supaya bisa diurungkan. Teks kartu sengaja tidak masuk riwayat, kecuali untuk "Mulai lagi".
 - Selama bunga diseret, `buket/+page.svelte` mengganti `kebun.bouquet` langsung dan baru menyimpan saat dilepas.
 - Foto yang sedang dikerjakan, saringan taman, dan pilihan induk bertahan saat pindah layar.
@@ -61,7 +61,7 @@ inclusion: always
 - Penggabungan tiga arah di `gabung()`: `kebun.sinkron` mencatat isi terakhir yang sama. Tanpa catatan itu, bunga yang dicabut tidak bisa dibedakan dari bunga baru di perangkat lain.
 - **`kebun.sinkron` selalu ditulis bersama isinya** lewat `tulis()`. Kalau dipisah, dua tab bisa saling menghapus bunga.
 - Kalau isi lokal rusak, `sinkron` dikosongkan supaya bunga yang hilang diambil lagi dari server.
-- Bunga tidak pernah berubah setelah ditanam. Kalau nanti bisa diubah, `gabung()` dan `beda()` harus ikut diubah karena keduanya hanya membandingkan id.
+- Bunga tidak pernah berubah setelah ditanam: `namai()` menggantinya dengan bunga ber-id baru. Kalau nanti bisa diubah di tempat, `gabung()` dan `beda()` harus ikut diubah karena keduanya hanya membandingkan id.
 - `versi` mencegah perangkat menimpa simpanan yang belum dilihatnya: server menjawab 409, lalu klien menggabung ulang.
 - Buket yang diubah di dua perangkat sekaligus: yang terakhir mengirim menang.
 

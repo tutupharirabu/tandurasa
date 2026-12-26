@@ -152,7 +152,7 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | 300ms | Toast |
 | 450ms | Warna latar saat pindah layar |
 | 850ms | Menyelam dari halaman depan ke taman |
-| 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Mengulang 1,65 kali lebih cepat, dan selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
+| 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
 | 1700ms | Bunga tumbuh setelah ditanam |
 | 5s | Ayunan bunga di tanah |
 
@@ -165,7 +165,8 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 
 | State | Perlakuan |
 |---|---|
-| Selesai menyilang | Kelangkaan selalu tampil di atas model (`.langka`): bergaris untuk umum dan jarang, terisi (`.penuh`) untuk langka dan sangat langka |
+| Sebelum menyilang | Kalimat di atas tombol menyebut kedua induk langsung habis dan tidak bisa diulang <!-- 2026-12-26: "ketika bersilang bisakah bunga yang lama hilangkan sehingga ada efek gamification nya"; "tanpa ulang aja biar lebih menantang" --> |
+| Selesai menyilang | Kelangkaan selalu tampil di atas model (`.langka`): bergaris untuk umum dan jarang, terisi (`.penuh`) untuk langka dan sangat langka. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
 | Kebun kosong | Lubang tanam dengan "Tanam di sini" |
 | Kurang dari dua bunga di silang, atau tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |

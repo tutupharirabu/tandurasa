@@ -43,6 +43,15 @@ class Kebun {
     if (page.url.pathname !== '/kebun') goto('/kebun', { reset: false });
     beri(n.name + (ok ? ' ditanam di kebunmu.' : ' ditanam, tapi belum tersimpan.'));
   }
+  /** Kedua induk habis dan hasilnya langsung tumbuh dalam satu simpanan, jadi memuat ulang halaman tidak memberi undian baru. @returns id bunga hasilnya */
+  lebur(f, induk) {
+    const n = { id: uid(), ...f }; this.flowers = [...this.flowers.filter(x => !induk.includes(x.id)), n]; this.tunas = n.id; this.simpan(); return n.id;
+  }
+  // Antar perangkat bunga hanya dibandingkan lewat id, jadi yang berganti nama mendapat id baru.
+  namai(id, name) {
+    const f = this.cari(id); if (!f || f.name === name) return id;
+    const n = { ...f, id: uid(), name }; this.flowers = this.flowers.map(x => x === f ? n : x); if (this.tunas === id) this.tunas = n.id; this.simpan(); return n.id;
+  }
   cabut(id) {
     const i = this.flowers.findIndex(f => f.id === id); if (i < 0) return; const f = this.flowers[i];
     this.flowers = this.flowers.toSpliced(i, 1); this.bin = [...this.bin, [[i, f]]]; this.simpan();
