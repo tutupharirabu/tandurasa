@@ -23,7 +23,10 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 |---|---|
 | Model 3D, warna dari foto, buket, simpanan browser, data dan foto 65 spesies hasil silang | Pengenalan jenis dari foto, bentuk 3D dari foto, pengguna lain, hubungan induk dan hasil silang, data 12 preset |
 
-Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu, `README.md`, dan teks di layar bersamaan.
+Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu dan teks di layar bersamaan.
+
+`README.md` adalah halaman perkenalan untuk calon pengguna, bukan panduan pengembangan. Info teknis ditulis di `.agents/steering/`. Yang masih simulasi tidak boleh dijanjikan di sana.
+<!-- 2026-12-26: "informasi ini seperti informasi marketing aja dong bukan readme untuk pengembangan" -->
 
 ## Penyimpanan
 
@@ -61,7 +64,7 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Nilai | Tempat |
 |---|---|
 | Nama rute | folder di `src/routes/(layar)/`, navigasi `src/routes/+layout.svelte`, regex `src/hooks.client.js`, `body[data-view=…]` di `style.css`, `/kebun` di `kebun.svelte.js` |
-| Alamat `127.0.0.1:8765` | `vite.config.js`, `README.md`, `catatan.txt` |
+| Alamat `127.0.0.1:8765` | `vite.config.js`, `catatan.txt` |
 | Batas layar 720px dan 900px | `media.js`, dua `@media` di `style.css`; 720 juga di `bunga/field.js` |
 | Warna langit `#CBE7EA` | `--langit` di `style.css`, `theme-color` di `app.html` |
 | Warna daun `#12604A` | `--daun` di `style.css`, latar `poster()` di `bunga/bouquet.js` |

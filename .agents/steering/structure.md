@@ -23,6 +23,7 @@ inclusion: always
 | Batas layar dan reduced motion | `src/lib/media.js` |
 | Gerak pil pilihan aktif | `src/lib/luncur.js` |
 | Mesin bunga | `src/lib/bunga/` |
+| Gambar untuk `README.md` | `docs/` |
 | Gaya | `src/lib/style.css`, di bagian berkomentar yang sesuai |
 
 ## Arah dependensi

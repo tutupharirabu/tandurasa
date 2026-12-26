@@ -17,7 +17,7 @@ description: Aturan kerja Tandurasa - scope, kode, git, verifikasi, dan definisi
 1. Instruksi langsung user di sesi berjalan.
 2. `.agents/steering/**` dan `design/themes/tandurasa/DESIGN.md`.
 3. `.agents/rules/**`.
-4. `AGENTS.md`, lalu `README.md`.
+4. `AGENTS.md`.
 
 Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda, perbaiki salah satunya di perubahan yang sama.
 
@@ -56,7 +56,7 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 - Perilaku yang diminta jalan di browser, bukan hanya lolos build.
 - Verifikasi sesuai `tech.md` §Verifikasi sudah dijalankan setelah edit terakhir.
 - Tidak ada file sementara atau server uji yang masih hidup.
-- Dokumen yang terdampak ikut diperbarui: token atau komponen → `DESIGN.md` dan `tokens.json`; kontrak modul → `structure.md`; perintah → `tech.md` dan `README.md`; simulasi → `catatan.txt`.
+- Dokumen yang terdampak ikut diperbarui: token atau komponen → `DESIGN.md` dan `tokens.json`; kontrak modul → `structure.md`; perintah → `tech.md`; yang dilihat pengguna → `README.md`; simulasi → `catatan.txt`.
 
 ## Laporan akhir
 
