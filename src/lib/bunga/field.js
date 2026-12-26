@@ -1,5 +1,5 @@
 /* Hamparan bunga di halaman depan. Satu bunga ungu mekar dulu, lalu seluruh taman ikut mekar.
- Bunga-bunga menoleh ke arah kursor. */
+ Bunga-bunga menoleh ke arah kursor, atau ke arah HP dimiringkan. */
 import { Painter, M, GVS, GFS, rng } from './flower3d.js';
 import { FIELD, HERO, makeGenome } from './data.js';
 
@@ -7,6 +7,18 @@ const LEAFY = makeGenome({ n: 6, layers: 2, len: 1.25, wid: .36, p: .55, q: 1.6,
   c: ['#0F6B4B', '#2F9A72', '#0A4636'], cc: ['#0F6B4B', '#0F6B4B'], seed: 77 });
 
 const gy = (x, z) => .021 * x * x * Math.max(0, Math.min(1, (z + 40) / 46)) - (z > 0 ? z * .16 : 0) + Math.max(0, -z - 14) * -.012;
+
+const RAD = Math.PI / 180, PUTAR = 2 * Math.PI, JANGKAU = .4;
+/* Condong HP [ke kanan, menjauh] menurut layar. Lewat arah gravitasi, karena gamma mentah meloncat saat HP dipegang tegak. */
+const sikap = (beta, gamma, sudut) => {
+  const b = beta * RAD, g = gamma * RAD, s = sudut * RAD, x = -Math.cos(b) * Math.sin(g), y = Math.sin(b);
+  return [y * Math.sin(s) - x * Math.cos(s), -Math.atan2(x * Math.sin(s) + y * Math.cos(s), Math.cos(b) * Math.cos(g))];
+};
+/* Selisih dari posisi awal, -1 sampai 1. Lewat dari itu posisi awalnya ikut terseret, jadi ganti posisi duduk tidak membuat bunga macet di tepi. */
+const miring = (nol, kini) => kini.map((k, i) => {
+  let d = k - nol[i]; d -= Math.round(d / PUTAR) * PUTAR;
+  const v = Math.max(-1, Math.min(1, d / JANGKAU)); nol[i] = k - v * JANGKAU; return v;
+});
 
 class Field {
   constructor(canvas, reduced) {
@@ -21,11 +33,21 @@ class Field {
     this.layout();
     this.onMove = e => {
       const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = 1 - (e.clientY - r.top) / r.height * 2;
-      this.want = [x * 4.2 * this.asp, 2.2 + y * 3.2, 4.4, e.pointerType === 'touch' ? .7 : .8]; this.last = performance.now();
+      this.tuju(x, y, e.pointerType === 'touch' ? .7 : .8);
     };
-    this.onResize = () => { const a = innerWidth / innerHeight; if (Math.abs(a - this.asp) > .12) this.layout(); if (!this.running) this.frame(); };
+    this.onTilt = e => {
+      if (e.beta === null) return; // perangkat tanpa sensor mengirim satu event kosong
+      const kini = sikap(e.beta, e.gamma, screen.orientation?.angle ?? 0);
+      if (!this.nol) { this.nol = kini; this.lepasSentuh(); }
+      this.tuju(...miring(this.nol, kini), .7);
+    };
+    // iPhone hanya menampilkan pertanyaan izin setelah ketukan. Sebelum diizinkan, atau kalau ditolak, sentuhan tetap berlaku.
+    this.izin = () => DeviceOrientationEvent.requestPermission().then(s => { if (s === 'granted' && this.running) addEventListener('deviceorientation', this.onTilt); }, () => {});
+    this.onResize = () => { this.nol = null; const a = innerWidth / innerHeight; if (Math.abs(a - this.asp) > .12) this.layout(); if (!this.running) this.frame(); };
     this.loop = now => { if (!this.running) return; this.raf = requestAnimationFrame(this.loop); this.step(now); };
   }
+  tuju(x, y, kuat) { this.want = [x * 4.2 * this.asp, 2.2 + y * 3.2, 4.4, kuat]; this.last = performance.now(); }
+  lepasSentuh() { removeEventListener('pointermove', this.onMove); removeEventListener('pointerdown', this.onMove); }
   layout() {
     const asp = this.asp = innerWidth / innerHeight, R = rng(12), F = FIELD, tot = F.reduce((a, f) => a + f.w, 0), small = innerWidth < 720;
     const hero = this.hero = [asp < 1 ? .35 : 1.15, 0, asp < 1 ? 2.1 : 2.5], sets = new Map();
@@ -54,9 +76,14 @@ class Field {
     addEventListener('resize', this.onResize);
     if (this.reduced) { this.t = 99; this.frame(); return; }
     this.running = true; addEventListener('pointermove', this.onMove, { passive: true }); addEventListener('pointerdown', this.onMove, { passive: true });
+    this.nol = null;
+    if (matchMedia('(pointer:coarse)').matches) {
+      if (window.DeviceOrientationEvent?.requestPermission) { this.izin(); this.canvas.addEventListener('touchend', this.izin); }
+      else addEventListener('deviceorientation', this.onTilt);
+    }
     this.prev = performance.now(); this.slow = 0; this.frames = 0; this.raf = requestAnimationFrame(this.loop);
   }
-  stop() { this.running = false; cancelAnimationFrame(this.raf); removeEventListener('pointermove', this.onMove); removeEventListener('pointerdown', this.onMove); removeEventListener('resize', this.onResize); }
+  stop() { this.running = false; cancelAnimationFrame(this.raf); this.lepasSentuh(); removeEventListener('deviceorientation', this.onTilt); removeEventListener('resize', this.onResize); }
   step(now) {
     const dt = Math.min(50, now - this.prev); this.prev = now; this.t = (now - this.t0) / 1000;
     this.frames++; this.slow += dt; if (this.frames === 40) { const avg = this.slow / 40; this.fps = 1000 / avg; if (avg > 21 && this.scale > .5) this.scale *= .8; this.frames = 0; this.slow = 0; }
@@ -80,4 +107,4 @@ class Field {
     if (done) this.settled = true;
   }
 }
-export { Field };
+export { Field, miring, sikap };

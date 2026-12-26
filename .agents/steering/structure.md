@@ -36,7 +36,7 @@ inclusion: always
 | `flower3d.js` | Genom menjadi mesh dan gambar. `sprite()` untuk gambar diam (disimpan di cache), `render()` untuk yang bergerak |
 | `genes.js` | Warna dari foto (`analyze`), pewarisan sifat (`breed`), nama campuran |
 | `bouquet.js` | Menggambar buket, batas posisi, deteksi sentuhan, dan `poster()` untuk PNG |
-| `field.js` | Hamparan bunga halaman depan |
+| `field.js` | Hamparan bunga halaman depan. Menoleh ke kursor, atau ke kemiringan HP begitu sensornya mengirim data |
 | `data.js` | 12 preset, pengguna fiktif, `makeGenome()` |
 
 - Semua gambar bunga memakai satu konteks WebGL (`getStudio()`), ditambah satu untuk hamparan depan. Jangan membuat konteks per komponen: browser membatasi jumlahnya.

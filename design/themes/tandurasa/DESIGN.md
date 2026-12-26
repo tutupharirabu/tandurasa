@@ -143,6 +143,9 @@ Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
 | 1700ms | Bunga tumbuh setelah ditanam |
 | 5s | Ayunan bunga di tanah |
 
+Di halaman depan, bunga menoleh ke kursor. Di HP bunga mengikuti kemiringan HP, bukan sentuhan. iPhone meminta izin sensor saat hamparan bunga pertama kali diketuk; kalau ditolak atau tidak ada sensor, bunga tetap mengikuti sentuhan.
+<!-- 2026-12-26: "pergerakan bunga nya disesuaikan dengan gyro nya mobile alih alih sentuhan atau cursor" -->
+
 Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga langsung mekar, dan halaman depan langsung berpindah.
 
 ## 7. State
