@@ -55,10 +55,11 @@ Uji di profil browser terpisah, supaya kebun asli pengguna tidak ikut berubah.
 ## Deploy
 
 - Produksi: https://tandurasa.irfanzharauri.com, Worker dan database D1 `tandurasa`.
-- Push ke GitHub **tidak** men-deploy. Deploy dilakukan manual, dan hanya saat diminta:
+- Push ke `main` **langsung tayang** lewat Cloudflare Workers Builds, sekitar setengah menit. Jadi push berarti rilis: jalankan `npm run check`, `npm test`, dan `npm run build` dulu. Hasilnya terlihat di tanda centang commit di GitHub.
+- Migrasi database tidak ikut jalan. Kalau ada yang baru, terapkan **sebelum** push. Perintah kedua hanya untuk deploy manual:
 
 ```sh
-npx cf d1 migrations apply <ID di cloudflare.config.ts>   # hanya kalau ada migrasi baru, sebelum deploy
+npx cf d1 migrations apply <ID di cloudflare.config.ts>   # hanya kalau ada migrasi baru, sebelum push
 npx cf deploy
 ```
 
@@ -68,7 +69,7 @@ npx cf deploy
 npx cf d1 query <ID di cloudflare.config.ts> --sql "UPDATE kebun SET sembunyi = 1 WHERE id = '<id kebun>'"
 ```
 
-- `PLANTNET_KEY` di produksi adalah secret Worker. Deploy berhenti kalau belum ada. Pasang atau ganti dari berkas yang hanya berisi kunci itu, supaya token lain di `.env` tidak ikut: `npx cf deploy --secrets-file <berkas>`.
+- `PLANTNET_KEY` dan `GITHUB_TOKEN` di produksi adalah secret Worker. Deploy berhenti kalau salah satunya belum ada, jadi secret baru dipasang **sebelum** push. Kalau formulir Lapor masalah selalu gagal, periksa dulu apakah `GITHUB_TOKEN` kedaluwarsa. Pasang atau ganti dari berkas yang hanya berisi kunci itu, supaya token lain di `.env` tidak ikut: `npx cf deploy --secrets-file <berkas>`.
 - Setelah deploy, buka semua layar dan coba satu kode kebun, lalu hapus data ujinya.
 - Kebun tanpa kode terikat pada alamat. Pindah domain berarti pengguna tanpa kode mulai dari kebun kosong.
 

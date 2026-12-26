@@ -46,6 +46,12 @@ Satu-satunya isi buatan pengguna yang sampai ke orang lain.
 
 - `{@html}` hanya untuk konstanta ikon `ALAT` di `buket/+page.svelte`. Nama bunga, teks kartu, dan data tanaman selalu lewat `{…}` biasa.
 
+## Lapor masalah
+
+- Laporan jadi issue publik atas nama pemilik token. `susunLaporan()` menghapus kode kebun dan membungkus isinya dalam blok kode, supaya `@nama`, gambar, dan tautan di dalamnya mati. Jangan mengirim teks pengguna ke GitHub tanpa lewat sana.
+- `GITHUB_TOKEN` hanya di secret Worker: jenis fine-grained, hanya repo ini, izin Issues saja. Yang dicatat di log hanya status jawabannya, bukan isi laporan.
+- `/api/lapor` memakai `batasi()` dengan hitungan sendiri.
+
 ## Pl@ntNet, Trefle, dan GBIF
 
 - `PLANTNET_KEY` hanya ada di `.env` dan secret Worker. Kuncinya ikut di alamat permintaan, jadi jangan mencatat alamat atau galat `fetch` dari `server/kenali.js`.

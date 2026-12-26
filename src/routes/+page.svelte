@@ -29,8 +29,9 @@
   import { kebun } from '#lib/kebun.svelte.js';
   import Akun from '#lib/komponen/Akun.svelte';
   import Gagal from '#lib/komponen/Gagal.svelte';
+  import Lapor from '#lib/komponen/Lapor.svelte';
 
-  let kode = $state(false), nama = $state(kebun.nama), hero;
+  let kode = $state(false), lapor = $state(false), nama = $state(kebun.nama), hero;
   // Semua sapaan kebagian dulu sebelum ada yang terulang. Tanpa gerak, cukup satu sapaan acak tiap kunjungan.
   let kata = $state.raw(calm.matches ? acak(SAPAAN)[0] : SAPAAN[0]), pergi = $state(false), berganti = $state(false), sisa = [];
   function sapa() {
@@ -60,7 +61,8 @@
     </form>
     <button type="button" class="link punya" onclick={() => { kode = true; }}>Punya kode kebun?</button>
   </div>
-  <a class="link punya pojok" href="/privasi">Privasi</a>
+  <div class="pojok"><a class="link punya" href="/privasi">Privasi</a><button type="button" class="link punya" onclick={() => { lapor = true; }}>Lapor masalah</button></div>
 </section>
 <Gagal />
 {#if kode}<Akun masuk onmasuk={() => goto('/kebun')} onclose={() => { kode = false; }} />{/if}
+{#if lapor}<Lapor onclose={() => { lapor = false; }} />{/if}

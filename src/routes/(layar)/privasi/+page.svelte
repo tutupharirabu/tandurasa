@@ -37,6 +37,12 @@
   </section>
 
   <section>
+    <h2>Kalau kamu melaporkan masalah</h2>
+    <p>Tulisan di formulir "Lapor masalah" dikirim melewati server kami ke <a href="https://github.com/tutupharirabu/tandurasa/issues" target="_blank" rel="noreferrer">halaman GitHub Tandurasa</a>, dan bisa dibaca semua orang di sana. Nama panggilan, isi kebun, dan alamat IP-mu tidak ikut dikirim ke GitHub.</p>
+    <p>Kalau kode kebun ikut tertulis, server berusaha mengenali dan menghapusnya sebelum laporan dikirim. Data pribadi lain tidak disaring, jadi jangan mencantumkannya. Laporan tetap ada di GitHub sampai kami menghapusnya.</p>
+  </section>
+
+  <section>
     <h2>Catatan teknis</h2>
     <p>Situs dan database ini berjalan di <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare</a>. Untuk mencari gangguan, Cloudflare mencatat permintaan yang masuk ke server, termasuk alamat IP, halaman atau layanan yang diminta, dan jenis peramban. Catatan ini terhapus sendiri paling lama setelah 7 hari dan tidak kami masukkan ke data kebunmu.</p>
     <p>Alamat IP juga dipakai sesaat untuk membatasi percobaan yang terlalu sering. Cloudflare memeriksa apakah pengunjung adalah bot, dan bisa memasang cookie keamanannya sendiri untuk itu.</p>
@@ -56,7 +62,7 @@
 
   <section>
     <h2>Pertanyaan dan perubahan</h2>
-    <p>Untuk bertanya, atau meminta datamu diperiksa, diperbaiki, atau dihapus, tulis di <a href="https://github.com/tutupharirabu/tandurasa/issues" target="_blank" rel="noreferrer">halaman GitHub Tandurasa</a>. Tulisan di sana bisa dibaca semua orang, jadi jangan mencantumkan kode kebunmu.</p>
+    <p>Untuk bertanya, atau meminta datamu diperiksa, diperbaiki, atau dihapus, pakai tombol "Lapor masalah" di halaman depan. Tulisannya bisa dibaca semua orang, jadi jangan mencantumkan kode kebunmu.</p>
     <p>Kalau cara kami memakai data berubah, halaman ini dan tanggal di atasnya ikut diperbarui.</p>
   </section>
 </div>

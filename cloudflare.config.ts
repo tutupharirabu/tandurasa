@@ -17,7 +17,10 @@ export default defineConfig({
       BATAS: bindings.rateLimit({ namespace: '1001', simple: { limit: 10, period: 60 } }),
       // Jatah gratis Pl@ntNet 500 foto per hari untuk semua pengguna, jadi satu orang dibatasi 5 per menit.
       KENALI: bindings.rateLimit({ namespace: '1002', simple: { limit: 5, period: 60 } }),
-      PLANTNET_KEY: bindings.secret()
+      PLANTNET_KEY: bindings.secret(),
+      // shortcut: hanya membatasi per orang. Tambahkan batas harian kalau issue-nya mulai dibanjiri.
+      LAPOR: bindings.rateLimit({ namespace: '1003', simple: { limit: 2, period: 60 } }),
+      GITHUB_TOKEN: bindings.secret()
     }
   }
 });
