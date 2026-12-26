@@ -12,7 +12,7 @@ Versi 3 diuji di Chromium. Belum diuji: Safari, Firefox, HP dan kamera sungguhan
 SUNGGUHAN
 - Model bunga 3D dibuat kode dari parameter dan bisa diputar.
 - Warna kelopak dan bagian tengah dihitung dari foto, di perangkat. Foto tidak diunggah.
-- Persilangan: warna, bentuk, jumlah kelopak, pola, dan bagian tengah diwarisi dari induk.
+- Persilangan menghasilkan satu dari 65 spesies asli: nama ilmiah, suku, dan foto dari Trefle, jumlah catatan temuan dan status IUCN dari GBIF.
 - Buket: tambah, geser, ubah ukuran, putar, buang, ganti kertas dan tisu, kartu, simpan PNG.
 - Kebun dan buket tetap ada setelah halaman dimuat ulang (localStorage).
 - Kode kebun: kebun, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan.
@@ -21,11 +21,14 @@ SIMULASI
 - Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Kebun orang lain belum ditampilkan.
 - Jenis bunga tidak dikenali dari foto. Pengguna memilih bentuk yang paling mirip.
 - Foto tidak diubah menjadi model 3D. Hanya warnanya yang dipakai.
-- Data tanaman adalah 12 contoh lokal di data.js, dengan nama kolom mirip Trefle.
-- Persilangan adalah aturan permainan, bukan genetika tanaman sungguhan.
+- Data 12 bunga preset adalah contoh lokal di data.js, dengan nama kolom mirip Trefle.
+- Persilangan adalah aturan permainan: sifat kedua induk dicampur, lalu dicarikan spesies asli yang mirip. Bunganya bukan keturunan induknya.
+- Kelangkaan dihitung dari jumlah catatan di GBIF: umum mulai 10.000, jarang mulai 1.000, langka mulai 100, sisanya sangat langka. Artinya jarang tercatat, belum tentu hampir punah.
+- Bentuk 3D 65 spesies itu disetel tangan dengan membandingkan fotonya, bukan hasil pindaian.
 
 SUMBER
 - Nama ilmiah dan suku: dicek di GBIF. Fakta singkat: Wikipedia bahasa Inggris.
+- 65 spesies hasil silang: Trefle.io (CC BY 4.0) dan GBIF. Fotonya dari kontributor Pl@ntNet, CC BY-SA; nama pemotret ada di spesies.json.
 - Foto contoh: kembang sepatu kuning oleh gnuckx, CC0, flickr.com/photos/34409164@N06/3667615484
 - Huruf: Young Serif dan Schibsted Grotesk, SIL Open Font License.
-- Semua gambar bunga, tanah, dan kertas dibuat oleh kode di folder ini.
+- Selain foto, semua gambar bunga, tanah, dan kertas dibuat oleh kode di folder ini.

@@ -36,11 +36,12 @@ Risikonya ada di kode kebun, foto pengguna, isi `localStorage` yang bisa diubah 
 
 - `{@html}` hanya untuk konstanta ikon `ALAT` di `buket/+page.svelte`. Nama bunga, teks kartu, dan data tanaman selalu lewat `{…}` biasa.
 
-## Saat Trefle ditambahkan
+## Trefle dan GBIF
 
-- Token Trefle hanya dibaca di server route lewat env privat, tidak pernah dengan awalan `PUBLIC_`.
-- `.env` tidak di-commit. Sediakan `.env.example` tanpa nilai asli.
-- Respons dari luar diperiksa di server sebelum sampai ke komponen.
+- `TREFLE_TOKEN` hanya dipakai `scripts/katalog.js` di komputer pengembang. Situs tidak pernah memanggil Trefle atau GBIF dan tidak memegang tokennya.
+- `.env` tidak di-commit. `.env.example` tanpa nilai asli.
+- Foto disalin ke `static/spesies/`, bukan dimuat dari server lain, supaya alamat IP pengunjung tidak sampai ke pihak ketiga.
+- Skrip katalog menolak foto selain CC BY-SA. Nama pemotret, lisensi, dan "Data: Trefle.io (CC BY 4.0)" wajib tampil di sebelah datanya.
 
 ## Dependensi
 

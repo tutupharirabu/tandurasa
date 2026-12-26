@@ -116,6 +116,7 @@ Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
 | `Sprite` | Gambar bunga diam | Bunga yang diputar |
 | `Hidup` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
 | `BungaTombol` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
+| `Spesies` | Foto, suku, kelangkaan, dan kredit spesies asli hasil silang | Bunga preset dan bunga dari foto |
 | `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
 
 ### Dialog dan pemberitahuan
@@ -152,6 +153,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 
 | State | Perlakuan |
 |---|---|
+| Selesai menyilang | Kelangkaan selalu tampil di atas model (`.langka`): bergaris untuk umum dan jarang, terisi (`.penuh`) untuk langka dan sangat langka |
 | Kebun kosong | Lubang tanam dengan "Tanam di sini" |
 | Kurang dari dua bunga di silang, atau tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
@@ -170,7 +172,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "tanda [U+00B7] hilangkan dari keseluruhan projek tandurasa dan ganti menjadi |" -->
 - Judul tab: `<nama layar> | Tandurasa`. Halaman depan hanya `Tandurasa`.
-- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya "Pengguna contoh" di petak atau "Simulasi: ini aturan permainan, bukan genetika tanaman sungguhan."
+- **Tidak ada keterangan "Prototipe" umum di halaman depan maupun kaki layar.** Simulasi hanya disebut di tempat pengguna melihat hasilnya, misalnya "Pengguna contoh" di petak atau "Simulasi: bunganya asli, tapi bukan keturunan kedua induknya."
   Alasan: tidak disebutkan user.
   <!-- 2026-12-26: "hapus ini" (kotak di halaman depan), "ini hilangkan juga" (kaki layar) -->
 

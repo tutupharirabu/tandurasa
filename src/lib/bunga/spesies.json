@@ -1,0 +1,915 @@
+{
+ "diambil": "2026-12-26",
+ "spesies": [
+  {
+   "slug": "hibiscus-syriacus",
+   "scientific_name": "Hibiscus syriacus",
+   "author": "L.",
+   "genus": "Hibiscus",
+   "family": "Malvaceae",
+   "gbif": 3152583,
+   "catatan": 89176,
+   "iucn": null,
+   "foto": {
+    "oleh": "Fejul Xeto",
+    "sumber": "https://bs.plantnet.org/image/o/2dd2fc27ee3634ed59d6bb5eb8ec860200a9459f"
+   }
+  },
+  {
+   "slug": "hibiscus-mutabilis",
+   "scientific_name": "Hibiscus mutabilis",
+   "author": "L.",
+   "genus": "Hibiscus",
+   "family": "Malvaceae",
+   "gbif": 3152555,
+   "catatan": 3619,
+   "iucn": null,
+   "foto": {
+    "oleh": "M D",
+    "sumber": "https://bs.plantnet.org/image/o/0d179504734cd41831f07e445b1a136b9b9b8f8b"
+   }
+  },
+  {
+   "slug": "hibiscus-trionum",
+   "scientific_name": "Hibiscus trionum",
+   "author": "L.",
+   "genus": "Hibiscus",
+   "family": "Malvaceae",
+   "gbif": 3152560,
+   "catatan": 24619,
+   "iucn": null,
+   "foto": {
+    "oleh": "david david",
+    "sumber": "https://bs.plantnet.org/image/o/3cc802c573500315581558bf2b573777819c325d"
+   }
+  },
+  {
+   "slug": "hibiscus-clayi",
+   "scientific_name": "Hibiscus clayi",
+   "author": "O.Deg. & I.Deg.",
+   "genus": "Hibiscus",
+   "family": "Malvaceae",
+   "gbif": 3152563,
+   "catatan": 185,
+   "iucn": "CR",
+   "foto": {
+    "oleh": "Pasak Ewa",
+    "sumber": "https://bs.plantnet.org/image/o/f2e80f1a6f551cc3c74b6d07afe856d497ed20dc"
+   }
+  },
+  {
+   "slug": "hibiscus-arnottianus",
+   "scientific_name": "Hibiscus arnottianus",
+   "author": "A.Gray",
+   "genus": "Hibiscus",
+   "family": "Malvaceae",
+   "gbif": 3152543,
+   "catatan": 967,
+   "iucn": "EN",
+   "foto": {
+    "oleh": "BadBõyHalo TRÂŠHGÄNG GotRōRoGøTLIT20743",
+    "sumber": "https://bs.plantnet.org/image/o/4bf16a0bf41a8edb155febfebeb0418dfb24e951"
+   }
+  },
+  {
+   "slug": "alcea-rosea",
+   "scientific_name": "Alcea rosea",
+   "author": "L.",
+   "genus": "Alcea",
+   "family": "Malvaceae",
+   "gbif": 5406789,
+   "catatan": 55358,
+   "iucn": null,
+   "foto": {
+    "oleh": "Manu Pacha",
+    "sumber": "https://bs.plantnet.org/image/o/e2074ec115cfb829f41ec58e07528fe73e56fa56"
+   }
+  },
+  {
+   "slug": "malva-sylvestris",
+   "scientific_name": "Malva sylvestris",
+   "author": "L.",
+   "genus": "Malva",
+   "family": "Malvaceae",
+   "gbif": 3152374,
+   "catatan": 358826,
+   "iucn": null,
+   "foto": {
+    "oleh": "Gianni Del Bufalo",
+    "sumber": "https://bs.plantnet.org/image/o/7bfcc3923bc5434a96eb5e03f792a307e12b09b2"
+   }
+  },
+  {
+   "slug": "jasminum-officinale",
+   "scientific_name": "Jasminum officinale",
+   "author": "L.",
+   "genus": "Jasminum",
+   "family": "Oleaceae",
+   "gbif": 3172261,
+   "catatan": 3423,
+   "iucn": null,
+   "foto": {
+    "oleh": "Manolis Soiles",
+    "sumber": "https://bs.plantnet.org/image/o/7cfc6fc6362a220625fd0898b6f35fd89a8e8fec"
+   }
+  },
+  {
+   "slug": "jasminum-polyanthum",
+   "scientific_name": "Jasminum polyanthum",
+   "author": "Franch.",
+   "genus": "Jasminum",
+   "family": "Oleaceae",
+   "gbif": 3682631,
+   "catatan": 2705,
+   "iucn": null,
+   "foto": {
+    "oleh": "M Ceci",
+    "sumber": "https://bs.plantnet.org/image/o/b1abc090cf6f33ebf5191c4ffdd32201b47e205b"
+   }
+  },
+  {
+   "slug": "jasminum-grandiflorum",
+   "scientific_name": "Jasminum grandiflorum",
+   "author": "L.",
+   "genus": "Jasminum",
+   "family": "Oleaceae",
+   "gbif": 3172262,
+   "catatan": 2376,
+   "iucn": null,
+   "foto": {
+    "oleh": "Fernando Almaraz",
+    "sumber": "https://bs.plantnet.org/image/o/8697e9a5b971b32cd84dae2a80384f987d0816f8"
+   }
+  },
+  {
+   "slug": "jasminum-mesnyi",
+   "scientific_name": "Jasminum mesnyi",
+   "author": "Hance",
+   "genus": "Jasminum",
+   "family": "Oleaceae",
+   "gbif": 3172272,
+   "catatan": 2345,
+   "iucn": null,
+   "foto": {
+    "oleh": "Monteiro Henrique",
+    "sumber": "https://bs.plantnet.org/image/o/cbab53e7fd769813db9b8eee591d6c70639196a0"
+   }
+  },
+  {
+   "slug": "jasminum-multiflorum",
+   "scientific_name": "Jasminum multiflorum",
+   "author": "(Burm.f.) Andrews",
+   "genus": "Jasminum",
+   "family": "Oleaceae",
+   "gbif": 3172267,
+   "catatan": 1702,
+   "iucn": null,
+   "foto": {
+    "oleh": "Blue Bottle",
+    "sumber": "https://bs.plantnet.org/image/o/8bffd606abf765cceaea157d127e9e68147b17fc"
+   }
+  },
+  {
+   "slug": "jasminum-nudiflorum",
+   "scientific_name": "Jasminum nudiflorum",
+   "author": "Lindl.",
+   "genus": "Jasminum",
+   "family": "Oleaceae",
+   "gbif": 3172266,
+   "catatan": 9434,
+   "iucn": null,
+   "foto": {
+    "oleh": "Dieter Albrecht",
+    "sumber": "https://bs.plantnet.org/image/o/844356431515dac144038477529010981b261312"
+   }
+  },
+  {
+   "slug": "phalaenopsis-violacea",
+   "scientific_name": "Phalaenopsis violacea",
+   "author": "H.Witte",
+   "genus": "Phalaenopsis",
+   "family": "Orchidaceae",
+   "gbif": 5311092,
+   "catatan": 82,
+   "iucn": "VU",
+   "foto": {
+    "oleh": "Andrzej Konstantynowicz",
+    "sumber": "https://bs.plantnet.org/image/o/6f6ff752329d31261311fd06b4cd6192d58b3d57"
+   }
+  },
+  {
+   "slug": "phalaenopsis-gigantea",
+   "scientific_name": "Phalaenopsis gigantea",
+   "author": "J.J.Sm.",
+   "genus": "Phalaenopsis",
+   "family": "Orchidaceae",
+   "gbif": 5310961,
+   "catatan": 45,
+   "iucn": null,
+   "foto": {
+    "oleh": "Ruprecht Storchschnabel",
+    "sumber": "https://bs.plantnet.org/image/o/647d35382e57f1075f30115b4828ac5bd83895e6"
+   }
+  },
+  {
+   "slug": "phalaenopsis-schilleriana",
+   "scientific_name": "Phalaenopsis schilleriana",
+   "author": "Rchb.f.",
+   "genus": "Phalaenopsis",
+   "family": "Orchidaceae",
+   "gbif": 5310908,
+   "catatan": 125,
+   "iucn": null,
+   "foto": {
+    "oleh": "William Coville",
+    "sumber": "https://bs.plantnet.org/image/o/c6295078869f5de88ff37f87d426d66856c7a0a1"
+   }
+  },
+  {
+   "slug": "phalaenopsis-equestris",
+   "scientific_name": "Phalaenopsis equestris",
+   "author": "(Schauer) Rchb.f.",
+   "genus": "Phalaenopsis",
+   "family": "Orchidaceae",
+   "gbif": 5310951,
+   "catatan": 164,
+   "iucn": null,
+   "foto": {
+    "oleh": "David williams",
+    "sumber": "https://bs.plantnet.org/image/o/f4f146b52ae32207a09605d4c321521acbd3a648"
+   }
+  },
+  {
+   "slug": "phalaenopsis-stuartiana",
+   "scientific_name": "Phalaenopsis stuartiana",
+   "author": "Rchb.f.",
+   "genus": "Phalaenopsis",
+   "family": "Orchidaceae",
+   "gbif": 5311003,
+   "catatan": 88,
+   "iucn": null,
+   "foto": {
+    "oleh": "William Coville",
+    "sumber": "https://bs.plantnet.org/image/o/d43f2e18dd51600471008b302883b326abac549f"
+   }
+  },
+  {
+   "slug": "phalaenopsis-cornu-cervi",
+   "scientific_name": "Phalaenopsis cornu-cervi",
+   "author": "(Breda) Blume & Rchb.f.",
+   "genus": "Phalaenopsis",
+   "family": "Orchidaceae",
+   "gbif": 5310879,
+   "catatan": 190,
+   "iucn": null,
+   "foto": {
+    "oleh": "Ruprecht Storchschnabel",
+    "sumber": "https://bs.plantnet.org/image/o/e3520dfb63257b2e1a3206a82ec3267bfbad4ef5"
+   }
+  },
+  {
+   "slug": "vanda-coerulea",
+   "scientific_name": "Vanda coerulea",
+   "author": "Griff. ex Lindl.",
+   "genus": "Vanda",
+   "family": "Orchidaceae",
+   "gbif": 2783163,
+   "catatan": 216,
+   "iucn": null,
+   "foto": {
+    "oleh": "Ingrid Lombard",
+    "sumber": "https://bs.plantnet.org/image/o/982f3d10cdb73461ce1b0a02e180464bf5edb4f3"
+   }
+  },
+  {
+   "slug": "vanda-tricolor",
+   "scientific_name": "Vanda tricolor",
+   "author": "Lindl.",
+   "genus": "Vanda",
+   "family": "Orchidaceae",
+   "gbif": 2783198,
+   "catatan": 339,
+   "iucn": null,
+   "foto": {
+    "oleh": "Miguel Alcala",
+    "sumber": "https://bs.plantnet.org/image/o/8a3080aed3dac552eb2673f253f4fbfcdaeac407"
+   }
+  },
+  {
+   "slug": "cattleya-trianae",
+   "scientific_name": "Cattleya trianae",
+   "author": "Rchb.f. & Rchb.f.",
+   "genus": "Cattleya",
+   "family": "Orchidaceae",
+   "gbif": 4935172,
+   "catatan": 586,
+   "iucn": null,
+   "foto": {
+    "oleh": "ÁC A",
+    "sumber": "https://bs.plantnet.org/image/o/9da0982903b97d5700d5747b6e10a4ad1234c681"
+   }
+  },
+  {
+   "slug": "helianthus-debilis",
+   "scientific_name": "Helianthus debilis",
+   "author": "Nutt.",
+   "genus": "Helianthus",
+   "family": "Asteraceae",
+   "gbif": 3119191,
+   "catatan": 9490,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Christian Maveau",
+    "sumber": "https://bs.plantnet.org/image/o/a0195740235db967ec1b621a721e2341cc53bd5a"
+   }
+  },
+  {
+   "slug": "helianthus-petiolaris",
+   "scientific_name": "Helianthus petiolaris",
+   "author": "Nutt.",
+   "genus": "Helianthus",
+   "family": "Asteraceae",
+   "gbif": 3119225,
+   "catatan": 9339,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "William Coville",
+    "sumber": "https://bs.plantnet.org/image/o/67e6db84645367f58a64ec56aa36a77092ca0f7b"
+   }
+  },
+  {
+   "slug": "helianthus-maximiliani",
+   "scientific_name": "Helianthus maximiliani",
+   "author": "Schrad.",
+   "genus": "Helianthus",
+   "family": "Asteraceae",
+   "gbif": 3119206,
+   "catatan": 12302,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Johnny Hardy",
+    "sumber": "https://bs.plantnet.org/image/o/f15619275b0e08ddd8247c62c989a425210a6e9b"
+   }
+  },
+  {
+   "slug": "helianthus-tuberosus",
+   "scientific_name": "Helianthus tuberosus",
+   "author": "L.",
+   "genus": "Helianthus",
+   "family": "Asteraceae",
+   "gbif": 3119175,
+   "catatan": 58977,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Manu Pacha",
+    "sumber": "https://bs.plantnet.org/image/o/7ecea5ab5cb559a457d5a732712beb2b2715a0a6"
+   }
+  },
+  {
+   "slug": "rudbeckia-hirta",
+   "scientific_name": "Rudbeckia hirta",
+   "author": "L.",
+   "genus": "Rudbeckia",
+   "family": "Asteraceae",
+   "gbif": 3114225,
+   "catatan": 89699,
+   "iucn": null,
+   "foto": {
+    "oleh": "Dieter Wagner",
+    "sumber": "https://bs.plantnet.org/image/o/c5964350ad12057b678b6821fea94c9ecb7f6e3c"
+   }
+  },
+  {
+   "slug": "echinacea-purpurea",
+   "scientific_name": "Echinacea purpurea",
+   "author": "(L.) Moench",
+   "genus": "Echinacea",
+   "family": "Asteraceae",
+   "gbif": 3150935,
+   "catatan": 19592,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Manon Marchand",
+    "sumber": "https://bs.plantnet.org/image/o/b0e75af2a01f7a388e8e8df12f586505b520b392"
+   }
+  },
+  {
+   "slug": "gerbera-jamesonii",
+   "scientific_name": "Gerbera jamesonii",
+   "author": "Bolus",
+   "genus": "Gerbera",
+   "family": "Asteraceae",
+   "gbif": 7969761,
+   "catatan": 1137,
+   "iucn": null,
+   "foto": {
+    "oleh": "Manuëlle",
+    "sumber": "https://bs.plantnet.org/image/o/dedd6b76013506eecbe1df930af0a10511a5507e"
+   }
+  },
+  {
+   "slug": "gazania-rigens",
+   "scientific_name": "Gazania rigens",
+   "author": "(L.) Gaertn.",
+   "genus": "Gazania",
+   "family": "Asteraceae",
+   "gbif": 3112455,
+   "catatan": 6372,
+   "iucn": null,
+   "foto": {
+    "oleh": "Devanshu Arun Agrawal",
+    "sumber": "https://bs.plantnet.org/image/o/1a04eeec69b394f10038be5ebfab118d360ca8ca"
+   }
+  },
+  {
+   "slug": "zinnia-elegans",
+   "scientific_name": "Zinnia elegans",
+   "author": "Jacq.",
+   "genus": "Zinnia",
+   "family": "Asteraceae",
+   "gbif": 3111754,
+   "catatan": 10813,
+   "iucn": null,
+   "foto": {
+    "oleh": "ben vc",
+    "sumber": "https://bs.plantnet.org/image/o/3c08a23f17048642a562544b99aadce60af34b2b"
+   }
+  },
+  {
+   "slug": "cosmos-bipinnatus",
+   "scientific_name": "Cosmos bipinnatus",
+   "author": "Cav.",
+   "genus": "Cosmos",
+   "family": "Asteraceae",
+   "gbif": 3098912,
+   "catatan": 58329,
+   "iucn": null,
+   "foto": {
+    "oleh": "Jorge Scandaliaris",
+    "sumber": "https://bs.plantnet.org/image/o/c97cc2910628748ec53b6c2627b38776ad96f51e"
+   }
+  },
+  {
+   "slug": "cosmos-atrosanguineus",
+   "scientific_name": "Cosmos atrosanguineus",
+   "author": "(Hook.) Voss",
+   "genus": "Cosmos",
+   "family": "Asteraceae",
+   "gbif": 3098976,
+   "catatan": 146,
+   "iucn": null,
+   "foto": {
+    "oleh": "Victoria",
+    "sumber": "https://bs.plantnet.org/image/o/b0d4fb80b9745256f52cec13cf2d65718a6e8702"
+   }
+  },
+  {
+   "slug": "cosmos-caudatus",
+   "scientific_name": "Cosmos caudatus",
+   "author": "Kunth",
+   "genus": "Cosmos",
+   "family": "Asteraceae",
+   "gbif": 3098932,
+   "catatan": 3525,
+   "iucn": null,
+   "foto": {
+    "oleh": "reynaldo rafael",
+    "sumber": "https://bs.plantnet.org/image/o/161860474836ccf5ad0a594104683208f7c69c56"
+   }
+  },
+  {
+   "slug": "dahlia-imperialis",
+   "scientific_name": "Dahlia imperialis",
+   "author": "Roezl ex Ortgies",
+   "genus": "Dahlia",
+   "family": "Asteraceae",
+   "gbif": 8190990,
+   "catatan": 1542,
+   "iucn": null,
+   "foto": {
+    "oleh": "Dan Maxwell",
+    "sumber": "https://bs.plantnet.org/image/o/341721a28cd76046e1a46709e17eb8707de936a1"
+   }
+  },
+  {
+   "slug": "dahlia-coccinea",
+   "scientific_name": "Dahlia coccinea",
+   "author": "Cav.",
+   "genus": "Dahlia",
+   "family": "Asteraceae",
+   "gbif": 5387098,
+   "catatan": 8614,
+   "iucn": null,
+   "foto": {
+    "oleh": "Yeshua Jiménez Ortega",
+    "sumber": "https://bs.plantnet.org/image/o/e7d61bad59f46d3ea4ee85b31962e2900364be26"
+   }
+  },
+  {
+   "slug": "dahlia-merckii",
+   "scientific_name": "Dahlia merckii",
+   "author": "Lehm.",
+   "genus": "Dahlia",
+   "family": "Asteraceae",
+   "gbif": 5387121,
+   "catatan": 1138,
+   "iucn": null,
+   "foto": {
+    "oleh": "Samsara",
+    "sumber": "https://bs.plantnet.org/image/o/4fde0d65b4577f98f8b5aa79352a80bcba6d8c41"
+   }
+  },
+  {
+   "slug": "dahlia-tenuicaulis",
+   "scientific_name": "Dahlia tenuicaulis",
+   "author": "P.D.Sørensen",
+   "genus": "Dahlia",
+   "family": "Asteraceae",
+   "gbif": 5387162,
+   "catatan": 374,
+   "iucn": null,
+   "foto": {
+    "oleh": "Mati",
+    "sumber": "https://bs.plantnet.org/image/o/6d118c628491df189071ceaa0cc3adb7a0de8575"
+   }
+  },
+  {
+   "slug": "tagetes-erecta",
+   "scientific_name": "Tagetes erecta",
+   "author": "L.",
+   "genus": "Tagetes",
+   "family": "Asteraceae",
+   "gbif": 3088488,
+   "catatan": 14687,
+   "iucn": null,
+   "foto": {
+    "oleh": "fani ekis",
+    "sumber": "https://bs.plantnet.org/image/o/264784ed1416560ba3f2dc3b8694e3faa94f6e21"
+   }
+  },
+  {
+   "slug": "plumeria-alba",
+   "scientific_name": "Plumeria alba",
+   "author": "L.",
+   "genus": "Plumeria",
+   "family": "Apocynaceae",
+   "gbif": 3169673,
+   "catatan": 1363,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Arnaud Bacon",
+    "sumber": "https://bs.plantnet.org/image/o/3cc955ac110fa2017e7218570e36cfa2858b0b69"
+   }
+  },
+  {
+   "slug": "plumeria-obtusa",
+   "scientific_name": "Plumeria obtusa",
+   "author": "L.",
+   "genus": "Plumeria",
+   "family": "Apocynaceae",
+   "gbif": 3169677,
+   "catatan": 2283,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "yann bossard",
+    "sumber": "https://bs.plantnet.org/image/o/280dfd5d1d7b014badf78affa92ae4a00f134f69"
+   }
+  },
+  {
+   "slug": "plumeria-pudica",
+   "scientific_name": "Plumeria pudica",
+   "author": "Jacq.",
+   "genus": "Plumeria",
+   "family": "Apocynaceae",
+   "gbif": 3614691,
+   "catatan": 1904,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Basílio Tereza Vanessa",
+    "sumber": "https://bs.plantnet.org/image/o/17f647b59f79e82953f0bc69dce253f8096fbf64"
+   }
+  },
+  {
+   "slug": "adenium-obesum",
+   "scientific_name": "Adenium obesum",
+   "author": "(Forssk.) Roem. & Schult.",
+   "genus": "Adenium",
+   "family": "Apocynaceae",
+   "gbif": 7155887,
+   "catatan": 4228,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Peres Pedro Lucas",
+    "sumber": "https://bs.plantnet.org/image/o/db2f87cd418b557300071e748e76524a9561b584"
+   }
+  },
+  {
+   "slug": "nerium-oleander",
+   "scientific_name": "Nerium oleander",
+   "author": "L.",
+   "genus": "Nerium",
+   "family": "Apocynaceae",
+   "gbif": 3169756,
+   "catatan": 117962,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Manu Pacha",
+    "sumber": "https://bs.plantnet.org/image/o/5ad8ebbf4159f06373b2c7b10e548d83d1c8a80a"
+   }
+  },
+  {
+   "slug": "allamanda-cathartica",
+   "scientific_name": "Allamanda cathartica",
+   "author": "L.",
+   "genus": "Allamanda",
+   "family": "Apocynaceae",
+   "gbif": 3169836,
+   "catatan": 10896,
+   "iucn": null,
+   "foto": {
+    "oleh": "Alberto Martínez",
+    "sumber": "https://bs.plantnet.org/image/o/dcf3f9c5785f2e7ddde98e492e3f3c19557c87ce"
+   }
+  },
+  {
+   "slug": "vinca-major",
+   "scientific_name": "Vinca major",
+   "author": "L.",
+   "genus": "Vinca",
+   "family": "Apocynaceae",
+   "gbif": 3169708,
+   "catatan": 162254,
+   "iucn": null,
+   "foto": {
+    "oleh": "David Richarte",
+    "sumber": "https://bs.plantnet.org/image/o/d006e23583dcedcc581b9be7571d564829847e20"
+   }
+  },
+  {
+   "slug": "mandevilla-sanderi",
+   "scientific_name": "Mandevilla sanderi",
+   "author": "(Hemsl.) Woodson",
+   "genus": "Mandevilla",
+   "family": "Apocynaceae",
+   "gbif": 3616287,
+   "catatan": 72,
+   "iucn": null,
+   "foto": {
+    "oleh": "xiaomei",
+    "sumber": "https://bs.plantnet.org/image/o/489e34f44f9b3a682fbb30633b5284414750cb9e"
+   }
+  },
+  {
+   "slug": "rosa-rugosa",
+   "scientific_name": "Rosa rugosa",
+   "author": "Thunb.",
+   "genus": "Rosa",
+   "family": "Rosaceae",
+   "gbif": 3003979,
+   "catatan": 282973,
+   "iucn": null,
+   "foto": {
+    "oleh": "Denise de Lassat",
+    "sumber": "https://bs.plantnet.org/image/o/5a588815225d7ccebf1e31de2721cc35bef49261"
+   }
+  },
+  {
+   "slug": "rosa-canina",
+   "scientific_name": "Rosa canina",
+   "author": "L.",
+   "genus": "Rosa",
+   "family": "Rosaceae",
+   "gbif": 3002461,
+   "catatan": 453257,
+   "iucn": null,
+   "foto": {
+    "oleh": "Kilien de Chateauvieux",
+    "sumber": "https://bs.plantnet.org/image/o/426a86bd477783e8a3b854c3948233f5c94c9920"
+   }
+  },
+  {
+   "slug": "rosa-laevigata",
+   "scientific_name": "Rosa laevigata",
+   "author": "Michx.",
+   "genus": "Rosa",
+   "family": "Rosaceae",
+   "gbif": 3002751,
+   "catatan": 5449,
+   "iucn": null,
+   "foto": {
+    "oleh": "K O",
+    "sumber": "https://bs.plantnet.org/image/o/3f18ddfb31996cda7041b78f280c7db1e3a4a5bf"
+   }
+  },
+  {
+   "slug": "rosa-persica",
+   "scientific_name": "Rosa persica",
+   "author": "Michaut ex Juss.",
+   "genus": "Rosa",
+   "family": "Rosaceae",
+   "gbif": 8258890,
+   "catatan": 1000,
+   "iucn": null,
+   "foto": {
+    "oleh": "biologist",
+    "sumber": "https://bs.plantnet.org/image/o/86aefe64dbd80770c9dfe2447256d8993a6e3ee0"
+   }
+  },
+  {
+   "slug": "rosa-banksiae",
+   "scientific_name": "Rosa banksiae",
+   "author": "R.Br. ex Aiton",
+   "genus": "Rosa",
+   "family": "Rosaceae",
+   "gbif": 3004247,
+   "catatan": 2668,
+   "iucn": null,
+   "foto": {
+    "oleh": "Denis Moulin",
+    "sumber": "https://bs.plantnet.org/image/o/920c468aaa783f39e3163031135d617252f61ba0"
+   }
+  },
+  {
+   "slug": "rosa-roxburghii",
+   "scientific_name": "Rosa roxburghii",
+   "author": "Tratt.",
+   "genus": "Rosa",
+   "family": "Rosaceae",
+   "gbif": 3008635,
+   "catatan": 2282,
+   "iucn": null,
+   "foto": {
+    "oleh": "Michal Svit",
+    "sumber": "https://bs.plantnet.org/image/o/9efd1546896af956c4b9332fef8f800de4f13111"
+   }
+  },
+  {
+   "slug": "annona-squamosa",
+   "scientific_name": "Annona squamosa",
+   "author": "L.",
+   "genus": "Annona",
+   "family": "Annonaceae",
+   "gbif": 5407099,
+   "catatan": 19786,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "EOL − Ton Rulkens",
+    "sumber": "https://bs.plantnet.org/image/o/31b6bce479b9a6a4cee9b65519b8607406134c7e"
+   }
+  },
+  {
+   "slug": "artabotrys-hexapetalus",
+   "scientific_name": "Artabotrys hexapetalus",
+   "author": "(L.f.) Bhandari",
+   "genus": "Artabotrys",
+   "family": "Annonaceae",
+   "gbif": 3154909,
+   "catatan": 1092,
+   "iucn": null,
+   "foto": {
+    "oleh": "M B",
+    "sumber": "https://bs.plantnet.org/image/o/0e329b71d8b53815bec196f413a90521a9e546fb"
+   }
+  },
+  {
+   "slug": "tulipa-sylvestris",
+   "scientific_name": "Tulipa sylvestris",
+   "author": "L.",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 5299536,
+   "catatan": 65642,
+   "iucn": null,
+   "foto": {
+    "oleh": "Denis Bastianelli",
+    "sumber": "https://bs.plantnet.org/image/o/f9de8870daf215e07761c89d0a1044433ce88d01"
+   }
+  },
+  {
+   "slug": "tulipa-sprengeri",
+   "scientific_name": "Tulipa sprengeri",
+   "author": "Baker",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 5299358,
+   "catatan": 65,
+   "iucn": null,
+   "foto": {
+    "oleh": "huy HO",
+    "sumber": "https://bs.plantnet.org/image/o/c88cef735202f9476e9cf4c4b6f7b301801d2a78"
+   }
+  },
+  {
+   "slug": "tulipa-clusiana",
+   "scientific_name": "Tulipa clusiana",
+   "author": "Redouté",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 7923165,
+   "catatan": 914,
+   "iucn": null,
+   "foto": {
+    "oleh": "Hendrik Toepper",
+    "sumber": "https://bs.plantnet.org/image/o/f8dc654e369cb66c07514e180140d6a7e8ca6901"
+   }
+  },
+  {
+   "slug": "tulipa-kaufmanniana",
+   "scientific_name": "Tulipa kaufmanniana",
+   "author": "Regel",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 5299659,
+   "catatan": 330,
+   "iucn": "NT",
+   "foto": {
+    "oleh": "Rvt 063",
+    "sumber": "https://bs.plantnet.org/image/o/27170dd907f5aa7c2e3894fa0445c1b6bd114eb8"
+   }
+  },
+  {
+   "slug": "tulipa-praestans",
+   "scientific_name": "Tulipa praestans",
+   "author": "H.B.May",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 5299655,
+   "catatan": 144,
+   "iucn": "VU",
+   "foto": {
+    "oleh": "Pedro Gaspar",
+    "sumber": "https://bs.plantnet.org/image/o/1e7bf87f07f8066b645e743193fae062ab1cab11"
+   }
+  },
+  {
+   "slug": "tulipa-humilis",
+   "scientific_name": "Tulipa humilis",
+   "author": "Herb.",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 5299366,
+   "catatan": 671,
+   "iucn": null,
+   "foto": {
+    "oleh": "Pedro Gaspar",
+    "sumber": "https://bs.plantnet.org/image/o/a6d98255a6d33680d7bcedde2bd9463baf9a2a2a"
+   }
+  },
+  {
+   "slug": "tulipa-turkestanica",
+   "scientific_name": "Tulipa turkestanica",
+   "author": "(Regel) Regel",
+   "genus": "Tulipa",
+   "family": "Liliaceae",
+   "gbif": 5299547,
+   "catatan": 425,
+   "iucn": "LC",
+   "foto": {
+    "oleh": "Petra Harding",
+    "sumber": "https://bs.plantnet.org/image/o/925d3dada0196f7ba4bddfff1bc21cdda0914cf6"
+   }
+  },
+  {
+   "slug": "lilium-regale",
+   "scientific_name": "Lilium regale",
+   "author": "E.H.Wilson",
+   "genus": "Lilium",
+   "family": "Liliaceae",
+   "gbif": 2753135,
+   "catatan": 450,
+   "iucn": null,
+   "foto": {
+    "oleh": "Emeline",
+    "sumber": "https://bs.plantnet.org/image/o/5cf449c693b6edcf2ee418e97d4a7381c73b0569"
+   }
+  },
+  {
+   "slug": "lilium-lancifolium",
+   "scientific_name": "Lilium lancifolium",
+   "author": "Thunb.",
+   "genus": "Lilium",
+   "family": "Liliaceae",
+   "gbif": 2753380,
+   "catatan": 7712,
+   "iucn": null,
+   "foto": {
+    "oleh": "Dieter Wagner",
+    "sumber": "https://bs.plantnet.org/image/o/c98ced8304b8d2353cc76d80c86ad8f8ce638c54"
+   }
+  },
+  {
+   "slug": "lilium-martagon",
+   "scientific_name": "Lilium martagon",
+   "author": "L.",
+   "genus": "Lilium",
+   "family": "Liliaceae",
+   "gbif": 2753146,
+   "catatan": 169916,
+   "iucn": null,
+   "foto": {
+    "oleh": "Mireille FEDRY",
+    "sumber": "https://bs.plantnet.org/image/o/825c0f9c885bdebf03d72b58def9e62b5c6b3084"
+   }
+  }
+ ]
+}

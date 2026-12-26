@@ -1,11 +1,12 @@
 <script>
   import { onDestroy, tick } from 'svelte';
-  import { breed, blendName } from '#lib/bunga/genes.js';
+  import { kelangkaan, silang } from '#lib/bunga/spesies.js';
   import { kebun, persilangan as X } from '#lib/kebun.svelte.js';
   import { calm, phone } from '#lib/media.js';
   import { ORIGIN } from '#lib/simpanan.js';
   import Hidup from '#lib/komponen/Hidup.svelte';
   import Picker from '#lib/komponen/Picker.svelte';
+  import Spesies from '#lib/komponen/Spesies.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
 
   // Induk yang sudah dicabut dari kebun dilepas.
@@ -27,7 +28,7 @@
     batal(); X.kid = null; salah = ''; menyilang = true;
     tunda = setTimeout(async () => {
       menyilang = false; if (!a || !b) return; // induknya bisa dicabut dari perangkat lain
-      X.kid = breed(a, b, (Math.random() * 1e9) | 0); X.name = blendName(a.name, b.name); await tick();
+      X.kid = silang(a, b, (Math.random() * 1e9) | 0); X.name = X.kid.sp.common_name; await tick();
       if (!phone.current) { anak.focus({ preventScroll: true }); return; }
       hasil.querySelector('.hidup').focus({ preventScroll: true }); hasil.querySelector('.namai .btn').scrollIntoView({ block: 'end', behavior: gulir() });
     }, calm.matches ? 80 : 1300);
@@ -35,13 +36,13 @@
   }
   function tanam(e) {
     e.preventDefault(); const name = X.name.trim(); if (!name) { salah = 'Beri nama dulu supaya bisa ditanam.'; anak.focus(); return; }
-    const f = { origin: 'silang', name, slug: null, g: X.kid.g, parents: [a.name, b.name] }; X.kid = X.a = X.b = null; X.slot = 'a'; kebun.tanam(f);
+    const f = { origin: 'silang', name, slug: X.kid.sp.slug, g: X.kid.sp.g, parents: [a.name, b.name] }; X.kid = X.a = X.b = null; X.slot = 'a'; kebun.tanam(f);
   }
 </script>
 
 <svelte:head><title>Silangkan | Tandurasa</title></svelte:head>
 
-<div class="kepala"><div><h1>Silangkan dua bunga</h1><p>Anaknya mewarisi warna, bentuk, dan jumlah kelopak dari kedua induk. Sesekali muncul warna yang tak terduga.</p><p class="catat">Simulasi: ini aturan permainan, bukan genetika tanaman sungguhan.</p></div></div>
+<div class="kepala"><div><h1>Silangkan dua bunga</h1><p>Sifat kedua induk dicocokkan dengan bunga asli yang mirip. Sesekali yang muncul spesies langka.</p><p class="catat">Simulasi: bunganya asli, tapi bukan keturunan kedua induknya.</p></div></div>
 
 {#snippet induk(k, f, l)}
   <div><button type="button" class="induk" aria-pressed={X.slot === k} aria-label="Induk {l}: {f ? f.name + ', ketuk untuk mengganti' : 'belum dipilih'}" onclick={() => { X.slot = k; rak.querySelector('button').focus(); }}>{#if f}<Sprite g={f.g} mode="head" w={440} /><b>{f.name}</b>{:else}<span class="nihil">Pilih induk {l}</span>{/if}</button></div>
@@ -59,10 +60,11 @@
       {#if menyilang}
         <div class="serbuk" aria-hidden="true">{#each { length: 12 }, i}<i style:--i={i}></i>{/each}</div><p role="status" tabindex="-1">Menyilangkan…</p>
       {:else if X.kid && a && b}
-        {#if X.kid.rare}<p class="langka">Warna langka muncul</p>{/if}
-        <Hidup g={X.kid.g} label="Anak persilangan {a.name} dan {b.name}" />
+        <p class={['langka', X.kid.sp.catatan < 1000 && 'penuh']}>Kelangkaan: {kelangkaan(X.kid.sp).toLowerCase()}</p>
+        <Hidup g={X.kid.sp.g} label="Model 3D {X.kid.sp.scientific_name}" />
+        <p class="ilmiah"><em>{X.kid.sp.scientific_name}</em> {X.kid.sp.author}</p>
         <form class="namai" novalidate onsubmit={tanam}>
-          <label class="label" for="anak" style="width:100%;margin:0">Nama bunga baru</label>
+          <label class="label" for="anak" style="width:100%;margin:0">Nama di kebunmu</label>
           <input class="teks" id="anak" maxlength="32" autocomplete="off" aria-describedby="ksalah" bind:value={X.name} bind:this={anak} oninput={() => { salah = ''; }}><button class="btn terang">Tanam di kebunku</button>
           <p class="salah" id="ksalah">{salah}</p>
         </form>
@@ -77,12 +79,13 @@
   </div>
   {#if X.kid && a && b}
     <div style="padding:0 clamp(1rem,3vw,2.5rem)">
+      <Spesies sp={X.kid.sp} />
       <table class="waris">
-        <caption style="text-align:left;font:400 1.5rem var(--serif);padding-bottom:.4rem">Sifat yang diwarisi</caption>
+        <caption style="text-align:left;font:400 1.5rem var(--serif);padding-bottom:.4rem">Sifat yang dicari</caption>
         <thead><tr><th scope="col">Sifat</th><th scope="col">Hasil</th><th scope="col">Dari</th></tr></thead>
         <tbody>{#each X.kid.traits as t (t.k)}<tr><th scope="row">{t.k}</th><td>{t.v}</td><td>{{ A: a.name, B: b.name, AB: 'keduanya', M: 'mutasi' }[t.from]}</td></tr>{/each}</tbody>
       </table>
-      <p class="catat bawahwaris">Aturan permainan Tandurasa, bukan hasil persilangan nyata.</p>
+      <p class="catat bawahwaris">Dari delapan bunga asli yang paling mirip, dengan mendahulukan marga dan suku induknya, satu diundi. Makin langka bunganya, makin kecil peluangnya. Model 3D-nya pendekatan dari foto.</p>
     </div>
   {/if}
   <div class="pilih">

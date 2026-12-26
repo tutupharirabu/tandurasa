@@ -12,7 +12,7 @@ inclusion: always
 | Taman bersama | `/taman` | Petak pengguna contoh, saring dan cari |
 | Kebunku | `/kebun` | Bunga milik pengguna: tanam, cabut, kosongkan |
 | Tanam dari foto | `/foto` | Mengambil warna dari foto, lalu memilih bentuk |
-| Silangkan | `/silang` | Dua induk menjadi satu anak |
+| Silangkan | `/silang` | Dua induk dicocokkan ke satu spesies asli |
 | Buket | `/buket` | Merangkai, menulis kartu, menyimpan PNG |
 
 Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
@@ -21,7 +21,7 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 
 | Sungguhan | Simulasi |
 |---|---|
-| Model 3D, warna dari foto, pewarisan sifat, buket, simpanan browser | Pengenalan jenis dari foto, bentuk 3D dari foto, pengguna lain, data Trefle |
+| Model 3D, warna dari foto, buket, simpanan browser, data dan foto 65 spesies hasil silang | Pengenalan jenis dari foto, bentuk 3D dari foto, pengguna lain, hubungan induk dan hasil silang, data 12 preset |
 
 Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu, `README.md`, dan teks di layar bersamaan.
 
@@ -41,7 +41,8 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 | Kebun satu pengguna | petak | `petak` |
 | Tempat kosong di kebun | Tanam di sini | `.lubang` |
 | Bunga di dalam buket | tangkai | `items` |
-| Hasil silang | anak | `kid` |
+| Hasil silang | nama spesiesnya | `kid.sp`, dari `SPESIES` |
+| Jumlah catatan temuan di GBIF | Umum, Jarang, Langka, Sangat langka | `kelangkaan()` |
 | Rahasia pembuka kebun permanen | kode kebun | `kode`, 12 karakter; di layar `MEKAR-XXXX-XXXX-XXXX` |
 | Isi terakhir yang sama di server dan perangkat | tidak ditampilkan | catatan, `kebun.sinkron` |
 | Mencabut bunga | Cabut | `cabut()`, bisa dikembalikan dari `bin` |
@@ -71,4 +72,5 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Skala bunga 0,6 sampai 1,7 | `aksi()` di `buket/+page.svelte`, `cleanState()` |
 | Nama font | `@font-face` di `style.css`, `poster()`, `Kartu.svelte` |
 | Bunga merek `HERO` | `bunga/data.js`, tiga berkas logo di `DESIGN.md` §1 |
+| Spesies hasil silang | `FOTO` di `scripts/katalog.js`, `BENTUK` dan `NAMA` di `bunga/spesies.js`, lalu `npm run katalog` |
 | Token `:root` | `style.css`, `design/themes/tandurasa/tokens.json`, `DESIGN.md` |

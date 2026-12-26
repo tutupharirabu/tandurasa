@@ -21,6 +21,8 @@ Database lokal (D1) dibuat otomatis di `.cloudflare/state/` saat `dev` atau `pre
 
 Pemeriksaan: `npm run check` dan `npm test`.
 
+Katalog hasil silang (`src/lib/bunga/spesies.json` dan `static/spesies/`) sudah ada di repo. Untuk menyusunnya ulang di macOS, salin `.env.example` ke `.env`, isi `TREFLE_TOKEN`, lalu `npm run katalog`.
+
 ## Isi folder
 
 | Tempat | Isi |
@@ -41,13 +43,19 @@ Pemeriksaan: `npm run check` dan `npm test`.
 
 - Jenis bunga tidak dikenali dari foto, dan foto tidak diubah jadi model 3D. Hanya warnanya yang dipakai.
 - Pengguna lain fiktif. Taman bersama belum menampilkan kebun orang lain.
-- Data tanaman adalah contoh. Trefle belum tersambung.
+- Persilangan adalah permainan. Bunga yang muncul spesies asli, tapi bukan keturunan kedua induknya, dan model 3D-nya pendekatan dari foto.
+- Data 12 bunga preset adalah contoh yang ditulis tangan.
 
 ## Yang disimpan
 
 - Tanpa kode kebun: semuanya hanya di peramban.
 - Dengan kode kebun: nama panggilan, bunga, buket, dan tulisan kartu juga disimpan di server. Kode aslinya tidak disimpan, jadi kode yang hilang tidak bisa dipulihkan.
 - Tidak pernah disimpan di server: foto dan alamat IP.
+
+## Sumber data dan foto
+
+- Data spesies: [Trefle.io](https://trefle.io/), CC BY 4.0. Jumlah catatan temuan dan status IUCN: [GBIF](https://www.gbif.org/).
+- Foto di `static/spesies/`: kontributor Pl@ntNet lewat Trefle, CC BY-SA, diperkecil. Nama pemotret dan tautan aslinya ada di `spesies.json`.
 
 ## Belum diuji
 

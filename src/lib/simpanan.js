@@ -1,12 +1,13 @@
 /* Bentuk data yang disimpan di peramban dan pemeriksaannya. Tidak menyentuh DOM, jadi bisa diuji di Node. */
-import { TREFLE_SAMPLE, PRESET, makeGenome } from './bunga/data.js';
+import { PRESET, makeGenome } from './bunga/data.js';
 import { PAT_NAME } from './bunga/genes.js';
+import { JENIS } from './bunga/spesies.js';
 import { W, H, PAPERS, TISSUES, clamp } from './bunga/bouquet.js';
 
 export const KEY = 'tandurasa.v1', KEY_LAMA = 'sekebun.v1', MAX = 24;
 export const ORIGIN = { preset: 'preset', foto: 'dari foto', silang: 'persilangan' };
 export const emptyB = () => ({ items: [], paper: 0, tissue: 0, card: { to: '', from: '', msg: '' } });
-export const species = slug => TREFLE_SAMPLE.data.find(d => d.slug === slug);
+export const species = slug => JENIS.get(slug);
 export const uid = () => 'f' + Date.now().toString(36) + (Math.random() * 1e4 | 0).toString(36);
 export const presetFlower = slug => ({ origin: 'preset', name: species(slug).common_name, slug, g: PRESET[slug] });
 

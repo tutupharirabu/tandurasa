@@ -27,14 +27,15 @@ inclusion: always
 
 `routes` → `komponen` → `akun.svelte.js` → `kebun.svelte.js`, `gambar.js` → `simpanan.js`, `media.js`, `toast.svelte.js` → `bunga/`
 
-`bunga/` tidak mengimpor Svelte, state, atau komponen. Di dalamnya: `flower3d.js` paling dasar, lalu `genes.js` dan `data.js`, lalu `bouquet.js` dan `field.js`.
+`bunga/` tidak mengimpor Svelte, state, atau komponen. Di dalamnya: `flower3d.js` paling dasar, lalu `genes.js` dan `data.js`, lalu `spesies.js`, `bouquet.js`, dan `field.js`.
 
 ## Mesin bunga
 
 | File | Isi |
 |---|---|
 | `flower3d.js` | Genom menjadi mesh dan gambar. `sprite()` untuk gambar diam (disimpan di cache), `render()` untuk yang bergerak |
-| `genes.js` | Warna dari foto (`analyze`), pewarisan sifat (`breed`), nama campuran |
+| `genes.js` | Warna dari foto (`analyze`), pewarisan sifat (`breed`) |
+| `spesies.js` | Bentuk 3D 65 spesies asli, kelangkaan, dan `silang()` yang mencocokkan hasil `breed` ke salah satunya. Faktanya di `spesies.json`, buatan `scripts/katalog.js` |
 | `bouquet.js` | Menggambar buket, batas posisi, deteksi sentuhan, dan `poster()` untuk PNG |
 | `field.js` | Hamparan bunga halaman depan. Menoleh ke kursor, atau ke kemiringan HP begitu sensornya mengirim data |
 | `data.js` | 12 preset, pengguna fiktif, `makeGenome()` |

@@ -5,12 +5,13 @@
   import { presetFlower, species } from '../simpanan.js';
   import Dialog from './Dialog.svelte';
   import Hidup from './Hidup.svelte';
+  import Spesies from './Spesies.svelte';
 
   let { f, onclose } = $props();
   const u = $derived(USERS.find(q => q.id === f.user)), sp = $derived(f.slug && species(f.slug));
   const latar = $derived(hexLab(f.g.c[0])[0] > .87 ? '#9CCFC6' : mix(f.g.c[0], '#EAF4F2', .72));
   const rows = $derived([
-    ...(sp ? [['Suku', sp.family + (sp.family_common_name ? ' (' + sp.family_common_name + ')' : '')], ['Sebaran asal', sp.x_sebaran || 'tidak dicantumkan']] : []),
+    ...(sp && !sp.foto ? [['Suku', sp.family + (sp.family_common_name ? ' (' + sp.family_common_name + ')' : '')], ['Sebaran asal', sp.x_sebaran || 'tidak dicantumkan']] : []),
     ['Asal bunga', { preset: 'Preset, data contoh', foto: u ? 'Foto contoh (pengguna fiktif)' : f.sample ? 'Dari foto contoh' : 'Dari fotomu', silang: 'Persilangan' }[f.origin]],
     ...(f.parents ? [['Induk', f.parents.join(' dan ')]] : []),
     ['Ditanam oleh', u ? u.name + ' (pengguna contoh)' : kebun.nama || 'Kamu'],
@@ -29,11 +30,11 @@
           <p class="ilmiah">
             {#if sp}<em>{sp.scientific_name}</em> {sp.author}
             {:else if f.origin === 'foto'}Jenisnya belum dikenali. Pengenalan jenis belum dibuat di prototipe ini.
-            {:else if f.origin === 'silang'}Tidak punya nama ilmiah. Persilangan ini fiksi.
+            {:else if f.origin === 'silang'}Tidak punya nama ilmiah. Bunga ini rekaan.
             {:else}Data jenisnya tidak ditemukan.{/if}
           </p>
         </div>
-        {#if sp}<p>{sp.x_fakta}</p>{/if}
+        {#if sp?.foto}<Spesies {sp} />{:else if sp}<p>{sp.x_fakta}</p>{/if}
         <dl>{#each rows as [k, v] (k)}<dt>{k}</dt><dd>{v}</dd>{/each}</dl>
         {#if f.thumb}<img src={f.thumb} alt="Foto asal {f.name}">{/if}
         <div class="aksi">
@@ -47,7 +48,7 @@
             <p class="catat">Bunga unik ini hanya tumbuh di petak {u.name}. Buat bungamu sendiri <a href="/foto">dari foto</a> atau <a href="/silang">lewat persilangan</a>.</p>
           {/if}
         </div>
-        {#if sp}<p class="catat">Data contoh, disusun mengikuti bentuk data Trefle.</p>{/if}
+        {#if sp && !sp.foto}<p class="catat">Data contoh, disusun mengikuti bentuk data Trefle.</p>{/if}
       </div>
     </div>
   {/snippet}

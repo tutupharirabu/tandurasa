@@ -27,6 +27,7 @@ npm run dev       # http://127.0.0.1:8765, migrasi database lokal jalan lebih du
 npm run db        # hanya migrasi database lokal
 npm run check     # aturan desain, lalu svelte-check; peringatan dianggap gagal
 npm test          # node --test
+npm run katalog   # susun ulang data dan foto spesies, butuh macOS dan TREFLE_TOKEN di .env
 npm run build
 npm run preview   # alamat yang sama dengan dev, jadi matikan dev dulu
 ```
@@ -44,6 +45,7 @@ Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build d
 | `akun.svelte.js`, `sinkron.js`, atau `api/` | `npm test`, lalu dua alamat berbeda (`127.0.0.1` dan `localhost`) sebagai dua perangkat: cabut bersamaan, tanpa jaringan, sesi habis, dan keluar |
 | Buket | Tambah, seret di dalam dan dari samping, urungkan, ulangi, keyboard, simpan PNG, muat ulang |
 | Foto | Foto contoh, ketuk kelopak, pilih warna, tanpa nama, file yang bukan gambar |
+| `bunga/spesies.js` atau katalog | `npm test`, lalu bandingkan model 3D dengan fotonya |
 | Rute atau layout | Buka langsung, pindah lewat navigasi, Back, dan tautan `#/kebun` |
 | `gambar.js` atau `bunga/` | Tanpa WebGL2 dan reduced motion |
 

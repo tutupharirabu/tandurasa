@@ -48,13 +48,7 @@ function breed(A, B, seed) {
   T.push({ k: 'Warna', v: color, from }, { k: 'Bentuk kelopak', v: SHAPE_NAME(g), from: sA ? 'A' : 'B' },
     { k: 'Jumlah kelopak', v: a.n === b.n && g.n === a.n ? 'tetap ' + g.n : a.n + ' dan ' + b.n + ' menjadi ' + g.n, from: g.n === a.n && a.n !== b.n ? 'A' : g.n === b.n && a.n !== b.n ? 'B' : 'AB' },
     { k: 'Pola', v: PAT_NAME[g.pat], from: pA ? 'A' : 'B' }, { k: 'Bagian tengah', v: 'warna ' + colorName(g.cc[0]), from: cA ? 'A' : 'B' });
-  return { g, traits: T, rare };
-}
-function blendName(a, b) {
-  const w = s => s.trim().split(/\s+/), x = w(a).pop(), y = w(b).pop(), v = /[aiueo]/i;
-  let i = Math.ceil(x.length / 2); while (i < x.length - 1 && !v.test(x[i - 1])) i++;
-  let j = Math.floor(y.length / 2); while (j > 1 && v.test(y[j])) j--;
-  const n = (x.slice(0, i) + y.slice(j)).toLowerCase().slice(0, 32); return n.charAt(0).toUpperCase() + n.slice(1);
+  return { g, traits: T };
 }
 
 /* Warna dari foto: kelompokkan piksel, buang daun dan latar, lalu pilih kelopak dan pusat. */
@@ -108,4 +102,4 @@ function analyze(img, tap, raw) {
 }
 function pixelLab(img, u, v) { const c = document.createElement('canvas'); c.width = c.height = 1; const x = c.getContext('2d'), s = Math.min(img.width, img.height), k = s / 24; x.drawImage(img, (img.width - s) / 2 + u * s - k / 2, (img.height - s) / 2 + v * s - k / 2, k, k, 0, 0, 1, 1); return toLab([...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map(q => q / 255)); }
 
-export { breed, blendName, analyze, pixelLab, colorName, mix, shift, hexLab, SHAPE_NAME, PAT_NAME };
+export { breed, analyze, pixelLab, colorName, mix, shift, hexLab, SHAPE_NAME, PAT_NAME };
