@@ -21,17 +21,15 @@
 
 <script>
   import { onMount } from 'svelte';
-  import { preloadCode } from '$app/navigation';
+  import { goto, preloadCode } from '$app/navigation';
   import { kebun } from '#lib/kebun.svelte.js';
   import Akun from '#lib/komponen/Akun.svelte';
   import Gagal from '#lib/komponen/Gagal.svelte';
-  import { lewatTirai } from '#lib/komponen/Tirai.svelte';
 
   let kode = $state(false), nama = $state(kebun.nama);
   function masuk(e) {
     e.preventDefault(); const n = nama.trim(); if (n !== kebun.nama) { kebun.nama = n; kebun.simpan(); }
-    field?.stop(); // GPU-nya dipakai tirai
-    lewatTirai('/taman', 'Menyiapkan taman…');
+    goto('/taman');
   }
   onMount(() => { preloadCode('/taman'); });
 </script>
@@ -50,4 +48,4 @@
   </div>
 </section>
 <Gagal />
-{#if kode}<Akun masuk onmasuk={() => lewatTirai('/kebun', 'Menyiapkan kebunmu…')} onclose={() => { kode = false; }} />{/if}
+{#if kode}<Akun masuk onmasuk={() => goto('/kebun')} onclose={() => { kode = false; }} />{/if}
