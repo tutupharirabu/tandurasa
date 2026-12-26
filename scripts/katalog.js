@@ -3,6 +3,7 @@
  Situs hanya membaca hasilnya, jadi TREFLE_TOKEN tidak pernah ikut di-deploy. */
 import { execFileSync } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { TREFLE_SAMPLE } from '../src/lib/bunga/data.js';
 
 // Foto dikunci per ID karena dipilih dengan mata: sebagian foto di Trefle salah jenis atau tidak memperlihatkan bunganya.
 const FOTO = {
@@ -85,23 +86,29 @@ async function ambil(url, opsi) {
 const json = async (url, opsi) => { const r = await ambil(url, opsi); return r.status === 204 ? null : r.json(); };
 const gbif = p => json('https://api.gbif.org/v1/' + p);
 
+async function temuan(nama) {
+  const m = await gbif('species/match?kingdom=Plantae&name=' + encodeURIComponent(nama.replace('× ', '')));
+  if (m.matchType !== 'EXACT' || !m.speciesKey) throw new Error(nama + ': tidak cocok di GBIF');
+  const { count } = await gbif('occurrence/search?limit=0&taxonKey=' + m.speciesKey), iucn = await gbif('species/' + m.speciesKey + '/iucnRedListCategory');
+  return { gbif: m.speciesKey, catatan: count, iucn: iucn && iucn.code !== 'NE' ? iucn.code : null };
+}
+
 async function susun(slug, idFoto) {
   const { data: d } = await json('https://trefle.io/api/v1/species/' + slug, { headers: { Authorization: 'Bearer ' + token } });
   const f = Object.values(d.images).flat().find(f => f.image_url.endsWith(idFoto));
   if (!f) throw new Error(slug + ': foto terpilih sudah tidak ada di Trefle');
   if (f.licence !== 'CC-BY-SA' || !f.author) throw new Error(slug + ': lisensi foto ' + f.licence + ' oleh ' + f.author);
-  const m = await gbif('species/match?kingdom=Plantae&name=' + encodeURIComponent(d.scientific_name));
-  if (m.matchType !== 'EXACT' || !m.speciesKey) throw new Error(slug + ': tidak cocok di GBIF');
-  const { count } = await gbif('occurrence/search?limit=0&taxonKey=' + m.speciesKey), iucn = await gbif('species/' + m.speciesKey + '/iucnRedListCategory');
+  const g = await temuan(d.scientific_name);
   const jpg = 'static/spesies/' + slug + '.jpg';
   await writeFile(jpg, Buffer.from(await (await ambil(f.image_url.replace('/image/o/', '/image/m/'))).arrayBuffer()));
   execFileSync('sips', ['-Z', '360', '-s', 'format', 'jpeg', '-s', 'formatOptions', '72', jpg, '--out', jpg], { stdio: 'ignore' });
-  return { slug, scientific_name: d.scientific_name, author: d.author, genus: d.genus, family: d.family, gbif: m.speciesKey, catatan: count, iucn: iucn && iucn.code !== 'NE' ? iucn.code : null, foto: { oleh: f.author, sumber: f.image_url } };
+  return { slug, scientific_name: d.scientific_name, author: d.author, genus: d.genus, family: d.family, ...g, foto: { oleh: f.author, sumber: f.image_url } };
 }
 
 await rm('static/spesies', { recursive: true, force: true }); await mkdir('static/spesies', { recursive: true });
-const spesies = [];
+const spesies = [], preset = {};
+for (const d of TREFLE_SAMPLE.data) preset[d.slug] = await temuan(d.scientific_name);
 // Kuota Trefle 60 permintaan per menit.
 for (const [slug, id] of Object.entries(FOTO)) { const t = Date.now(); spesies.push(await susun(slug, id)); await jeda(1050 - (Date.now() - t)); }
-await writeFile('src/lib/bunga/spesies.json', JSON.stringify({ diambil: new Date().toISOString().slice(0, 10), spesies }, null, 1) + '\n');
+await writeFile('src/lib/bunga/spesies.json', JSON.stringify({ diambil: new Date().toISOString().slice(0, 10), preset, spesies }, null, 1) + '\n');
 console.log(spesies.length + ' spesies ditulis');

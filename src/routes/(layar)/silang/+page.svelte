@@ -1,12 +1,12 @@
 <script>
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { kelangkaan, silang } from '#lib/bunga/spesies.js';
+  import { silang } from '#lib/bunga/spesies.js';
   import { satukan } from '#lib/fusi.js';
   import { kebun, persilangan as X } from '#lib/kebun.svelte.js';
   import { calm, phone } from '#lib/media.js';
-  import { ORIGIN } from '#lib/simpanan.js';
   import Hidup from '#lib/komponen/Hidup.svelte';
+  import Lencana from '#lib/komponen/Lencana.svelte';
   import Picker from '#lib/komponen/Picker.svelte';
   import Spesies from '#lib/komponen/Spesies.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
@@ -70,7 +70,7 @@
     <div class="hasil" bind:this={hasil}>
       {#if menyilang}<div class="menunggu"><p role="status">Menyilangkan…</p><button type="button" class="link" bind:this={lewati} onclick={selesai}>Lewati</button></div>{/if}
       {#if X.kid}
-        <p class={['langka', X.kid.sp.catatan < 1000 && 'penuh']}>Kelangkaan: {kelangkaan(X.kid.sp).toLowerCase()}</p>
+        <p><Lencana f={X.kid.sp} awalan="Kelangkaan: " /></p>
         <Hidup g={X.kid.sp.g} label="Model 3D {X.kid.sp.scientific_name}" />
         <p class="ilmiah"><em>{X.kid.sp.scientific_name}</em> {X.kid.sp.author}</p>
         <form class="namai" novalidate onsubmit={lihat}>
@@ -103,7 +103,7 @@
   {/if}
   <div class="pilih">
     <h2 style="font-size:1.5rem;margin-bottom:.7rem">Dari kebunmu</h2>
-    <div class="rak" bind:this={rak}>{#each rakan as f (f.id)}<button type="button" aria-pressed={f.id === X.a || f.id === X.b} onclick={() => ambil(f.id)}><Sprite g={f.g} mode="head" w={180} /><span>{f.name}</span><small>{ORIGIN[f.origin]}</small></button>{/each}</div>
+    <div class="rak" bind:this={rak}>{#each rakan as f (f.id)}<button type="button" aria-pressed={f.id === X.a || f.id === X.b} onclick={() => ambil(f.id)}><Sprite g={f.g} mode="head" w={180} /><span>{f.name}</span><Lencana {f} /></button>{/each}</div>
   </div>
 {/if}
 

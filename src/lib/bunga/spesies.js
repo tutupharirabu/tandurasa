@@ -96,7 +96,7 @@ const SUKU = Object.fromEntries(TREFLE_SAMPLE.data.map(d => [d.family, d.family_
 
 export const SPESIES = FAKTA.spesies.map(s => ({ ...s, common_name: NAMA[s.slug] ?? s.scientific_name, family_common_name: SUKU[s.family], g: BENTUK[s.slug] }));
 /** Semua jenis yang datanya dikenal: 12 preset dan katalog persilangan. */
-export const JENIS = new Map([...TREFLE_SAMPLE.data, ...SPESIES].map(s => [s.slug, s]));
+export const JENIS = new Map([...TREFLE_SAMPLE.data.map(d => ({ ...d, ...FAKTA.preset[d.slug] })), ...SPESIES].map(s => [s.slug, s]));
 
 /* ---------- kelangkaan: jumlah catatan temuan di GBIF, bukan status kepunahan ---------- */
 const TINGKAT = [[10000, 'Umum', 1], [1000, 'Jarang', .6], [100, 'Langka', .35], [0, 'Sangat langka', .15]];

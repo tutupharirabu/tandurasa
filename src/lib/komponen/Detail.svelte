@@ -1,6 +1,7 @@
 <script>
   import { USERS } from '../bunga/data.js';
   import { SHAPE_NAME, colorName, hexLab, mix } from '../bunga/genes.js';
+  import { kelangkaan } from '../bunga/spesies.js';
   import { kebun, persilangan, rangkaian } from '../kebun.svelte.js';
   import { presetFlower, species } from '../simpanan.js';
   import Dialog from './Dialog.svelte';
@@ -11,7 +12,7 @@
   const u = $derived(USERS.find(q => q.id === f.user)), sp = $derived(f.slug && species(f.slug));
   const latar = $derived(hexLab(f.g.c[0])[0] > .87 ? '#9CCFC6' : mix(f.g.c[0], '#EAF4F2', .72));
   const rows = $derived([
-    ...(sp && !sp.foto ? [['Suku', sp.family + (sp.family_common_name ? ' (' + sp.family_common_name + ')' : '')], ['Sebaran asal', sp.x_sebaran || 'tidak dicantumkan']] : []),
+    ...(sp && !sp.foto ? [['Suku', sp.family + (sp.family_common_name ? ' (' + sp.family_common_name + ')' : '')], ['Kelangkaan', kelangkaan(sp) + ', ' + sp.catatan.toLocaleString('id-ID') + ' catatan temuan di GBIF'], ['Sebaran asal', sp.x_sebaran || 'tidak dicantumkan']] : []),
     ['Asal bunga', { preset: 'Preset, data contoh', foto: u ? 'Foto contoh (pengguna fiktif)' : f.sample ? 'Dari foto contoh' : 'Dari fotomu', silang: 'Persilangan' }[f.origin]],
     ...(f.parents ? [['Induk', f.parents.join(' dan ')]] : []),
     ['Ditanam oleh', u ? u.name + ' (pengguna contoh)' : kebun.nama || 'Kamu'],

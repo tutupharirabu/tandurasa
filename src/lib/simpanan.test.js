@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanState, presetFlower, emptyB, MAX } from './simpanan.js';
+import { cleanState, presetFlower, emptyB, tingkat, MAX } from './simpanan.js';
+import { PRESET } from './bunga/data.js';
 
 const mawar = { id: 'f1', ...presetFlower('rosa-chinensis') };
 const tangkai = { fid: 'f1', name: 'Mawar cina', o: 'preset', g: mawar.g, x: 500, y: 400, s: 1, r: 0 };
@@ -22,6 +23,12 @@ test('bunga rusak dilewati dan dihitung, sisanya aman', () => {
   assert.equal(lost, 3);
   assert.deepEqual(s.flowers, [mawar]);
   assert.equal(s.bouquet.items.length, 1);
+});
+
+test('label kelangkaan ada untuk semua preset, dan jujur untuk bunga tanpa jenis', () => {
+  for (const s of Object.keys(PRESET)) assert.match(tingkat(presetFlower(s)), /^(Umum|Jarang|Langka|Sangat langka)$/);
+  assert.equal(tingkat({ origin: 'foto', slug: null }), 'Belum dikenali');
+  assert.equal(tingkat({ origin: 'silang', slug: null }), 'Rekaan');
 });
 
 test('id kembar dipisah supaya daftar berkunci id tidak bentrok', () => {

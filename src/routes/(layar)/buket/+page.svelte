@@ -3,7 +3,8 @@
   import * as B from '#lib/bunga/bouquet.js';
   import { kebun, rangkaian as R } from '#lib/kebun.svelte.js';
   import { narrow } from '#lib/media.js';
-  import { MAX, ORIGIN } from '#lib/simpanan.js';
+  import { MAX } from '#lib/simpanan.js';
+  import Lencana from '#lib/komponen/Lencana.svelte';
   import Kartu from '#lib/komponen/Kartu.svelte';
   import Lepas from '#lib/komponen/Lepas.svelte';
   import Picker from '#lib/komponen/Picker.svelte';
@@ -92,7 +93,7 @@
     </div>
     {#if terbuka}
       <div class="daftar" bind:this={daftar}>
-        <ol>{#each st.items as i, k (i)}<li><Sprite g={i.g} mode="head" w={96} /><span>{i.name}<small>{ORIGIN[i.o]}</small></span><button type="button" class="kecil" aria-label="Pilih {i.name}" onclick={() => { R.sel = k; terbuka = false; pentas.focus(); }}>Pilih</button><button type="button" class="kecil" data-bu aria-label="Buang {i.name}" onclick={() => buangDariDaftar(k)}>Buang</button></li>{/each}</ol>
+        <ol>{#each st.items as i, k (i)}<li><Sprite g={i.g} mode="head" w={96} /><span>{i.name}{#if kebun.cari(i.fid)}<Lencana f={kebun.cari(i.fid)} />{/if}</span><button type="button" class="kecil" aria-label="Pilih {i.name}" onclick={() => { R.sel = k; terbuka = false; pentas.focus(); }}>Pilih</button><button type="button" class="kecil" data-bu aria-label="Buang {i.name}" onclick={() => buangDariDaftar(k)}>Buang</button></li>{/each}</ol>
       </div>
     {/if}
     <div class="sisi kiri">

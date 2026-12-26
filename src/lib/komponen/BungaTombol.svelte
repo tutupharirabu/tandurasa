@@ -2,7 +2,7 @@
   import { lukis, tumbuhkan } from '../gambar.js';
   import { kebun } from '../kebun.svelte.js';
   import { calm } from '../media.js';
-  import { ORIGIN } from '../simpanan.js';
+  import Lencana from './Lencana.svelte';
 
   let { f, i, tumbuh = false, onclick } = $props();
   function gambar(c) {
@@ -14,4 +14,4 @@
   }
 </script>
 
-<button type="button" class="bunga" style:--i={i} {onclick}><canvas width="320" height="480" aria-hidden="true" {@attach gambar}></canvas><b>{f.name}</b><small>{ORIGIN[f.origin]}</small></button>
+<button type="button" class="bunga" style:--i={i} {onclick}><canvas width="320" height="480" aria-hidden="true" {@attach gambar}></canvas><b>{f.name}</b><Lencana {f} /></button>

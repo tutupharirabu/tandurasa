@@ -60,7 +60,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 - **Young Serif** untuk `h1` sampai `h3`, nama aplikasi, nama induk, dan nama ilmiah. **Schibsted Grotesk** untuk sisanya.
 - Judul layar `clamp(2.3rem,5vw,4.25rem)`, judul dialog 1,8 sampai 2,7rem, judul depan sampai 7,2rem.
-- Teks isi 1rem. Keterangan `.catat` 0,875rem. Yang terkecil 0,8125rem, untuk asal bunga dan label navigasi HP.
+- Teks isi 1rem. Keterangan `.catat` 0,875rem. Yang terkecil 0,8125rem, untuk tingkat kelangkaan di bawah nama bunga dan label navigasi HP.
 - Field memakai ukuran 1rem, karena iOS memperbesar halaman untuk field yang lebih kecil.
 - Judul memakai `text-wrap: balance`, paragraf `pretty`. Lebar paragraf judul layar 38ch.
 
@@ -124,7 +124,8 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | `Sprite` | Gambar bunga diam | Bunga yang diputar |
 | `Hidup` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
 | `BungaTombol` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
-| `Spesies` | Foto, suku, kelangkaan, dan kredit spesies asli hasil silang | Bunga preset dan bunga dari foto |
+| `Spesies` | Foto, suku, dan kelangkaan spesies asli hasil silang. Kreditnya di tooltip foto (`.kredit`) | Bunga preset dan bunga dari foto |
+| `Lencana` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit`, langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
 | `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
 
 ### Dialog dan pemberitahuan
@@ -166,9 +167,10 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | State | Perlakuan |
 |---|---|
 | Sebelum menyilang | Kalimat di atas tombol menyebut kedua induk langsung habis dan tidak bisa diulang <!-- 2026-12-26: "ketika bersilang bisakah bunga yang lama hilangkan sehingga ada efek gamification nya"; "tanpa ulang aja biar lebih menantang" --> |
-| Selesai menyilang | Kelangkaan selalu tampil di atas model (`.langka`): bergaris untuk umum dan jarang, terisi (`.penuh`) untuk langka dan sangat langka. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
+| Selesai menyilang | Kelangkaan selalu tampil di atas model lewat `Lencana`. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
 | Kebun kosong | Lubang tanam dengan "Tanam di sini" |
 | Kurang dari dua bunga di silang, atau tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam |
+| Bunga tanpa jenis | Di tempat tingkat kelangkaan tertulis "Belum dikenali" (dari foto) atau "Rekaan" (silangan lama) |
 | Pencarian tanpa hasil | `.kosong` dengan tombol menghapus saringan |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |

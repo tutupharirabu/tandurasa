@@ -40,7 +40,8 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 | Konsep | Di layar | Di kode |
 |---|---|---|
 | Parameter pembentuk satu bunga | tidak ditampilkan | genom, `g` |
-| Asal bunga | preset, dari foto, persilangan | `origin`: `preset`, `foto`, `silang` |
+| Asal bunga | hanya di detail bunga | `origin`: `preset`, `foto`, `silang` |
+| Label di bawah nama bunga | tingkat kelangkaan | `tingkat()` di `simpanan.js` |
 | Kebun satu pengguna | petak | `petak` |
 | Tempat kosong di kebun | Tanam di sini | `.lubang` |
 | Bunga di dalam buket | tangkai | `items` |

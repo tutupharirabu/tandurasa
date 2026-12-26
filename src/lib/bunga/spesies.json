@@ -1,5 +1,67 @@
 {
  "diambil": "2026-12-26",
+ "preset": {
+  "hibiscus-rosa-sinensis": {
+   "gbif": 3152559,
+   "catatan": 10292,
+   "iucn": null
+  },
+  "jasminum-sambac": {
+   "gbif": 7587215,
+   "catatan": 2136,
+   "iucn": null
+  },
+  "phalaenopsis-amabilis": {
+   "gbif": 5311007,
+   "catatan": 454,
+   "iucn": null
+  },
+  "helianthus-annuus": {
+   "gbif": 9206251,
+   "catatan": 110871,
+   "iucn": "LC"
+  },
+  "plumeria-rubra": {
+   "gbif": 3169674,
+   "catatan": 13252,
+   "iucn": "LC"
+  },
+  "catharanthus-roseus": {
+   "gbif": 3169830,
+   "catatan": 35352,
+   "iucn": null
+  },
+  "rosa-chinensis": {
+   "gbif": 3005039,
+   "catatan": 3197,
+   "iucn": null
+  },
+  "nelumbo-nucifera": {
+   "gbif": 2882449,
+   "catatan": 10050,
+   "iucn": null
+  },
+  "cosmos-sulphureus": {
+   "gbif": 3098951,
+   "catatan": 17760,
+   "iucn": null
+  },
+  "cananga-odorata": {
+   "gbif": 5407583,
+   "catatan": 5173,
+   "iucn": "LC"
+  },
+  "dahlia-pinnata": {
+   "gbif": 5387142,
+   "catatan": 5752,
+   "iucn": null
+  },
+  "tulipa-gesneriana": {
+   "gbif": 5299675,
+   "catatan": 16071,
+   "iucn": null
+  }
+ },
  "spesies": [
   {
    "slug": "hibiscus-syriacus",

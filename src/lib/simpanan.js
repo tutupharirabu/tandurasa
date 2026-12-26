@@ -1,13 +1,15 @@
 /* Bentuk data yang disimpan di peramban dan pemeriksaannya. Tidak menyentuh DOM, jadi bisa diuji di Node. */
 import { PRESET, makeGenome } from './bunga/data.js';
 import { PAT_NAME } from './bunga/genes.js';
-import { JENIS } from './bunga/spesies.js';
+import { JENIS, kelangkaan } from './bunga/spesies.js';
 import { W, H, PAPERS, TISSUES, clamp } from './bunga/bouquet.js';
 
 export const KEY = 'tandurasa.v1', KEY_LAMA = 'sekebun.v1', MAX = 24;
-export const ORIGIN = { preset: 'preset', foto: 'dari foto', silang: 'persilangan' };
+const ASAL = ['preset', 'foto', 'silang'];
 export const emptyB = () => ({ items: [], paper: 0, tissue: 0, card: { to: '', from: '', msg: '' } });
 export const species = slug => JENIS.get(slug);
+/** Label di bawah nama bunga. Bunga dari foto tidak diketahui jenisnya, dan silangan lama memang rekaan. */
+export const tingkat = f => { const s = species(f.slug); return s ? kelangkaan(s) : f.origin === 'silang' ? 'Rekaan' : 'Belum dikenali'; };
 export const uid = () => 'f' + Date.now().toString(36) + (Math.random() * 1e4 | 0).toString(36);
 export const presetFlower = slug => ({ origin: 'preset', name: species(slug).common_name, slug, g: PRESET[slug] });
 
@@ -35,7 +37,7 @@ export function cleanState(d) {
   let lost = 0; const seen = new Set(), out = { flowers: [], bouquet: emptyB(), nama: str(d.nama, 24).trim(), sinkron: cleanSinkron(d.sinkron) }, b = d.bouquet && typeof d.bouquet === 'object' ? d.bouquet : {}, card = b.card && typeof b.card === 'object' ? b.card : {};
   d.flowers.forEach(f => {
     const g = f && cleanGenome(f.g); if (!g) { lost++; return; }
-    const n = { id: /^[\w-]{1,40}$/.test(f.id) && !seen.has(f.id) ? f.id : uid() + seen.size, origin: ORIGIN[f.origin] ? f.origin : 'preset', name: str(f.name, 48).trim() || 'Tanpa nama', slug: species(f.slug) ? f.slug : null, g };
+    const n = { id: /^[\w-]{1,40}$/.test(f.id) && !seen.has(f.id) ? f.id : uid() + seen.size, origin: ASAL.includes(f.origin) ? f.origin : 'preset', name: str(f.name, 48).trim() || 'Tanpa nama', slug: species(f.slug) ? f.slug : null, g };
     if (Array.isArray(f.parents)) n.parents = f.parents.slice(0, 2).map(q => str(q, 48));
     if (/^data:image\//.test(f.thumb)) n.thumb = f.thumb;
     if (f.sample === true) n.sample = true;
@@ -43,7 +45,7 @@ export function cleanState(d) {
   });
   (Array.isArray(b.items) ? b.items : []).slice(0, MAX).forEach(i => {
     const g = i && cleanGenome(i.g); if (!g) { lost++; return; }
-    out.bouquet.items.push(clamp({ fid: str(i.fid, 40), name: str(i.name, 48).trim() || 'Tanpa nama', o: ORIGIN[i.o] ? i.o : 'preset', g, x: num(i.x, 0, W, 500), y: num(i.y, 0, H, 400), s: num(i.s, .6, 1.7, 1), r: num(i.r, -1e3, 1e3, 0) }));
+    out.bouquet.items.push(clamp({ fid: str(i.fid, 40), name: str(i.name, 48).trim() || 'Tanpa nama', o: ASAL.includes(i.o) ? i.o : 'preset', g, x: num(i.x, 0, W, 500), y: num(i.y, 0, H, 400), s: num(i.s, .6, 1.7, 1), r: num(i.r, -1e3, 1e3, 0) }));
   });
   if (PAPERS[b.paper]) out.bouquet.paper = +b.paper;
   if (TISSUES[b.tissue]) out.bouquet.tissue = +b.tissue;

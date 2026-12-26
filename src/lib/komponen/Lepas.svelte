@@ -1,7 +1,7 @@
 <script>
   import { onDestroy } from 'svelte';
   import { sprite } from '../bunga/flower3d.js';
-  import { ORIGIN } from '../simpanan.js';
+  import Lencana from './Lencana.svelte';
   import Sprite from './Sprite.svelte';
 
   // Ketuk untuk menambah, atau seret (tetikus dan pena) ke atas buket.
@@ -19,4 +19,4 @@
   function lepas(e) { s = null; if (!ghost) return; ghost.remove(); ghost = null; skip = true; setTimeout(() => { skip = false; }, 50); if (e.type === 'pointerup') onjatuh(e); }
 </script>
 
-<button type="button" class="lepas" style:--rot="{((i * 37) % 17) - 8}deg" aria-label="Tambah {f.name} ke buket" aria-disabled={penuh} onclick={klik} onpointerdown={tekan} onpointermove={geser} onpointerup={lepas} onpointercancel={lepas} ondragstart={e => e.preventDefault()}><Sprite g={f.g} mode="plant" w={260} h={390} /><span>{f.name}</span><small>{ORIGIN[f.origin]}</small></button>
+<button type="button" class="lepas" style:--rot="{((i * 37) % 17) - 8}deg" aria-label="Tambah {f.name} ke buket" aria-disabled={penuh} onclick={klik} onpointerdown={tekan} onpointermove={geser} onpointerup={lepas} onpointercancel={lepas} ondragstart={e => e.preventDefault()}><Sprite g={f.g} mode="plant" w={260} h={390} /><span>{f.name}</span><Lencana {f} /></button>
