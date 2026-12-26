@@ -94,7 +94,7 @@ Menutup dialog?
 └── Tidak
     ├── Alat di dalam layar buket? → .kecil
     ├── Saringan yang bisa aktif? → .chip dengan aria-pressed
-    ├── Mengosongkan kebun? → .layang, ikon melayang di kanan bawah dengan aria-label dan title
+    ├── Mengosongkan kebun? → .layang, ikon melayang `--krem` di kanan bawah (terbaca di atas tanah) dengan aria-label dan title
     ├── Tindakan sampingan atau yang mengurangi isi? → .link
     ├── Tindakan utama layar?
     │   ├── Latar terang → .btn
