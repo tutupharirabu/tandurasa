@@ -4,19 +4,28 @@ import { calm } from './media.js';
 import { beri } from './toast.svelte.js';
 
 /* ---------- gambar diam, dicicil supaya tidak menahan bingkai ---------- */
-const queue = []; let draining = false;
+// `depan` berisi yang sedang terlihat. Selama ditahan (halaman sedang berganti), hanya itu yang digambar, sedikit demi sedikit.
+let queue = [], depan = [], draining = false, ditahan = 0;
+export const tahan = ms => { ditahan = performance.now() + ms; };
+const mata = new IntersectionObserver(e => { const c = new Set(e.filter(x => x.isIntersecting).map(x => x.target)); if (!c.size) return; depan.push(...queue.filter(q => c.has(q[0]))); queue = queue.filter(q => !c.has(q[0])); });
 function drain() {
-  const t = performance.now();
+  const t = performance.now(), sibuk = t < ditahan;
   try {
-    while (queue.length && performance.now() - t < 14) {
-      const [c, g, mode] = queue.shift(); if (!c.isConnected) continue;
+    do {
+      const q = depan.shift() ?? (sibuk ? null : queue.shift()); if (!q) break;
+      const [c, g, mode] = q; mata.unobserve(c); if (!c.isConnected) continue;
       const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.drawImage(sprite(g, mode, c.width, c.height), 0, 0);
-    }
-  } catch (e) { queue.length = 0; draining = false; throw e; }
-  requestAnimationFrame(() => { if (queue.length) drain(); else draining = false; });
+    } while (performance.now() - t < (sibuk ? 5 : 14));
+  } catch (e) { queue = []; depan = []; draining = false; throw e; }
+  requestAnimationFrame(() => { if (queue.length || depan.length) drain(); else draining = false; });
 }
 // Gambar pertama dikerjakan langsung, jadi "no-webgl2" sampai ke <svelte:boundary>.
-export const lukis = (g, mode) => c => { queue.push([c, g, mode]); if (!draining) { draining = true; drain(); } };
+export const lukis = (g, mode) => c => { (draining ? queue : depan).push([c, g, mode]); mata.observe(c); if (!draining) { draining = true; drain(); } };
+/** Selesai saat semua bunga yang terlihat sudah tergambar. */
+export async function tergambar() {
+  const bingkai = () => new Promise(r => requestAnimationFrame(r)), batas = performance.now() + 3000;
+  await bingkai(); await bingkai(); while (depan.length && performance.now() < batas) await bingkai(); await bingkai();
+}
 
 export function tumbuhkan(c, g) {
   const t0 = performance.now(); let raf;

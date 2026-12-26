@@ -182,7 +182,7 @@ Gaya gambarnya:
 | 280ms | Dialog masuk |
 | 300ms | Toast |
 | 450ms | Warna latar saat pindah layar |
-| 850ms | Menyelam dari halaman depan ke taman |
+| 520ms naik, 460ms turun | Tirai dari halaman depan (`Tirai.svelte`): sepetak kebun menutup layar, bunga ungu tumbuh 760ms, dan tirainya baru turun setelah bunga yang terlihat selesai digambar |
 | 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
 | 1700ms | Bunga tumbuh setelah ditanam |
 | 5s | Ayunan bunga di tanah |

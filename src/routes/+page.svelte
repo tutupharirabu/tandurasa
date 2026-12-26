@@ -20,24 +20,25 @@
 </script>
 
 <script>
-  import { onDestroy } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { onMount } from 'svelte';
+  import { preloadCode } from '$app/navigation';
   import { kebun } from '#lib/kebun.svelte.js';
   import Akun from '#lib/komponen/Akun.svelte';
   import Gagal from '#lib/komponen/Gagal.svelte';
+  import { lewatTirai } from '#lib/komponen/Tirai.svelte';
 
-  let menyelam = $state(false), kode = $state(false), nama = $state(kebun.nama), dive;
+  let kode = $state(false), nama = $state(kebun.nama);
   function masuk(e) {
     e.preventDefault(); const n = nama.trim(); if (n !== kebun.nama) { kebun.nama = n; kebun.simpan(); }
-    if (calm.matches || !field) { goto('/taman'); return; }
-    field.diveTo = 1; menyelam = true; clearTimeout(dive); dive = setTimeout(() => goto('/taman'), 850);
+    field?.stop(); // GPU-nya dipakai tirai
+    lewatTirai('/taman', 'Menyiapkan taman…');
   }
-  onDestroy(() => clearTimeout(dive));
+  onMount(() => { preloadCode('/taman'); });
 </script>
 
 <svelte:head><title>Tandurasa</title></svelte:head>
 
-<section class={['depan', { anim: !calm.matches, menyelam }]} aria-labelledby="judul" {@attach hamparan}>
+<section class={['depan', { anim: !calm.matches }]} aria-labelledby="judul" {@attach hamparan}>
   <div class="hero">
     <h1 id="judul"><span>Tanam satu,</span> <span>mekar bersama.</span></h1>
     <p>{kebun.nama ? `Halo lagi, ${kebun.nama}. Kebunmu masih ada di sini.` : 'Foto bunga yang kamu temui, tanam di kebunmu, rangkai jadi buket.'}</p>
@@ -49,4 +50,4 @@
   </div>
 </section>
 <Gagal />
-{#if kode}<Akun masuk onmasuk={() => goto('/kebun')} onclose={() => { kode = false; }} />{/if}
+{#if kode}<Akun masuk onmasuk={() => lewatTirai('/kebun', 'Menyiapkan kebunmu…')} onclose={() => { kode = false; }} />{/if}

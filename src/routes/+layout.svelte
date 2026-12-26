@@ -8,6 +8,7 @@
   import { kebun } from '#lib/kebun.svelte.js';
   import { luncur } from '#lib/luncur.js';
   import { beri } from '#lib/toast.svelte.js';
+  import Tirai from '#lib/komponen/Tirai.svelte';
   import Toast from '#lib/komponen/Toast.svelte';
 
   let { children } = $props();
@@ -34,4 +35,5 @@
   </nav>
 </header>
 {@render children()}
+<Tirai />
 <Toast />

@@ -58,7 +58,14 @@ body[data-view=depan] .nav{display:none}
 .hero p{max-width:34rem;font-weight:500;font-size:1.0625rem;margin-top:-.2rem}
 .anim .hero>*{animation:naik .5s var(--out) both}.anim .hero p{animation-delay:.12s}.anim .hero :is(.sapa,.punya){animation-delay:.24s}
 @keyframes naik{from{opacity:0;transform:translateY(14px)}}
-.menyelam .hero{opacity:0;transition:opacity .35s}
+
+/* tirai: sepetak kebun yang menutup layar selagi halaman berikutnya disiapkan (geraknya di Tirai.svelte) */
+.tirai{--tanah:38%;position:fixed;inset:0;z-index:30;background:var(--mentega);visibility:hidden;color:var(--krem)}.tirai.aktif{visibility:visible}
+.tirai::before{content:"";position:absolute;inset:-25px 0 auto;height:26px;background:var(--mentega);-webkit-mask:var(--rough) 0 0/900px 26px repeat-x;mask:var(--rough) 0 0/900px 26px repeat-x}
+.tirai::after{content:"";position:absolute;inset:auto 0 0;height:var(--tanah);background:var(--crayon),#4B2318;-webkit-mask:var(--rough) 0 0/900px 26px repeat-x,linear-gradient(#000,#000) 0 25px/100% 100% no-repeat;mask:var(--rough) 0 0/900px 26px repeat-x,linear-gradient(#000,#000) 0 25px/100% 100% no-repeat}
+.tunas{position:absolute;left:50%;bottom:calc(var(--tanah) - 34px);width:min(46vw,34vh,300px);aspect-ratio:2/3;translate:-50%;overflow:hidden}.tunas img{display:block;width:100%;height:100%}
+.aktif .tunas img{animation:tumbuh .76s var(--out) .34s backwards}@keyframes tumbuh{from{transform:translateY(102%)}}
+.tirai p{position:absolute;z-index:1;inset:auto 0 calc(var(--tanah) - 7rem);text-align:center;font:400 1.35rem/1.2 var(--serif)}
 
 /* kerangka halaman */
 main,main:focus-visible{flex:1;outline:0}
