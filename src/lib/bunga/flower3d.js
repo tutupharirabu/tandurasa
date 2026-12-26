@@ -375,7 +375,8 @@ function render(target, g, o) {
     view = M.look([0, cy + d * .06, d], [0, cy, 0]); vp = M.mul(M.persp(f, as, d * .3, d * 3), view);
   } else {
     nod = nod === undefined ? (g.nod || .95) : nod; const top = g.stem + Math.max(R * Math.sin(nod) + Math.max(0, B.mid) * Math.cos(nod), B.hi * Math.cos(nod) + R * .4 * Math.sin(nod)) * 1.04, bot = o.mode === 'live' ? g.stem * .22 : -.02, H = top - bot, f = .34;
-    const d = Math.max(H / 2, R * 1.08 / as) * (o.mode === 'live' ? 1.24 : 1.03) / Math.tan(f / 2), cy = bot + H / 2, yaw = o.yaw || 0, pit = o.pitch === undefined ? .12 : o.pitch;
+    // Bunga berdiri ditambatkan di pangkal batang: bunga lebar dikecilkan agar muat, dan tidak boleh ikut terangkat dari tanah.
+    const half = Math.max(H / 2, R * 1.08 / as), d = half * (o.mode === 'live' ? 1.24 : 1.03) / Math.tan(f / 2), cy = bot + (o.mode === 'live' ? H / 2 : half), yaw = o.yaw || 0, pit = o.pitch === undefined ? .12 : o.pitch;
     view = M.look([Math.sin(yaw) * Math.cos(pit) * d, cy + Math.sin(pit) * d, Math.cos(yaw) * Math.cos(pit) * d], [0, cy, 0]); vp = M.mul(M.persp(f, as, d * .2, d * 3), view);
   }
   p.begin(w * ss, h * ss);
