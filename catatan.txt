@@ -1,13 +1,13 @@
 Tandurasa: prototipe kebun bunga bersama
-Versi 2, 26 Des 2026: perbaikan setelah kritik.
+Versi 3, 26 Des 2026: dipindah ke SvelteKit. Fitur dan tampilan sama dengan versi 2.
 Status: hanya berjalan di komputer ini, belum dipublikasikan.
 
 CARA MEMBUKA
-Klik dua kali index.html. Versi 2 diuji lewat alamat lokal di peramban OpenBot (Chromium).
-Belum diuji: klik dua kali, Safari, Firefox, dan HP sungguhan.
-Atau jalankan di folder ini:  python3 -m http.server 8765 --bind 127.0.0.1
+Di folder ini: npm install, lalu npm run dev
 lalu buka http://127.0.0.1:8765/
-Kebun disimpan per alamat, jadi dua cara di atas punya kebun yang terpisah.
+Kebun disimpan per alamat. Alamat ini sama dengan versi 2, jadi kebun lama tetap terbaca.
+Klik dua kali index.html tidak berlaku lagi, dan kebun yang dibuat dengan cara itu tidak ikut pindah.
+Versi 3 diuji di Chromium. Belum diuji: Safari, Firefox, HP dan kamera sungguhan, dan pembaca layar.
 
 SUNGGUHAN
 - Model bunga 3D dibuat kode dari parameter dan bisa diputar.

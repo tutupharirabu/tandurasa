@@ -1,0 +1,49 @@
+<script module>
+  // Saringan bertahan selama halaman terbuka.
+  const filt = $state({ o: 'semua', q: '' });
+</script>
+
+<script>
+  import { USERS, SHARED } from '#lib/bunga/data.js';
+  import { kebun } from '#lib/kebun.svelte.js';
+  import { species } from '#lib/simpanan.js';
+  import BungaTombol from '#lib/komponen/BungaTombol.svelte';
+  import Detail from '#lib/komponen/Detail.svelte';
+
+  const SARING = [['semua', 'Semua'], ['preset', 'Preset'], ['foto', 'Dari foto'], ['silang', 'Persilangan']];
+  const SOIL = ['#4B2318', '#3B2A4E', '#5A2E12', '#23453B', '#4A1B2C'], BAND = ['#CDBDF0', '#F6CF57', '#A9D3EE', '#F3A98C', '#8FD0BE'];
+  let cari = $state(), buka = $state.raw(null);
+
+  const q = $derived(filt.q.trim().toLowerCase());
+  const cocok = f => (filt.o === 'semua' || f.origin === filt.o) && (!q || (f.name + ' ' + (species(f.slug)?.scientific_name ?? '')).toLowerCase().includes(q));
+  const petak = $derived([
+    { id: 'aku', name: 'Petakmu', note: 'Semua yang kamu tanam di Kebunku.', fl: kebun.flowers },
+    ...USERS.map(u => ({ id: u.id, name: 'Petak ' + u.name, note: u.note[0].toUpperCase() + u.note.slice(1) + '.', fake: true, fl: SHARED.filter(f => f.user === u.id) }))
+  ].map((p, i) => ({ ...p, b: BAND[i], s: SOIL[i], fl: p.fl.filter(cocok) })).filter(p => p.fl.length));
+</script>
+
+<svelte:head><title>Taman bersama | Tandurasa</title></svelte:head>
+
+<div class="kepala">
+  <div><h1>Taman bersama</h1><p>Buka satu bunga untuk melihatnya dari segala sisi.</p></div>
+  <div class="saring" role="group" aria-label="Saring bunga">
+    {#each SARING as [k, l] (k)}<button type="button" class="chip" aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}>{l}</button>{/each}
+    <input class="cari" type="search" aria-label="Cari nama bunga" placeholder="Cari nama bunga" bind:value={filt.q} bind:this={cari}>
+  </div>
+</div>
+<div>
+  {#each petak as p, i (p.id)}
+    <section class="petak" style:--b={p.b} style:--s={p.s} aria-label={p.name}>
+      <header><h2>{p.name}</h2><p>{p.note}</p>{#if p.fake}<p class="catat">Pengguna contoh</p>{/if}</header>
+      <div class="baris">{#each p.fl as f, k (f.id)}<BungaTombol {f} i={k + i} onclick={() => { buka = f; }} />{/each}</div>
+    </section>
+  {:else}
+    <div class="kosong">
+      <h2>Tidak ada bunga yang cocok</h2>
+      <p>{q ? `Tidak ada nama yang mengandung "${filt.q.trim()}" di saringan ini.` : 'Belum ada bunga jenis ini.'}</p>
+      <div class="aksi"><button type="button" class="btn" onclick={() => { filt.o = 'semua'; filt.q = ''; cari.focus(); }}>Tampilkan semua bunga</button></div>
+    </div>
+  {/each}
+</div>
+
+{#if buka}<Detail f={buka} onclose={() => { buka = null; }} />{/if}

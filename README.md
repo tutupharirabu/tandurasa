@@ -4,26 +4,31 @@ Prototipe taman bunga bersama. Foto bunga yang kamu temui, tanam di kebunmu, sil
 
 ## Menjalankan
 
-Klik dua kali `index.html`, atau dari folder ini:
+Butuh Node 22.17 atau lebih baru.
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1
+npm install
+npm run dev
 ```
 
-lalu buka <http://127.0.0.1:8765/>. Tidak ada yang perlu dipasang atau di-build. Kalau halaman depan tampil tanpa bunga, muat ulang: server kecil ini kadang memutus satu file.
+lalu buka <http://127.0.0.1:8765/>. Kebun tersimpan per alamat, jadi pakai alamat ini supaya kebun dari versi sebelumnya tetap ada.
+
+Untuk versi jadi: `npm run build`, lalu `npm run preview`. Hasilnya file statis di `build/`.
+
+Pemeriksaan: `npm run check` dan `npm test`.
 
 ## Isi folder
 
-| File | Isi |
+| Tempat | Isi |
 | --- | --- |
-| `index.html`, `style.css` | Kerangka halaman dan gaya |
-| `app.js` | Semua layar, alur, dan penyimpanan di peramban |
-| `flower3d.js` | Model bunga 3D |
-| `genes.js` | Warna dari foto dan aturan persilangan |
-| `bouquet.js` | Buket, kartu, dan gambar PNG |
-| `field.js` | Hamparan bunga di halaman depan |
-| `data.js` | 12 tanaman contoh dan pengguna fiktif |
-| `foto-contoh.js` | Foto contoh (CC0) |
+| `src/routes/` | Enam layar dan kerangka halaman |
+| `src/lib/komponen/` | Dialog, bunga, dan pemberitahuan |
+| `src/lib/kebun.svelte.js` | Kebun, buket, persilangan, dan penyimpanan di peramban |
+| `src/lib/simpanan.js` | Bentuk data tersimpan dan pemeriksaannya |
+| `src/lib/bunga/` | Model 3D, warna dan persilangan, buket, hamparan depan, data contoh |
+| `src/lib/style.css` | Token dan gaya |
+| `design/themes/tandurasa/` | Design system |
+| `AGENTS.md`, `.agents/` | Panduan untuk agent yang mengerjakan proyek ini |
 | `catatan.txt` | Mana yang sungguhan, mana yang simulasi, dan sumbernya |
 
 ## Masih simulasi
@@ -36,4 +41,4 @@ Foto tidak diunggah. Kebun dan buket tersimpan di peramban masing-masing.
 
 ## Belum diuji
 
-Safari, Firefox, HP dan kamera sungguhan, pembaca layar, dan membuka lewat klik dua kali.
+Safari, Firefox, HP dan kamera sungguhan, dan pembaca layar.

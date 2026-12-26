@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cleanState, presetFlower, emptyB, MAX } from './simpanan.js';
+
+const mawar = { id: 'f1', ...presetFlower('rosa-chinensis') };
+const tangkai = { fid: 'f1', name: 'Mawar cina', o: 'preset', g: mawar.g, x: 500, y: 400, s: 1, r: 0 };
+const pulih = d => cleanState(JSON.parse(JSON.stringify(d)));
+
+test('simpanan v1 yang sehat tidak berubah', () => {
+  const lama = {
+    flowers: [mawar, { ...mawar, id: 'f2', origin: 'foto', slug: null, name: 'Pagar', thumb: 'data:image/jpeg;base64,AA', sample: true }, { ...mawar, id: 'f3', origin: 'silang', slug: null, name: 'Mawip', parents: ['Mawar cina', 'Tulip'] }],
+    bouquet: { items: [tangkai], paper: 2, tissue: 4, card: { to: 'Ibu', from: 'Aku', msg: 'Halo' } }
+  };
+  assert.deepEqual(pulih(lama), [lama, 0]);
+});
+
+test('bunga rusak dilewati dan dihitung, sisanya aman', () => {
+  const [s, lost] = pulih({ flowers: [null, mawar, { id: 'x', g: { c: ['merah'] } }], bouquet: { items: [{ g: null }, tangkai] } });
+  assert.equal(lost, 3);
+  assert.deepEqual(s.flowers, [mawar]);
+  assert.equal(s.bouquet.items.length, 1);
+});
+
+test('id kembar dipisah supaya daftar berkunci id tidak bentrok', () => {
+  const [s] = pulih({ flowers: [mawar, mawar] });
+  assert.equal(new Set(s.flowers.map(f => f.id)).size, 2);
+});
+
+test('buket hilang, kepenuhan, atau di luar batas diperbaiki', () => {
+  assert.deepEqual(pulih({ flowers: [] })[0].bouquet, emptyB());
+  const [s] = pulih({ flowers: [], bouquet: { items: Array(MAX + 5).fill({ ...tangkai, x: 1e9, s: 99 }), paper: 77 } });
+  assert.equal(s.bouquet.items.length, MAX);
+  assert.ok(s.bouquet.items[0].x <= 825 && s.bouquet.items[0].s === 1.7);
+  assert.equal(s.bouquet.paper, 0);
+});
