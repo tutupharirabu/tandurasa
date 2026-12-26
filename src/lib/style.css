@@ -190,7 +190,7 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .waris th,.waris td{padding:.9rem .5rem;border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent);vertical-align:top}.waris th{font-weight:600}.waris thead th{font-size:.875rem;font-weight:500;opacity:.85}
 .pilih{padding:1.4rem clamp(1rem,3vw,2.5rem) 1rem}
 .rak{display:flex;gap:.6rem;overflow-x:auto;padding:4px;margin:0 -4px;list-style:none}
-.rak button{flex:none;width:116px;border:0;border-radius:var(--r);background:color-mix(in srgb,currentColor 11%,transparent);color:inherit;padding:.5rem .4rem .6rem;display:grid;justify-items:center;gap:.25rem;line-height:1.2;font-size:.9375rem}
+.rak button{flex:none;width:116px;border:0;border-radius:var(--r);background:color-mix(in srgb,currentColor 11%,transparent);color:inherit;padding:.5rem .4rem .6rem;display:grid;grid-template-rows:auto 1fr auto;place-items:center;gap:.4rem;line-height:1.2;font-size:.9375rem}
 .rak button:hover{background:color-mix(in srgb,currentColor 20%,transparent)}.rak button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--mentega)}.rak canvas{width:84px;height:84px}
 .namai{display:flex;flex-wrap:wrap;gap:.8rem 1.1rem;justify-content:center;width:100%;max-width:32rem}.namai .catat{margin-bottom:1.2rem}.namai .teks{flex:1 1 12rem}.namai :is(.salah,.catat){width:100%}.namai .salah{color:var(--mentega)}
 
