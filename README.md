@@ -2,7 +2,7 @@
 
 Prototipe taman bunga bersama. Foto bunga yang kamu temui, tanam di kebunmu, silangkan dua bunga, lalu rangkai jadi buket. Kebun tersimpan di peramban, dan bisa dibuat permanen dengan kode kebun.
 
-Situs: <https://tandurasa.tutupharirabu.workers.dev>
+Situs: <https://tandurasa.irfanzharauri.com>
 
 ## Menjalankan
 

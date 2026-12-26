@@ -51,7 +51,7 @@ Uji di profil browser terpisah, supaya kebun asli pengguna tidak ikut berubah.
 
 ## Deploy
 
-- Produksi: https://tandurasa.tutupharirabu.workers.dev, Worker dan database D1 `tandurasa`.
+- Produksi: https://tandurasa.irfanzharauri.com, Worker dan database D1 `tandurasa`.
 - Push ke GitHub **tidak** men-deploy. Deploy dilakukan manual, dan hanya saat diminta:
 
 ```sh

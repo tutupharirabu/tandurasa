@@ -1,6 +1,6 @@
 Tandurasa: prototipe kebun bunga bersama
 Versi 3, 26 Des 2026: dipindah ke SvelteKit. Fitur dan tampilan sama dengan versi 2.
-Status: tayang sejak 26 Des 2026 di https://tandurasa.tutupharirabu.workers.dev
+Status: tayang sejak 26 Des 2026 di https://tandurasa.irfanzharauri.com
 
 CARA MEMBUKA
 Di folder ini: npm install, lalu npm run dev
