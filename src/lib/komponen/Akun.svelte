@@ -53,7 +53,7 @@
       {:else}
         <h2 id="a-title">Simpan kebun permanen</h2>
         <p>Sekarang kebunmu hanya ada di peramban ini. Dengan kode kebun, kamu bisa membukanya lagi di perangkat lain, tanpa email dan tanpa kata sandi. Setelah itu, kebunmu juga bisa kamu tampilkan di Taman bersama.</p>
-        <p class="catat">Yang dikirim ke server: nama panggilan, bunga, dan buket beserta tulisan kartunya. Fotomu tidak dikirim, dan alamat IP-mu tidak disimpan.</p>
+        <p class="catat">Yang dikirim ke server: nama panggilan, bunga, dan buket beserta tulisan kartunya. Fotomu tidak dikirim. Selengkapnya di <a href="/privasi" target="_blank">kebijakan privasi</a>.</p>
         <div class="aksi"><button type="button" class="btn" disabled={sibuk} onclick={() => kerjakan(() => akun.buat())}>{sibuk ? 'Menyimpan…' : 'Buat kode kebun'}</button><button type="button" class="link" onclick={() => gantiKe(true)}>Sudah punya kode</button></div>
       {/if}
       <p class="salah" id="a-salah" role="alert">{salah}</p>

@@ -143,6 +143,7 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | Silangkan, baru satu bunga | Bunga di pot kiri melongok ke pot kanan yang kosong, menunggu pasangan | `--marun` |
 | Taman, pencarian tanpa hasil | Kaca pembesar memeriksa tiga lubang; tunas muncul di belakangnya, tepat saat ia tidak melihat | `--langit` |
 | Area taruh foto | Kamera menarik fotonya, memotret, lalu bunga berdiri dari hasil cetaknya | `--taruh` |
+| Kebijakan privasi, di kanan teks mulai lebar 1000px | Bunga ungu menengok sekitar lalu bersembunyi di peti benih; tutupnya jatuh dan gemboknya terkunci, lalu terbuka lagi | `--langit` |
 | Halaman gagal dibuka, atau tanpa WebGL2 | Bunga layu mencoba mengangkat kepala, lalu terkulai lagi. Sengaja kecil dan tenang | semua, jadi bayangannya `--tinta` tembus |
 
 <!-- 2026-12-26: "oke udah cocok, lanjut untuk halaman lainnya yang tadi butuh untuk ada animasi nya ketika kosong atau error ya" -->
@@ -181,6 +182,7 @@ Gaya gambarnya:
 | 250ms | Bunga terangkat saat hover |
 | 280ms | Dialog masuk |
 | 300ms | Toast |
+| 240ms pergi, 500ms datang | Sapaan di halaman depan, tiap 6 detik. Berhenti selagi formulirnya disorot atau dipakai |
 | 320ms | Bunga di buket meluncur ke tempat barunya setelah ditambah, dibuang, atau diacak. Tidak berlaku saat diseret |
 | 450ms | Warna latar saat pindah layar |
 | 520ms naik, 460ms turun | Tirai antara halaman depan dan layar dalam, dua arah, termasuk tombol Back dan Forward (`Tirai.svelte`, dipicu navigasinya sendiri): sepetak kebun menutup layar, bunga ungu tumbuh 760ms, dan tirainya baru turun setelah bunga yang terlihat selesai digambar. Antar layar dalam tetap langsung |

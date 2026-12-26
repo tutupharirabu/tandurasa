@@ -5,12 +5,13 @@ import kaca from './kaca.js';
 import kamera from './kamera.js';
 import layu from './layu.js';
 import lubang, { terlihat } from './lubang.js';
+import peti from './peti.js';
 import * as pot from './pot.js';
 import { SKALA, layar, potong } from './iso.js';
 
 const angka = d => (d.match(/-?[\d.]+/g) || []).map(Number);
 
-for (const [nama, a] of Object.entries({ buket, lubang, kaca, kamera, layu, 'pot kosong': pot.kosong, 'pot satu': pot.satu })) {
+for (const [nama, a] of Object.entries({ buket, lubang, kaca, kamera, layu, peti, 'pot kosong': pot.kosong, 'pot satu': pot.satu })) {
   test(`${nama}: putaran tersambung, istirahat diam, daftar bentuknya tetap, dan tidak terpotong`, () => {
     const [mulai, selesai] = a.gerak, awal = a.bingkai(0);
     for (const t of [mulai - .01, selesai, selesai + .5, a.lama - 1 / 60, a.lama, -.01]) assert.deepEqual(a.bingkai(t), awal, `bingkai ${t} harus sama dengan bingkai istirahat`);

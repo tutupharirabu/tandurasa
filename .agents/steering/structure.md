@@ -11,6 +11,7 @@ inclusion: always
 | Layar baru | `src/routes/(layar)/<nama>/+page.svelte`. Grup `(layar)` memberi `<main>`, pita gagal simpan, dan penanganan error |
 | Halaman depan | `src/routes/+page.svelte`, di luar grup karena memenuhi layar |
 | Navigasi dan toast | `src/routes/+layout.svelte` |
+| Kebijakan privasi | `src/routes/(layar)/privasi/+page.svelte`, ditautkan dari halaman depan dan dialog kode kebun |
 | Komponen yang dipakai lebih dari satu layar, atau berdiri sendiri | `src/lib/komponen/` |
 | State kebun, buket, dan persilangan | `src/lib/kebun.svelte.js` |
 | Masuk, keluar, dan sinkronisasi | `src/lib/akun.svelte.js` |
@@ -61,7 +62,7 @@ inclusion: always
 |---|---|
 | `ilustrasi/iso.js` | Proyeksi, tepi digores, goresan krayon, potongan (bidang tanah atau batas lain seperti bibir lubang), dan easing |
 | `ilustrasi/tangkai.js` | Batang, daun, dan kepala bunga yang dipakai adegan |
-| `ilustrasi/buket.js`, `lubang.js`, `kaca.js`, `kamera.js`, `layu.js` | Satu adegan per berkas |
+| `ilustrasi/buket.js`, `lubang.js`, `kaca.js`, `kamera.js`, `layu.js`, `peti.js` | Satu adegan per berkas |
 | `ilustrasi/pot.js` | Dua adegan, `kosong` dan `satu`, dengan `kotak` yang sama |
 
 Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak: [mulai, selesai], bingkai(t) }`, lalu `<Ilustrasi adegan={...} />`.
