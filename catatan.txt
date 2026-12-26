@@ -1,0 +1,30 @@
+Tandurasa: prototipe kebun bunga bersama
+Versi 2, 26 Des 2026: perbaikan setelah kritik.
+Status: hanya berjalan di komputer ini, belum dipublikasikan.
+
+CARA MEMBUKA
+Klik dua kali index.html. Versi 2 diuji lewat alamat lokal di peramban OpenBot (Chromium).
+Belum diuji: klik dua kali, Safari, Firefox, dan HP sungguhan.
+Atau jalankan di folder ini:  python3 -m http.server 8765 --bind 127.0.0.1
+lalu buka http://127.0.0.1:8765/
+Kebun disimpan per alamat, jadi dua cara di atas punya kebun yang terpisah.
+
+SUNGGUHAN
+- Model bunga 3D dibuat kode dari parameter dan bisa diputar.
+- Warna kelopak dan bagian tengah dihitung dari foto, di perangkat. Foto tidak diunggah.
+- Persilangan: warna, bentuk, jumlah kelopak, pola, dan bagian tengah diwarisi dari induk.
+- Buket: tambah, geser, ubah ukuran, putar, buang, ganti kertas dan tisu, kartu, simpan PNG.
+- Kebun dan buket tetap ada setelah halaman dimuat ulang (localStorage).
+
+SIMULASI
+- Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Tidak ada akun atau server.
+- Jenis bunga tidak dikenali dari foto. Pengguna memilih bentuk yang paling mirip.
+- Foto tidak diubah menjadi model 3D. Hanya warnanya yang dipakai.
+- Data tanaman adalah 12 contoh lokal di data.js, dengan nama kolom mirip Trefle.
+- Persilangan adalah aturan permainan, bukan genetika tanaman sungguhan.
+
+SUMBER
+- Nama ilmiah dan suku: dicek di GBIF. Fakta singkat: Wikipedia bahasa Inggris.
+- Foto contoh: kembang sepatu kuning oleh gnuckx, CC0, flickr.com/photos/34409164@N06/3667615484
+- Huruf: Young Serif dan Schibsted Grotesk, SIL Open Font License.
+- Semua gambar bunga, tanah, dan kertas dibuat oleh kode di folder ini.
