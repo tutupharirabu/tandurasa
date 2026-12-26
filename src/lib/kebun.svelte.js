@@ -40,7 +40,7 @@ class Kebun {
   tanam(f) {
     const n = { id: uid(), ...f }; this.flowers = [...this.flowers, n]; this.tunas = n.id; const ok = this.simpan();
     // Tanpa gulir otomatis: halaman kebun sendiri yang menggulir ke bunga barunya.
-    if (page.url.pathname !== '/kebun') goto('/kebun', { noScroll: true });
+    if (page.url.pathname !== '/kebun') goto('/kebun', { reset: false });
     beri(n.name + (ok ? ' ditanam di kebunmu.' : ' ditanam, tapi belum tersimpan.'));
   }
   cabut(id) {
