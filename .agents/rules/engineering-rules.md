@@ -56,7 +56,7 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 - Perilaku yang diminta jalan di browser, bukan hanya lolos build.
 - Verifikasi sesuai `tech.md` §Verifikasi sudah dijalankan setelah edit terakhir.
 - Tidak ada file sementara atau server uji yang masih hidup.
-- Dokumen yang terdampak ikut diperbarui: token atau komponen → `DESIGN.md` dan `tokens.json`; kontrak modul → `structure.md`; perintah → `tech.md`; yang dilihat pengguna → `README.md`; simulasi → `catatan.txt`.
+- Dokumen yang terdampak ikut diperbarui: token atau komponen → `DESIGN.md` dan `tokens.json`; kontrak modul → `structure.md`; perintah → `tech.md`; yang dilihat pengguna → `README.md` dan `README.en.md`; simulasi → `catatan.txt`.
 
 ## Laporan akhir
 

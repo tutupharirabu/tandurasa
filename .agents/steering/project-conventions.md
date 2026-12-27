@@ -25,7 +25,7 @@ Tautan versi lama (`#/kebun`) dialihkan di `src/hooks.client.js`.
 
 Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menjadi sungguhan, perbarui file itu. Layar tidak memberi label simulasi atau contoh, tetapi juga tidak menyebut yang masih simulasi sebagai sungguhan.
 
-`README.md` adalah halaman perkenalan untuk calon pengguna, bukan panduan pengembangan. Info teknis ditulis di `.agents/steering/`. Yang masih simulasi tidak boleh dijanjikan di sana.
+`README.md` (Indonesia) dan `README.en.md` (Inggris) adalah halaman perkenalan untuk calon pengguna, bukan panduan pengembangan. Isinya sama, jadi keduanya diubah bersamaan. Info teknis ditulis di `.agents/steering/`. Yang masih simulasi tidak boleh dijanjikan di sana.
 <!-- 2026-12-26: "informasi ini seperti informasi marketing aja dong bukan readme untuk pengembangan" -->
 
 ## Penyimpanan
@@ -64,7 +64,7 @@ Identifier domain berbahasa Indonesia (`tanam`, `cabut`, `silangkan`). Ikuti itu
 - `tr()` dipanggil saat menampilkan. Teks di konstanta modul ditulis sebagai pasangan `[id, en]` lalu ditampilkan dengan `tr(...pasangan)`, begitu juga semua data di `bunga/`.
 - Yang tersimpan tidak ikut bahasa. Nama bunga bawaan ditampilkan lewat `sebut()`, dan `tingkat()` serta `kelangkaan()` tetap kunci berbahasa Indonesia yang ditampilkan lewat `namaTingkat()`.
 - Kunjungan pertama mengikuti bahasa peramban. Yang sudah punya kebun sebelum ada pilihan ini tetap berbahasa Indonesia. Tombolnya di kanan atas semua layar.
-- Laporan masalah di GitHub dan `README.md` tetap berbahasa Indonesia.
+- Laporan masalah di GitHub tetap berbahasa Indonesia.
 - Nama ilmiah ditulis miring dengan `<em>`.
 
 ## Nilai yang harus diubah bersamaan
@@ -81,7 +81,7 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | ID database D1 | `cloudflare.config.ts`, skrip `db` di `package.json` |
 | Nama bunga bawaan dan nama Inggrisnya | `bunga/data.js`, `NAMA` di `bunga/spesies.js`, `NAMA` di `scripts/umum.js`, `bunga/nama-en.json` |
 | Panjang nama panggilan 24 | `src/routes/+page.svelte`, `cleanState()` di `simpanan.js` |
-| Nama bunga yang tampil untuk umum dan batas 12 bunga | `taman.js`; angka 12 juga di `README.md` dan `catatan.txt` |
+| Nama bunga yang tampil untuk umum dan batas 12 bunga | `taman.js`; angka 12 juga di `README.md`, `README.en.md`, dan `catatan.txt` |
 | Bentuk kode kebun | `sinkron.js`, teks dan placeholder `Akun.svelte`, pesan 400 di `akun.svelte.js` |
 | Panjang teks kartu 24 dan 140 | `Kartu.svelte`, `cleanState()` di `simpanan.js` |
 | Skala bunga 0,6 sampai 1,7 | `aksi()` di `buket/+page.svelte`, `cleanState()` |

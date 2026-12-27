@@ -1,5 +1,7 @@
 <div align="center">
 
+**Bahasa Indonesia** | [English](README.en.md)
+
 <img src="design/themes/tandurasa/logo.png" width="96" alt="">
 
 # Tandurasa
@@ -10,7 +12,7 @@ Foto bunga yang kamu temui, tanam di kebunmu, lalu rangkai jadi buket.
 
 ### [Masuk ke taman](https://tandurasa.irfanzharauri.com)
 
-Gratis, langsung di browser, tanpa daftar akun.
+Gratis, langsung di browser, tanpa daftar akun. Bisa dipakai dalam bahasa Indonesia atau Inggris.
 
 <a href="https://tandurasa.irfanzharauri.com"><img src="docs/depan.jpg" alt="Halaman depan Tandurasa: hamparan bunga kuning dan jingga dengan satu bunga ungu di tengahnya"></a>
 
@@ -18,9 +20,9 @@ Gratis, langsung di browser, tanpa daftar akun.
 
 ## Bunga di pinggir jalan, sekarang ada di kebunmu
 
-Lihat bunga cantik di jalan pulang? Foto saja. Tandurasa mengambil warnanya, kamu memilih bentuk yang paling mirip, dan bunganya tumbuh jadi bunga 3D bergores krayon yang bisa kamu putar.
+Lihat bunga cantik di jalan pulang? Foto saja. Tandurasa mengambil warnanya, kamu memilih jenisnya, dan bunganya tumbuh jadi bunga 3D bergores krayon yang bisa kamu putar.
 
-Penasaran itu bunga apa? Tekan "Kenali bunga ini" untuk mendapat nama ilmiah dan tingkat kelangkaannya. Warnanya tetap dari fotomu, jadi mawarmu tidak sama dengan mawar orang lain.
+Tidak tahu itu bunga apa? Tekan "Kenali bunga ini", dan Tandurasa mencarikan jenisnya, lengkap dengan nama ilmiah dan tingkat kelangkaannya. Warnanya tetap dari fotomu, jadi mawarmu tidak sama dengan mawar orang lain.
 
 Belum punya foto? Mulai dari 12 bunga yang sudah siap ditanam, dari kembang sepatu sampai anggrek bulan.
 
@@ -40,7 +42,7 @@ Pilih induknya baik-baik. Sekali disilangkan, keduanya habis apa pun hasilnya, d
 
 <img src="docs/buket.jpg" alt="Buket berisi sembilan bunga dengan kertas krem dan pita merah muda">
 
-Ambil bunga dari kebunmu, geser sampai pas, pilih kertas dan tisunya, lalu tulis kartu kecil. Simpan sebagai gambar dan kirim ke orang yang kamu pikirkan.
+Ambil bunga dari kebunmu, dan buketnya tertata sendiri. Kalau ingin beda, geser sesukamu. Pilih kertas dan tisunya, lalu tulis kartu kecil. Simpan sebagai gambar dan kirim ke orang yang kamu pikirkan.
 
 ## Kebunmu tetap milikmu
 

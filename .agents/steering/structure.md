@@ -31,7 +31,7 @@ inclusion: always
 | Batas layar dan reduced motion | `src/lib/media.js` |
 | Gerak pil pilihan aktif | `src/lib/luncur.js` |
 | Mesin bunga | `src/lib/bunga/` |
-| Gambar untuk `README.md` | `docs/` |
+| Gambar untuk `README.md` dan `README.en.md` | `docs/` dan `docs/en/` |
 | Gaya | `src/lib/style.css`, di bagian berkomentar yang sesuai |
 
 ## Arah dependensi
@@ -99,7 +99,7 @@ Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak:
 
 Kolom `kebun.petak` berisi salinan umum buatan `petakUmum()`, atau `NULL` kalau pemiliknya tidak menampilkan kebun. Disusun ulang setiap kali kebunnya tersimpan, dan `GET /api/taman` hanya membaca kolom itu, tidak pernah `isi`. Isinya 10 kebun sekali minta (`?lewati=10` untuk berikutnya, paling jauh 50), karena setiap bunga memegang kanvas sendiri.
 
-- Menambah yang bisa dilihat orang lain berarti mengubah `petakUmum()`, kalimat di `Akun.svelte`, dan `README.md` bersamaan.
+- Menambah yang bisa dilihat orang lain berarti mengubah `petakUmum()`, kalimat di `Akun.svelte`, dan kedua README bersamaan.
 - Preset dan hasil silang dikirim sebagai `slug` saja, dan genomnya diambil dari katalog di browser pengunjung. Bunga dari foto selalu membawa genomnya, yang angkanya sudah dibatasi, supaya warna fotonya tidak hilang walau jenisnya dikenal.
 - Salinan lama tidak ikut berubah saat aturan `taman.js` berubah, sampai pemiliknya menyimpan lagi.
 
