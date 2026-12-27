@@ -304,6 +304,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   #toast,.layang{bottom:calc(var(--dock) + .75rem)}
   .bawah{bottom:calc(var(--dock) + .5rem)}body:has(.bawah) #toast{bottom:calc(var(--dock) + 8.5rem)}
   .hero h1 span span{display:block}
+  /* di layar pendek hamparannya turun, supaya kalimat di bawah judul tetap di atas langit */
+  #field{top:max(0px,345px - 45dvh)}
   .sapa{flex-direction:column;width:min(100%,19rem)}.sapa .teks{flex:none}
   .petak{grid-template-columns:1fr}.petak header{padding:1.3rem 1rem 0}.baris{padding:1rem 1rem 0;scroll-snap-type:x proximity}.bunga{scroll-snap-align:center}
   .kotakcari{flex:1;min-width:11.5rem}
@@ -318,5 +320,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .setir .kecil{padding:0 .4rem}
   .ilustrasi{width:min(17rem,34dvh)}
 }
+/* semua sapaan muat dua baris, jadi formulirnya tidak bergeser saat kalimatnya berganti */
+@media (max-width:433px){.hero h1{font-size:10.7vw}}
 @media (max-width:350px){.setir .kecil{padding:0 .3rem;min-width:40px}}
+@media (max-height:500px){#field{top:max(32dvh,250px - 30dvh)}.pojok{position:relative;right:auto;bottom:auto;justify-content:center;padding:1rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

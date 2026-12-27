@@ -5,7 +5,7 @@
   // Dua potong tiap sapaan, karena di HP potongannya jadi baris sendiri. Yang pertama paling panjang, dan ukurannya dipakai semua.
   const SAPAAN = {
     id: [['Tanam satu,', 'mekar bersama.'], ['Hello,', 'sunshine!'], ['Kangen?', 'Kirim bunga.'], ['Capek?', 'Duduk dulu sini.'], ['Mau kasih bunga', 'ke siapa?'], ['Eh, ada', 'bunga bagus!'], ['Akhirnya kamu', 'datang juga.'], ['Jangan lupa', 'minum air, ya.'], ['Udah lihat bunga', 'hari ini?'], ['You deserve', 'flowers.']],
-    en: [['Plant a flower,', 'grow together.'], ['Hello,', 'sunshine!'], ['Come sit', 'for a while.'], ['Look who', 'stopped by.'], ['Drink some', 'water, okay?'], ['Seen a flower', 'today?'], ['Who gets', 'flowers today?'], ['Ooh, nice', 'flower.'], ['Missed you.', 'Come on in.'], ['You deserve', 'flowers.']]
+    en: [['Plant a flower,', 'grow together.'], ['Hello,', 'sunshine!'], ['Come sit', 'for a while.'], ['Look who', 'stopped by.'], ['Drink some', 'water, okay?'], ['Seen a flower', 'today?'], ['Flowers for', 'someone?'], ['Ooh, nice', 'flower.'], ['Missed you.', 'Come on in.'], ['You deserve', 'flowers.']]
   };
   const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 
