@@ -43,6 +43,7 @@ Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build d
 | `simpanan.js` | `npm test`, dengan kasus baru untuk bentuk data baru |
 | Komponen atau CSS | `npm run check`, lalu cek visual di 390px dan 1280px |
 | `kebun.svelte.js` | Tanam, cabut, tanam lagi, kosongkan, lalu muat ulang |
+| `almanak.js` | `npm test`, lalu foto dan silang membuka siluetnya masing-masing, tanam dari almanak, lalu muat ulang |
 | `akun.svelte.js`, `sinkron.js`, atau `api/` | `npm test`, lalu dua alamat berbeda (`127.0.0.1` dan `localhost`) sebagai dua perangkat: cabut bersamaan, tanpa jaringan, sesi habis, dan keluar |
 | Buket | Tambah, seret di dalam dan dari samping, urungkan, ulangi, keyboard, simpan PNG, muat ulang |
 | Foto | Foto contoh, ketuk kelopak, pilih warna, tanpa nama, file yang bukan gambar |

@@ -55,7 +55,7 @@
       {:else}
         <h2 id="a-title">{tr('Simpan kebun permanen', 'Save your garden for good')}</h2>
         <p>{tr('Sekarang kebunmu hanya ada di peramban ini. Dengan kode kebun, kamu bisa membukanya lagi di perangkat lain, tanpa email dan tanpa kata sandi. Setelah itu, kebunmu juga bisa kamu tampilkan di Taman bersama.', "Right now your garden only lives in this browser. With a garden code, you can open it again on another device, with no email and no password. After that, you can also show it in the Community garden.")}</p>
-        <p class="catat">{tr('Yang dikirim ke server: nama panggilan, bunga, dan buket beserta tulisan kartunya. Fotomu tidak dikirim. Selengkapnya di', "What goes to the server: your nickname, flowers, and bouquet, including its card message. Your photos aren't sent. Details in")} <a href="/privasi" target="_blank">{tr('kebijakan privasi', 'the privacy policy')}</a>.</p>
+        <p class="catat">{tr('Yang dikirim ke server: nama panggilan, bunga, isi almanak, dan buket beserta tulisan kartunya. Fotomu tidak dikirim. Selengkapnya di', "What goes to the server: your nickname, flowers, almanac, and bouquet, including its card message. Your photos aren't sent. Details in")} <a href="/privasi" target="_blank">{tr('kebijakan privasi', 'the privacy policy')}</a>.</p>
         <div class="aksi"><button type="button" class="btn" disabled={sibuk} onclick={() => kerjakan(() => akun.buat())}>{sibuk ? tr('Menyimpan…', 'Saving…') : tr('Buat kode kebun', 'Create a garden code')}</button><button type="button" class="link" onclick={() => gantiKe(true)}>{tr('Sudah punya kode', 'I already have a code')}</button></div>
       {/if}
       <p class="salah" id="a-salah" role="alert">{salah}</p>

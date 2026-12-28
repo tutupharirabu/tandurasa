@@ -15,7 +15,7 @@ Risikonya ada di kode kebun, foto pengguna, isi `localStorage` yang bisa diubah 
 
 ## Data di server
 
-- Yang disimpan: nama panggilan, bunga, buket, dan tulisan kartu. **Alamat IP dan foto tidak pernah masuk database.** IP dipakai sebagai kunci hitungan sementara di `batasi()`, dan ada di log Cloudflare paling lama 7 hari.
+- Yang disimpan: nama panggilan, bunga, almanak, buket, dan tulisan kartu. **Alamat IP dan foto tidak pernah masuk database.** IP dipakai sebagai kunci hitungan sementara di `batasi()`, dan ada di log Cloudflare paling lama 7 hari.
 - Semua isi dari browser melewati `bacaIsi()`: batas 512 KB, `cleanState()`, dan foto dibuang lagi di server.
 - Isi yang rusak ditolak utuh. Membuang sebagian diam-diam membuat perangkat mengira bunganya dicabut.
 - Kalau yang disimpan bertambah, perbarui kalimat "Yang dikirim ke server" di `Akun.svelte`, halaman `/privasi` beserta tanggalnya, dan kedua README (`README.md`, `README.en.md`). Hal yang sama berlaku kalau yang dikirim ke pihak lain atau yang tampil di Taman bersama berubah.

@@ -24,6 +24,7 @@ inclusion: always
 | Akses database dan cookie sesi | `src/lib/server/kebun.js`, dipanggil `src/routes/api/` |
 | Skema database | File baru bernomor di `migrations/`. Jangan mengubah yang lama |
 | Bentuk data tersimpan dan pemeriksaannya | `src/lib/simpanan.js`, tanpa DOM supaya bisa diuji di Node |
+| Isi almanak: apa yang membuka siluet, penggabungan, dan daftar yang tampil | `src/lib/almanak.js`, tanpa DOM dan jaringan; dialognya `komponen/Almanak.svelte` |
 | Penghubung canvas dengan mesin bunga | `src/lib/gambar.js` |
 | Animasi melebur di Silangkan | `src/lib/fusi.js` |
 | Ilustrasi layar kosong | Satu berkas adegan di `src/lib/ilustrasi/`, dipasang dengan `komponen/Ilustrasi.svelte` |
@@ -36,7 +37,7 @@ inclusion: always
 
 ## Arah dependensi
 
-`routes` → `komponen` → `akun.svelte.js` → `kebun.svelte.js`, `gambar.js` → `simpanan.js`, `media.js`, `toast.svelte.js` → `bunga/`
+`routes` → `komponen` → `akun.svelte.js` → `kebun.svelte.js`, `gambar.js` → `simpanan.js`, `media.js`, `toast.svelte.js` → `almanak.js` → `bunga/`
 
 `routes` dan `komponen` → `ilustrasi/` → `bunga/`. `ilustrasi/` JavaScript biasa tanpa Svelte dan tanpa DOM.
 
@@ -80,6 +81,7 @@ Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak:
 
 - `kebun.flowers`, `kebun.bouquet`, dan riwayat buket memakai `$state.raw`. **Ganti isinya dengan objek baru, jangan diubah di tempat**: perubahan di tempat tidak tampil dan merusak riwayat, karena riwayat menyimpan rujukan ke isi lama.
 - Perubahan kebun lewat method `kebun` (`tanam`, `lebur`, `namai`, `cabut`, `kosongkan`, `kembalikan`), perubahan buket lewat `rangkaian`. Keduanya menyimpan sendiri.
+- `kebun.almanak` diisi oleh `tanam()`, `lebur()`, dan `kenalkan()`, bukan oleh layar. Mencabut bunga atau mengosongkan kebun tidak menguranginya.
 - Panggil `rangkaian.catat()` sebelum `ubah()` supaya bisa diurungkan. Teks kartu sengaja tidak masuk riwayat, kecuali untuk "Mulai lagi".
 - Selama bunga diseret, `buket/+page.svelte` mengganti `kebun.bouquet` langsung dan baru menyimpan saat dilepas.
 - Foto yang sedang dikerjakan, saringan taman, dan pilihan induk bertahan saat pindah layar.
@@ -94,6 +96,7 @@ Menambah adegan cukup satu berkas yang mengekspor default `{ kotak, lama, gerak:
 - Bunga tidak pernah berubah setelah ditanam: `namai()` menggantinya dengan bunga ber-id baru. Kalau nanti bisa diubah di tempat, `gabung()` dan `beda()` harus ikut diubah karena keduanya hanya membandingkan id.
 - `versi` mencegah perangkat menimpa simpanan yang belum dilihatnya: server menjawab 409, lalu klien menggabung ulang.
 - Buket yang diubah di dua perangkat sekaligus: yang terakhir mengirim menang.
+- Almanak digabung per jenis, yang `at`-nya terbaru menang. Isinya hanya bertambah: kalau nanti bisa dihapus, `gabungAlmanak()` harus ikut diubah supaya isi lama dari perangkat lain tidak muncul lagi. Simpanan tanpa almanak diisi dari bunga yang masih tumbuh lewat `dariKebun()`.
 
 ## Taman bersama
 

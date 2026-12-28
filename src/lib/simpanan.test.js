@@ -12,8 +12,9 @@ test('simpanan v1 yang sehat tidak berubah', () => {
     flowers: [mawar, { ...mawar, id: 'f2', origin: 'foto', slug: null, name: 'Pagar', thumb: 'data:image/jpeg;base64,AA', sample: true }, { ...mawar, id: 'f3', origin: 'silang', slug: null, name: 'Mawip', parents: ['Mawar cina', 'Tulip'] }],
     bouquet: { items: [tangkai], paper: 2, tissue: 4, card: { to: 'Ibu', from: 'Aku', msg: 'Halo' } }
   };
-  assert.deepEqual(pulih(lama), [{ ...lama, nama: '', sinkron: null }, 0]);
-  const baru = { ...lama, nama: 'Irfan', sinkron: { id: 'k', ids: ['f1'], buket: '{}', nama: 'Irfan' } };
+  const almanak = { isi: [] }; // tidak satu pun bunganya berjenis dan didapat sendiri
+  assert.deepEqual(pulih(lama), [{ ...lama, nama: '', sinkron: null, almanak }, 0]);
+  const baru = { ...lama, nama: 'Irfan', sinkron: { id: 'k', ids: ['f1'], buket: '{}', nama: 'Irfan' }, almanak };
   assert.deepEqual(pulih(baru), [baru, 0]);
   assert.equal(pulih({ ...lama, sinkron: { id: 'k' } })[0].sinkron, null);
 });

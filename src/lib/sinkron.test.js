@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bacaKode, beda, buatKode, catatan, gabung, tanpaFoto, tulisKode } from './sinkron.js';
+import { emptyA } from './almanak.js';
 import { emptyB } from './simpanan.js';
 
-const isi = (ids, nama = 'Irfan', buket = []) => ({ flowers: ids.map(id => ({ id })), bouquet: { ...emptyB(), items: buket }, nama });
+const isi = (ids, nama = 'Irfan', buket = []) => ({ flowers: ids.map(id => ({ id })), bouquet: { ...emptyB(), items: buket }, nama, almanak: emptyA() });
 const ids = s => s.flowers.map(f => f.id).join('');
 
 test('kode bisa diketik ulang dengan gaya apa pun', () => {
@@ -42,4 +43,13 @@ test('urutan yang berbeda tidak dianggap perubahan, foto tidak ikut', () => {
   assert.equal(beda(isi(['a', 'b']), isi(['b', 'a'])), false);
   assert.equal(beda(isi(['a', 'b']), isi(['a', 'c'])), true);
   assert.deepEqual(tanpaFoto({ ...isi([]), flowers: [{ id: 'a', thumb: 'data:image/x' }] }).flowers, [{ id: 'a' }]);
+});
+
+test('almanak ikut dikirim tanpa fotonya, dan isi server dari sebelum ada almanak tetap terbaca', () => {
+  const f = { id: 'a', origin: 'foto', slug: 'rosa-chinensis' }, almanak = { isi: [{ origin: 'foto', slug: 'rosa-chinensis', thumb: 'data:image/x', at: 5 }] };
+  assert.deepEqual(tanpaFoto({ ...isi([]), almanak }).almanak.isi, [{ origin: 'foto', slug: 'rosa-chinensis', at: 5 }]);
+  const { almanak: _, ...lama } = { ...isi([]), flowers: [f] }, s = gabung(null, isi([]), lama);
+  assert.deepEqual(s.almanak.isi.map(e => e.slug), ['rosa-chinensis']);
+  assert.equal(beda(s, lama), true);
+  assert.equal(beda({ ...isi([]), almanak }, { ...isi([]), almanak }), false);
 });

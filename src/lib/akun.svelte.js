@@ -1,5 +1,6 @@
 /* Kebun permanen lewat kode kebun. Peramban tetap sumber utama: tanpa kode atau tanpa jaringan, semuanya jalan seperti biasa. */
 import { kebun, persilangan, rangkaian } from './kebun.svelte.js';
+import { emptyA } from './almanak.js';
 import { emptyB } from './simpanan.js';
 import { beda, catatan, gabung, tanpaFoto } from './sinkron.js';
 import { beri } from './toast.svelte.js';
@@ -79,7 +80,7 @@ class Akun {
     await this.sinkronkan(); if (this.keadaan !== 'sama') return tr('Masih ada perubahan yang belum terkirim. Periksa sambungan internet, lalu coba lagi.', "Some changes haven't been sent yet. Check your internet connection, then try again.");
     try { const r = await kirim('/api/masuk', 'DELETE'); if (!r.ok) return tr(...PESAN.lain); } catch { return tr(...PESAN.lain); }
     this.kode = null; this.berakhir = this.tampil = this.sembunyi = false; clearTimeout(this.#tunda); this.#tunda = null;
-    Object.assign(kebun, { flowers: [], bouquet: emptyB(), nama: '', sinkron: null, bin: [] }); kebun.tulis();
+    Object.assign(kebun, { flowers: [], bouquet: emptyB(), nama: '', sinkron: null, almanak: emptyA(), bin: [] }); kebun.tulis();
     Object.assign(rangkaian, { sel: -1, past: [], next: [] }); Object.assign(persilangan, { a: null, b: null, slot: 'a', kid: null });
   }
 }

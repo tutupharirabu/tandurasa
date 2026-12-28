@@ -1,4 +1,5 @@
 /* Bentuk data yang disimpan di peramban dan pemeriksaannya. Tidak menyentuh DOM, jadi bisa diuji di Node. */
+import { dariKebun, kunci, rapikan } from './almanak.js';
 import { PRESET, makeGenome } from './bunga/data.js';
 import { PAT_NAME } from './bunga/genes.js';
 import { JENIS, kelangkaan } from './bunga/spesies.js';
@@ -40,18 +41,29 @@ export const cleanJenis = j => j && ILMIAH.test(j.scientific_name) && /^[A-Z][a-
 
 const cleanSinkron = s => s && typeof s.id === 'string' && Array.isArray(s.ids) && typeof s.buket === 'string' && typeof s.nama === 'string' ? { id: s.id, ids: s.ids.filter(i => typeof i === 'string'), buket: s.buket, nama: s.nama } : null;
 
-/** `nama` dan `sinkron` (catatan dari sinkron.js) boleh tidak ada di simpanan lama. @returns [simpanan bersih, jumlah bunga yang dilewati] */
+/** @returns bunga tanpa id, atau null kalau genomnya tidak terbaca */
+function cleanBunga(f) {
+  const g = f && cleanGenome(f.g); if (!g) return null;
+  const n = { origin: ASAL.includes(f.origin) ? f.origin : 'preset', name: str(f.name, 48).trim() || 'Tanpa nama', slug: species(f.slug) ? f.slug : null, g };
+  if (Array.isArray(f.parents)) n.parents = f.parents.slice(0, 2).map(q => str(q, 48));
+  if (/^data:image\//.test(f.thumb)) n.thumb = f.thumb;
+  if (f.sample === true) n.sample = true;
+  const j = n.origin === 'foto' && !n.slug && cleanJenis(f.jenis); if (j) n.jenis = j;
+  return n;
+}
+
+/** `nama`, `sinkron` (catatan dari sinkron.js), dan `almanak` boleh tidak ada di simpanan lama. @returns [simpanan bersih, jumlah bunga yang dilewati] */
 export function cleanState(d) {
   let lost = 0; const seen = new Set(), out = { flowers: [], bouquet: emptyB(), nama: str(d.nama, 24).trim(), sinkron: cleanSinkron(d.sinkron) }, b = d.bouquet && typeof d.bouquet === 'object' ? d.bouquet : {}, card = b.card && typeof b.card === 'object' ? b.card : {};
   d.flowers.forEach(f => {
-    const g = f && cleanGenome(f.g); if (!g) { lost++; return; }
-    const n = { id: /^[\w-]{1,40}$/.test(f.id) && !seen.has(f.id) ? f.id : uid() + seen.size, origin: ASAL.includes(f.origin) ? f.origin : 'preset', name: str(f.name, 48).trim() || 'Tanpa nama', slug: species(f.slug) ? f.slug : null, g };
-    if (Array.isArray(f.parents)) n.parents = f.parents.slice(0, 2).map(q => str(q, 48));
-    if (/^data:image\//.test(f.thumb)) n.thumb = f.thumb;
-    if (f.sample === true) n.sample = true;
-    const j = n.origin === 'foto' && !n.slug && cleanJenis(f.jenis); if (j) n.jenis = j;
-    seen.add(n.id); out.flowers.push(n);
+    const n = cleanBunga(f); if (!n) { lost++; return; }
+    const id = /^[\w-]{1,40}$/.test(f.id) && !seen.has(f.id) ? f.id : uid() + seen.size;
+    seen.add(id); out.flowers.push({ id, ...n });
   });
+  if (Array.isArray(d.almanak?.isi)) out.almanak = rapikan(d.almanak.isi.flatMap(e => {
+    const n = !utuh(e?.at) ? null : e.origin === 'silang' ? { origin: 'silang', slug: species(e.slug) ? e.slug : null } : cleanBunga(e); if (!n) { lost++; return []; }
+    return kunci(n) ? { ...n, at: e.at } : [];
+  })); else out.almanak = dariKebun(out.flowers);
   (Array.isArray(b.items) ? b.items : []).slice(0, MAX).forEach(i => {
     const g = i && cleanGenome(i.g); if (!g) { lost++; return; }
     out.bouquet.items.push(clamp({ fid: str(i.fid, 40), name: str(i.name, 48).trim() || 'Tanpa nama', o: ASAL.includes(i.o) ? i.o : 'preset', g, x: num(i.x, 0, W, 500), y: num(i.y, 0, H, 400), s: num(i.s, .6, 1.7, 1), r: num(i.r, -1e3, 1e3, 0), ...(i.m === true && { m: true }) }));

@@ -6,7 +6,7 @@
   import Akun from '#lib/komponen/Akun.svelte';
   import BungaTombol from '#lib/komponen/BungaTombol.svelte';
   import Detail from '#lib/komponen/Detail.svelte';
-  import Picker from '#lib/komponen/Picker.svelte';
+  import Almanak from '#lib/komponen/Almanak.svelte';
   import Tanya from '#lib/komponen/Tanya.svelte';
 
   let buka = $state.raw(null), memilih = $state(false), bertanya = $state(false), kode = $state(null); // kode: null | 'simpan' | 'masuk'
@@ -22,7 +22,7 @@
 
 <div class="kepala">
   <div><h1>{tr('Kebunku', 'My garden')}</h1>
-    <p>{kebun.nama ? tr(`Halo, ${kebun.nama}. `, `Hi, ${kebun.nama}. `) : ''}{fl.length ? tr(`${angka(fl.length)} bunga tumbuh di sini, `, `${angka(fl.length)} ${fl.length === 1 ? 'flower grows' : 'flowers grow'} here, `) + tempat : tr('Tanahnya masih kosong. Mulai dengan satu bunga dari koleksi, atau foto bunga di dekatmu.', 'Nothing planted yet. Start with a flower from the collection, or a photo of one near you.')}</p>
+    <p>{kebun.nama ? tr(`Halo, ${kebun.nama}. `, `Hi, ${kebun.nama}. `) : ''}{fl.length ? tr(`${angka(fl.length)} bunga tumbuh di sini, `, `${angka(fl.length)} ${fl.length === 1 ? 'flower grows' : 'flowers grow'} here, `) + tempat : tr('Tanahnya masih kosong. Mulai dengan satu bunga dari almanak, atau foto bunga di dekatmu.', 'Nothing planted yet. Start with a flower from the almanac, or a photo of one near you.')}</p>
     {#if akun.berakhir}<p>{tr('Perangkat ini tidak lagi tersambung ke kebun permanenmu. Masukkan kodemu untuk menyambungkannya.', 'This device is no longer connected to your saved garden. Enter your garden code to reconnect.')}</p>{/if}
     <div class="simpanan">
       {#if akun.kode}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>{tr('Lihat kode kebun', 'Show garden code')}</button>
@@ -51,5 +51,5 @@
 
 {#if kode}<Akun masuk={kode === 'masuk'} onclose={() => { kode = null; }} />{/if}
 {#if buka}<Detail f={buka} onclose={() => { buka = null; }} />{/if}
-{#if memilih}<Picker onclose={() => { memilih = false; }} />{/if}
+{#if memilih}<Almanak onclose={() => { memilih = false; }} />{/if}
 {#if bertanya}<Tanya judul={tr('Kosongkan kebun?', 'Empty your garden?')} teks={tr(`${angka(fl.length)} bunga akan dicabut. Buketmu tidak berubah. Kamu masih bisa menanamnya lagi selama halaman ini terbuka.`, `${angka(fl.length)} ${fl.length === 1 ? "flower will be removed. Your bouquet won't change. You can still bring it back" : "flowers will be removed. Your bouquet won't change. You can still bring them back"} while this page stays open.`)} ya={tr('Kosongkan kebun', 'Empty your garden')} onya={() => kebun.kosongkan()} onclose={() => { bertanya = false; }} />{/if}

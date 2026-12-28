@@ -1,6 +1,7 @@
 <script>
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
+  import { kunci } from '#lib/almanak.js';
   import { tr } from '#lib/bahasa.svelte.js';
   import { silang } from '#lib/bunga/spesies.js';
   import { satukan } from '#lib/fusi.js';
@@ -11,7 +12,7 @@
   import Hidup from '#lib/komponen/Hidup.svelte';
   import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
   import Lencana from '#lib/komponen/Lencana.svelte';
-  import Picker from '#lib/komponen/Picker.svelte';
+  import Almanak from '#lib/komponen/Almanak.svelte';
   import Spesies from '#lib/komponen/Spesies.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
   import { beri } from '#lib/toast.svelte.js';
@@ -37,8 +38,10 @@
     // Letak induk diukur sebelum hasilnya dipasang, karena tata letaknya ikut bergeser.
     const M = meja.getBoundingClientRect(), letak = [...meja.querySelectorAll('.induk canvas')].map(c => { const r = c.getBoundingClientRect(); return { x: r.left - M.left + r.width / 2, y: r.top - M.top + r.height / 2, w: r.width }; });
     batal(); salah = false; const induk = [a, b], hasilnya = silang(a, b, (Math.random() * 1e9) | 0), { sp } = hasilnya; X.name = sebut(sp.common_name);
-    const id = kebun.lebur({ origin: 'silang', name: X.name, slug: sp.slug, g: sp.g, parents: induk.map(f => f.name) }, [X.a, X.b]);
-    X.kid = { ...hasilnya, id, induk }; X.a = X.b = null; X.slot = 'a';
+    const anakan = { origin: 'silang', name: X.name, slug: sp.slug, g: sp.g, parents: induk.map(f => f.name) };
+    const baru = !kebun.almanak.isi.some(e => kunci(e) === kunci(anakan)); // lebur() langsung mencatatnya, jadi dicek sebelumnya
+    const id = kebun.lebur(anakan, [X.a, X.b]);
+    X.kid = { ...hasilnya, id, induk, baru }; X.a = X.b = null; X.slot = 'a';
     if (!calm.matches) { menyilang = true; panggung = { induk: induk.map((f, i) => ({ g: f.g, ...letak[i] })), warna: sp.g.c.slice(0, 2), ramai: sp.catatan >= 1000 ? 18 : sp.catatan >= 100 ? 34 : 52, mekar: tampilkan, habis: () => { panggung = null; } }; }
     await tick(); if (phone.current) hasil.querySelector('.namai .btn').scrollIntoView({ block: 'end', behavior: gulir() });
     if (menyilang) lewati.focus({ preventScroll: true }); else fokuskan();
@@ -68,7 +71,7 @@
     <Ilustrasi adegan={kebun.flowers.length ? pot.satu : pot.kosong} />
     <div class="kosong">
       <h2>{kebun.flowers.length ? tr('Tinggal satu bunga lagi', 'One more flower needed') : tr('Butuh dua bunga di kebunmu', 'You need two flowers in your garden')}</h2><p>{tr('Persilangan memakai bunga yang sudah kamu tanam.', "Crossbreeding uses flowers you've already planted.")}</p>
-      <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>{tr('Tanam dari koleksi', 'Plant from the collection')}</button><a class="btn alt" href="/foto">{tr('Tanam dari foto', 'Plant from a photo')}</a></div>
+      <div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>{tr('Tanam dari almanak', 'Plant from the almanac')}</button><a class="btn alt" href="/foto">{tr('Tanam dari foto', 'Plant from a photo')}</a></div>
     </div>
   </div>
 {:else}
@@ -81,7 +84,7 @@
         <Hidup g={X.kid.sp.g} label={tr('Model 3D ', '3D model of ') + X.kid.sp.scientific_name} />
         <p class="ilmiah"><em>{X.kid.sp.scientific_name}</em> {X.kid.sp.author}</p>
         <form class="namai" novalidate onsubmit={lihat}>
-          <p class="catat">{sebut(a.name)} {tr('dan', 'and')} {sebut(b.name)} {tr('sudah melebur jadi bunga ini.', 'have fused into this flower.')}</p>
+          <p class="catat">{sebut(a.name)} {tr('dan', 'and')} {sebut(b.name)} {tr('sudah melebur jadi bunga ini.', 'have fused into this flower.')}{#if X.kid.baru}{' ' + tr('Jenisnya sekarang terbuka di almanakmu.', "It's now open in your almanac.")}{/if}</p>
           <label class="label" for="anak" style="width:100%;margin:0">{tr('Nama di kebunmu', 'Name in your garden')}</label>
           <input class="teks" id="anak" maxlength="32" autocomplete="off" aria-describedby="ksalah" bind:value={X.name} bind:this={anak} oninput={() => { salah = false; }} onchange={simpanNama}><button class="btn terang">{tr('Lihat di kebunku', 'View in my garden')}</button>
           <p class="salah" id="ksalah">{salah ? tr('Beri nama dulu untuk bunga ini.', 'Give this flower a name first.') : ''}</p>
@@ -114,4 +117,4 @@
   </div>
 {/if}
 
-{#if memilih}<Picker onclose={() => { memilih = false; }} />{/if}
+{#if memilih}<Almanak onclose={() => { memilih = false; }} />{/if}

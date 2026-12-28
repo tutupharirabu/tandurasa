@@ -11,7 +11,7 @@
   import Lencana from '#lib/komponen/Lencana.svelte';
   import Kartu from '#lib/komponen/Kartu.svelte';
   import Lepas from '#lib/komponen/Lepas.svelte';
-  import Picker from '#lib/komponen/Picker.svelte';
+  import Almanak from '#lib/komponen/Almanak.svelte';
   import Sprite from '#lib/komponen/Sprite.svelte';
   import Tanya from '#lib/komponen/Tanya.svelte';
 
@@ -89,7 +89,7 @@
   <div class="bergambar">
     <div class="kepala"><div><h1>{tr('Rangkai buket', 'Arrange a bouquet')}</h1></div></div>
     <Ilustrasi adegan={adeganBuket} />
-    <div class="kosong"><h2>{tr('Belum ada bunga untuk dirangkai', 'No flowers to arrange yet')}</h2><p>{tr('Buket memakai bunga yang tumbuh di kebunmu.', 'A bouquet uses flowers growing in your garden.')}</p><div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>{tr('Tanam dari koleksi', 'Plant from the collection')}</button><a class="btn alt" href="/foto">{tr('Tanam dari foto', 'Plant from a photo')}</a></div></div>
+    <div class="kosong"><h2>{tr('Belum ada bunga untuk dirangkai', 'No flowers to arrange yet')}</h2><p>{tr('Buket memakai bunga yang tumbuh di kebunmu.', 'A bouquet uses flowers growing in your garden.')}</p><div class="aksi"><button type="button" class="btn terang" onclick={() => { memilih = true; }}>{tr('Tanam dari almanak', 'Plant from the almanac')}</button><a class="btn alt" href="/foto">{tr('Tanam dari foto', 'Plant from a photo')}</a></div></div>
   </div>
 {:else}
   <!-- svelte-ignore a11y_no_static_element_interactions (hanya menutup daftar) -->
@@ -110,7 +110,7 @@
       </div>
     {/if}
     <div class="sisi kiri">
-      {#if F.length}{@render sisi(F.slice(0, half), 0)}{:else}<div class="ajak"><p>{tr('Kebunmu kosong. Buket ini tetap bisa diatur, tapi butuh bunga baru untuk ditambah.', "Your garden is empty. You can still adjust this bouquet, but you'll need new flowers to add.")}</p><button type="button" class="btn terang" onclick={() => { memilih = true; }}>{tr('Tanam dari koleksi', 'Plant from the collection')}</button></div>{/if}
+      {#if F.length}{@render sisi(F.slice(0, half), 0)}{:else}<div class="ajak"><p>{tr('Kebunmu kosong. Buket ini tetap bisa diatur, tapi butuh bunga baru untuk ditambah.', "Your garden is empty. You can still adjust this bouquet, but you'll need new flowers to add.")}</p><button type="button" class="btn terang" onclick={() => { memilih = true; }}>{tr('Tanam dari almanak', 'Plant from the almanac')}</button></div>{/if}
     </div>
     <div class="pentas">
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions, a11y_no_interactive_element_to_noninteractive_role (bisa diatur penuh dengan papan ketik) -->
@@ -133,6 +133,6 @@
   </div>
 {/if}
 
-{#if memilih}<Picker onclose={() => { memilih = false; }} />{/if}
+{#if memilih}<Almanak onclose={() => { memilih = false; }} />{/if}
 {#if bertanya}<Tanya judul={tr('Mulai buket baru?', 'Start a new bouquet?')} teks={tr('Semua bunga dan tulisan kartunya dikosongkan. Tombol Urungkan bisa mengembalikannya.', 'This clears the flowers and the card message. Undo can bring them back.')} ya={tr('Mulai lagi', 'Start over')} onya={() => R.mulaiLagi()} onclose={() => { bertanya = false; }} />{/if}
 {#if selesai}<Kartu onclose={() => { selesai = false; }} />{/if}

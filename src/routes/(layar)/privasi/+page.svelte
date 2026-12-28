@@ -7,7 +7,7 @@
 
 <svelte:head><title>{tr('Kebijakan privasi | Tandurasa', 'Privacy policy | Tandurasa')}</title></svelte:head>
 
-<div class="kepala"><div><h1>{tr('Kebijakan privasi', 'Privacy policy')}</h1><p>{tr('Berlaku sejak 26 Desember 2026.', 'In effect since December 26, 2026.')}</p></div></div>
+<div class="kepala"><div><h1>{tr('Kebijakan privasi', 'Privacy policy')}</h1><p>{tr('Berlaku sejak 28 Desember 2026.', 'In effect since December 28, 2026.')}</p></div></div>
 <div class="berdamping">
 {#if bahasa.kini === 'en'}
 <div class="prosa">
@@ -15,13 +15,13 @@
 
   <section>
     <h2>What's stored on your device</h2>
-    <p>Your nickname, flowers, bouquet, card message, and language choice are stored in the browser you use. For flowers made from photos, a small crop of the photo is stored too. Until you create a garden code, none of it is sent to our servers.</p>
+    <p>Your nickname, flowers, almanac, bouquet, card message, and language choice are stored in the browser you use. For flowers made from photos, a small crop of the photo is stored too. Until you create a garden code, none of it is sent to our servers.</p>
     <p>If site data in your browser is cleared, any garden without a code is lost as well.</p>
   </section>
 
   <section>
     <h2>If you create a garden code</h2>
-    <p>So your garden can be opened on another device, the server stores your nickname, flowers, bouquet, and card message, along with when the garden was created and last changed. Your photos are not sent. The colors and shapes of flowers produced from photos are stored as well.</p>
+    <p>So your garden can be opened on another device, the server stores your nickname, flowers, almanac, bouquet, and card message, along with when the garden was created and last changed. The almanac lists the species you've unlocked and when. Your photos are not sent. The colors and shapes of flowers produced from photos are stored as well.</p>
     <p>In our database, your code is stored only in a scrambled form that cannot be read back, so if you lose it, we can't tell you what it was. Anyone who has the code can open and change your garden.</p>
     <p>The code is also stored in your browser as a cookie for one year from when it was last used, so you don't need to type it again. That cookie is deleted when you sign out on that device.</p>
   </section>
@@ -58,7 +58,8 @@
       <li>In Bouquet, press "Start over" to delete the bouquet and its card message.</li>
       <li>On the home page, clear your nickname, then enter the garden.</li>
     </ul>
-    <p>If your device is connected to a garden code, the content on the server is emptied too. What remains is only an empty record: the scrambled code and its dates. Database backups may still hold the old content for up to 30 days.</p>
+    <p>If your device is connected to a garden code, that content is removed from the server too. Database backups may still hold it for up to 30 days.</p>
+    <p>Your almanac is not removed by these steps. Without a garden code, it disappears when you clear this site's data in your browser. With a code, it stays on the server along with the scrambled code and its dates, and you can ask us to delete it.</p>
     <p>Gardens with a code are not deleted automatically, even if they are left unopened for a long time.</p>
   </section>
 
@@ -74,13 +75,13 @@
 
   <section>
     <h2>Yang tersimpan di perangkatmu</h2>
-    <p>Nama panggilan, bunga, buket, tulisan kartu, dan pilihan bahasamu disimpan di peramban yang kamu pakai. Untuk bunga dari foto, ikut disimpan juga potongan kecil fotonya. Selama kamu belum membuat kode kebun, semua itu tidak dikirim ke server kami.</p>
+    <p>Nama panggilan, bunga, almanak, buket, tulisan kartu, dan pilihan bahasamu disimpan di peramban yang kamu pakai. Untuk bunga dari foto, ikut disimpan juga potongan kecil fotonya. Selama kamu belum membuat kode kebun, semua itu tidak dikirim ke server kami.</p>
     <p>Kalau data situs di perambanmu dihapus, kebun yang belum punya kode ikut hilang.</p>
   </section>
 
   <section>
     <h2>Kalau kamu membuat kode kebun</h2>
-    <p>Supaya kebunmu bisa dibuka di perangkat lain, server menyimpan nama panggilan, bunga, buket, dan tulisan kartumu, beserta waktu kebun itu dibuat dan terakhir diubah. Fotomu tidak ikut dikirim. Warna dan bentuk bunga yang dihasilkan dari foto ikut tersimpan.</p>
+    <p>Supaya kebunmu bisa dibuka di perangkat lain, server menyimpan nama panggilan, bunga, almanak, buket, dan tulisan kartumu, beserta waktu kebun itu dibuat dan terakhir diubah. Almanak berisi jenis yang sudah kamu buka dan kapan terbukanya. Fotomu tidak ikut dikirim. Warna dan bentuk bunga yang dihasilkan dari foto ikut tersimpan.</p>
     <p>Di database kami, kodemu hanya tersimpan dalam bentuk acak yang tidak bisa dibaca balik, jadi kami tidak bisa memberitahumu kalau kodenya hilang. Siapa pun yang memegang kode itu bisa membuka dan mengubah kebunmu.</p>
     <p>Kodenya juga disimpan di peramban sebagai cookie selama satu tahun sejak terakhir dipakai, supaya kamu tidak perlu mengetiknya lagi. Cookie itu dihapus saat kamu keluar dari perangkat tersebut.</p>
   </section>
@@ -117,7 +118,8 @@
       <li>Di Buket, tekan "Mulai lagi" untuk menghapus buket dan tulisan kartunya.</li>
       <li>Di halaman depan, kosongkan nama panggilanmu, lalu masuk ke taman.</li>
     </ul>
-    <p>Kalau perangkatmu tersambung ke kode kebun, isi di server ikut kosong. Yang tertinggal hanya catatan tanpa isi: kode yang sudah diacak dan tanggalnya. Cadangan database masih bisa memuat isi lamanya sampai 30 hari.</p>
+    <p>Kalau perangkatmu tersambung ke kode kebun, isi itu ikut terhapus dari server. Cadangan database masih bisa memuatnya sampai 30 hari.</p>
+    <p>Almanak tidak ikut terhapus lewat langkah di atas. Tanpa kode kebun, almanak hilang saat kamu menghapus data situs ini di peramban. Dengan kode kebun, almanak tetap ada di server bersama kode yang sudah diacak dan tanggalnya, dan kamu bisa meminta kami menghapusnya.</p>
     <p>Kebun yang punya kode tidak dihapus otomatis walau lama tidak dibuka.</p>
   </section>
 

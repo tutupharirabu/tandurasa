@@ -108,10 +108,10 @@ Menutup dialog?
 
 ```svelte
 <!-- Benar: kebun/+page.svelte -->
-<button type="button" class="btn">Tanam dari koleksi</button><a class="btn alt" href="/foto">Tanam dari foto</a>
+<button type="button" class="btn">Tanam dari almanak</button><a class="btn alt" href="/foto">Tanam dari foto</a>
 
 <!-- Salah: dua tombol utama berdampingan -->
-<button type="button" class="btn">Tanam dari koleksi</button><a class="btn" href="/foto">Tanam dari foto</a>
+<button type="button" class="btn">Tanam dari almanak</button><a class="btn" href="/foto">Tanam dari foto</a>
 ```
 
 Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
@@ -127,7 +127,7 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | `Hidup` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
 | `BungaTombol` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
 | `Spesies` | Foto, suku, dan kelangkaan spesies katalog, dari persilangan atau dikenali lewat foto. Kreditnya di tooltip foto (`.kredit`) | Bunga preset dan jenis di luar katalog |
-| `Lencana` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit`, langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
+| `Lencana` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit` (`--krem` di almanak, yang latarnya `--langit`), langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
 | `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
 
 ### Ilustrasi layar kosong
@@ -164,7 +164,7 @@ Gaya gambarnya:
 | Komponen | Dipakai untuk |
 |---|---|
 | `Dialog` | Dasar semua dialog: Escape, klik di luar, dan fokus kembali |
-| `Detail`, `Picker`, `Kartu` | Detail bunga, pilihan preset, kartu buket |
+| `Detail`, `Almanak`, `Kartu` | Detail bunga, semua bunga yang bisa didapat, kartu buket |
 | `Akun` | Kode kebun: membuat, melihat, memasukkan, dan keluar; juga menampilkan atau menyembunyikan kebun di Taman bersama |
 | `Tanya` | Konfirmasi. Fokus awal di "Batal" |
 | Toast lewat `beri()` | Hasil tindakan, dengan tombol pengembali kalau ada yang dihapus |
@@ -205,6 +205,10 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Sebelum menyilang | Kalimat di atas tombol menyebut kedua induk langsung habis dan tidak bisa diulang <!-- 2026-12-26: "ketika bersilang bisakah bunga yang lama hilangkan sehingga ada efek gamification nya"; "tanpa ulang aja biar lebih menantang" --> |
 | Selesai menyilang | Kelangkaan selalu tampil di atas model lewat `Lencana`. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
 | Kebun kosong | Lubang tanam dengan "Tanam di sini" |
+| Almanak | Dialog dengan tiga bagian lewat `.chip`: Koleksi (12 jenis, selalu terbuka), Dari foto, dan Hasil silang. Di HP chip-nya hanya ikon bergaris seperti di dock, dengan nama di `aria-label` <!-- 2026-12-28: "di hp sederhanakan buttonnya jadi ikon saja gimana denga style dari tandurasa dong" -->. Tingginya tetap, dan judul beserta saringannya menempel selama digulir <!-- 2026-12-28: "almanac ini kek kumpulan bunga yang bisa didapatkan dia akan hitam object 3d bunga nya jika belum di unlock. nah ketika udah di unlock dia bebas bisa ditanam didalam situ tapi pisahkan antara yang difoto dengan yang memang dari hasil crossbread"; "modal pop up seperti plant from the collection aja" --> |
+| Bunga almanak sudah terbuka | Tombol berisi bunga, nama, dan `Lencana`; diketuk langsung ditanam, sesering apa pun. Bunga dari foto memakai warna fotonya. Dalam satu baris, nama dan labelnya sejajar, dan jarak antarbaris selalu 2rem <!-- 2026-12-28: "perhatikan spacing untuk masing masing baris di almanac ini dong" --> |
+| Bunga almanak belum terbuka | Siluet hitam polos dan `Lencana`, tanpa nama jenis di teks maupun labelnya. Bukan tombol. Kalimat di atas daftar menyebut cara membukanya dan jumlah yang sudah terbuka, dengan tautan ke Foto atau Silangkan |
+| Mengosongkan almanak | Tidak disediakan <!-- 2026-12-28: "hilangkan pilihan untuk mengosongkan almanac" --> |
 | Kurang dari dua bunga di silang | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi pot yang mengikuti jumlah bunganya |
 | Tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi buket |
 | Alamat tidak ditemukan | "Tidak ada yang tumbuh di sini" dengan ilustrasi lubang, tombol ke Taman bersama dan ke Kebunku |

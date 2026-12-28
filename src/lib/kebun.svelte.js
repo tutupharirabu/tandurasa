@@ -2,6 +2,7 @@
    jadi riwayat buket cukup menyimpan rujukan ke isi yang lama. */
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
+import * as A from './almanak.js';
 import { tr } from './bahasa.svelte.js';
 import { clamp, tata } from './bunga/bouquet.js';
 import { sebut } from './nama.js';
@@ -12,6 +13,7 @@ class Kebun {
   flowers = $state.raw([]);
   bouquet = $state.raw(emptyB());
   nama = $state('');
+  almanak = $state.raw(A.emptyA()); // jenis yang pernah didapat, tetap ada walau bunganya dicabut atau melebur
   sinkron = $state.raw(null); // catatan isi terakhir yang sama dengan server, null kalau belum pernah masuk
   sesudahSimpan = null; // diisi akun.svelte.js
   saveBad = $state(false);
@@ -34,27 +36,27 @@ class Kebun {
   cari(id) { return this.flowers.find(f => f.id === id); }
   // Catatan sinkron ditulis bersama isinya, supaya dua tab tidak pernah memasangkan catatan baru dengan isi lama.
   tulis() {
-    const { flowers, bouquet, nama, sinkron } = this;
-    try { localStorage.setItem(KEY, JSON.stringify({ flowers, bouquet, nama, sinkron })); this.saveBad = false; } catch { this.saveBad = true; }
+    const { flowers, bouquet, nama, sinkron, almanak } = this;
+    try { localStorage.setItem(KEY, JSON.stringify({ flowers, bouquet, nama, sinkron, almanak })); this.saveBad = false; } catch { this.saveBad = true; }
     return !this.saveBad;
   }
   simpan() { const ok = this.tulis(); this.sesudahSimpan?.(); return ok; }
   tanam(f) {
-    const n = { id: uid(), ...f }; this.flowers = [...this.flowers, n]; this.tunas = n.id; const ok = this.simpan();
+    const n = { id: uid(), ...f }, lama = this.almanak.isi.length; this.flowers = [...this.flowers, n]; this.tunas = n.id; this.almanak = A.catat(this.almanak, n); const ok = this.simpan(), baru = this.almanak.isi.length > lama;
     // Tanpa gulir otomatis: halaman kebun sendiri yang menggulir ke bunga barunya.
     if (page.url.pathname !== '/kebun') goto('/kebun', { reset: false });
-    beri(tr(sebut(n.name) + (ok ? ' ditanam di kebunmu.' : ' ditanam, tapi belum tersimpan.'), 'You planted ' + sebut(n.name) + (ok ? ' in your garden.' : ", but it isn't saved yet.")));
+    beri(tr(sebut(n.name) + (!ok ? ' ditanam, tapi belum tersimpan.' : baru ? ' ditanam di kebunmu dan masuk almanak.' : ' ditanam di kebunmu.'), 'You planted ' + sebut(n.name) + (!ok ? ", but it isn't saved yet." : baru ? ' in your garden and added it to your almanac.' : ' in your garden.')));
   }
   /** Kedua induk habis dan hasilnya langsung tumbuh dalam satu simpanan, jadi memuat ulang halaman tidak memberi undian baru. @returns id bunga hasilnya */
   lebur(f, induk) {
-    const n = { id: uid(), ...f }; this.flowers = [...this.flowers.filter(x => !induk.includes(x.id)), n]; this.tunas = n.id; this.simpan(); return n.id;
+    const n = { id: uid(), ...f }; this.flowers = [...this.flowers.filter(x => !induk.includes(x.id)), n]; this.tunas = n.id; this.almanak = A.catat(this.almanak, n); this.simpan(); return n.id;
   }
   namai(id, name) { const f = this.cari(id); return !f || f.name === name ? id : this.#ubah(f, { name }); }
   /** Mencatat jenis bunga foto lama yang dulu boleh ditanam tanpa jenis. */
   kenalkan(id, { slug = null, jenis }) { const f = this.cari(id); if (!f) return; this.#ubah(f, { slug, ...(jenis && { jenis }) }); beri(tr('Jenis ' + sebut(f.name) + ' sudah dicatat.', "We've recorded the species for " + sebut(f.name) + '.')); }
   // Antar perangkat bunga hanya dibandingkan lewat id, jadi yang isinya berubah mendapat id baru.
   #ubah(f, isi) {
-    const n = { ...f, ...isi, id: uid() }; this.flowers = this.flowers.map(x => x === f ? n : x); if (this.tunas === f.id) this.tunas = n.id; this.simpan(); return n.id;
+    const n = { ...f, ...isi, id: uid() }; this.flowers = this.flowers.map(x => x === f ? n : x); if (this.tunas === f.id) this.tunas = n.id; this.almanak = A.catat(this.almanak, n); this.simpan(); return n.id;
   }
   cabut(id) {
     const i = this.flowers.findIndex(f => f.id === id); if (i < 0) return; const f = this.flowers[i];

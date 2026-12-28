@@ -38,6 +38,10 @@ Pilih induknya baik-baik. Sekali disilangkan, keduanya habis apa pun hasilnya, d
 
 <sub>Persilangannya permainan: bunganya asli, tapi bukan keturunan kedua induknya. Kelangkaan dihitung dari seberapa jarang spesies itu tercatat di GBIF.</sub>
 
+## Lengkapi almanakmu
+
+Setiap jenis yang pernah kamu dapat masuk ke almanak, dan bisa kamu tanam lagi sesukamu. Yang belum masih berupa siluet hitam. Bunga dari foto dan hasil silang punya bagiannya sendiri, jadi ada dua koleksi yang bisa kamu lengkapi.
+
 ## Rangkai buket untuk seseorang
 
 <img src="docs/buket.jpg" alt="Buket berisi sembilan bunga dengan kertas krem dan pita merah muda">
@@ -48,7 +52,7 @@ Ambil bunga dari kebunmu, dan buketnya tertata sendiri. Kalau ingin beda, geser 
 
 - **Fotomu tetap di perangkatmu.** Kecuali kamu menekan "Kenali bunga ini": saat itu fotonya dikirim ke [Pl@ntNet](https://plantnet.org/) untuk dikenali, dan tidak disimpan.
 - **Tidak perlu email atau kata sandi.** Kebunmu tersimpan di browser.
-- **Mau dibuka di HP juga?** Buat kode kebun, lalu masukkan kodenya di perangkat lain. Nama panggilan, bunga, dan buketmu beserta tulisan kartunya ikut tersimpan di server. Fotomu tidak. Selengkapnya di [kebijakan privasi](https://tandurasa.irfanzharauri.com/privasi).
+- **Mau dibuka di HP juga?** Buat kode kebun, lalu masukkan kodenya di perangkat lain. Nama panggilan, bunga, almanak, dan buketmu beserta tulisan kartunya ikut tersimpan di server. Fotomu tidak. Selengkapnya di [kebijakan privasi](https://tandurasa.irfanzharauri.com/privasi).
 - **Kebunmu tertutup sampai kamu membukanya.** Kalau mau, tampilkan di Taman bersama: orang lain melihat nama panggilan dan 12 bunga terbarumu, tanpa buket dan kartunya. Bisa disembunyikan lagi kapan saja.
 
 <div align="center">

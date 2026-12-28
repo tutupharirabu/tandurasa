@@ -16,14 +16,15 @@ SUNGGUHAN
 - Persilangan menghasilkan satu dari 65 spesies asli: nama ilmiah, suku, dan foto dari Trefle, jumlah catatan temuan dan status IUCN dari GBIF.
 - Buket: tambah, geser, ubah ukuran, putar, buang, ganti kertas dan tisu, kartu, simpan PNG.
 - Kebun dan buket tetap ada setelah halaman dimuat ulang (localStorage).
-- Kode kebun: kebun, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan.
+- Almanak: jenis yang pernah didapat dari foto (63 siluet, ditambah jenis lain yang difoto) dan dari persilangan (65), masing-masing di bagiannya sendiri. Yang sudah terbuka bisa ditanam berkali-kali. Jenis dari foto terbuka walau dipilih sendiri, jadi almanak tidak membuktikan bunganya benar-benar ditemukan.
+- Kode kebun: kebun, almanak, buket, dan nama panggilan disimpan di server dan bisa dibuka di perangkat lain. Foto dan alamat IP tidak disimpan.
 - Taman bersama: kebun pengguna lain yang memilih tampil, mulai dari yang terakhir berubah: 10 kebun sekali muat, paling jauh 50, dan 12 bunga terbaru tiap kebun.
 - Koleksi 12 bunga: nama ilmiah, suku, dan jumlah temuan dari GBIF, fakta singkat dari Wikipedia. Datanya ada di data.js.
 
 SIMULASI (tidak diberi label di layar)
 - Ratih, Bima, Sekar, dan Togar adalah pengguna contoh. Mereka mengisi taman selama kebun sungguhan yang tampil kurang dari empat, atau saat tidak ada jaringan.
 - Foto tidak diubah menjadi model 3D. Warnanya dipakai, dan bentuknya dari jenis yang dikenali, kerabat terdekatnya, atau pilihan pengguna.
-- Persilangan adalah aturan permainan: sifat kedua induk dicampur, lalu dicarikan spesies asli yang mirip. Bunganya bukan keturunan induknya. Kedua induk langsung habis dan tidak bisa dikembalikan.
+- Persilangan adalah aturan permainan: sifat kedua induk dicampur, lalu dicarikan spesies asli yang mirip. Bunganya bukan keturunan induknya. Kedua induk langsung habis dan tidak bisa dikembalikan, tapi jenis yang sudah terbuka di almanak bisa ditanam lagi.
 - Kelangkaan dihitung dari jumlah catatan di GBIF: umum mulai 10.000, jarang mulai 1.000, langka mulai 100, sisanya sangat langka. Artinya jarang tercatat, belum tentu hampir punah.
 - Bunga dari foto di luar 77 jenis yang punya bentuk sendiri memakai bentuk kerabatnya. Ada 52 bentuk tambahan untuk marga dan suku yang umum, juga disetel tangan.
 - Bentuk 3D 65 spesies itu disetel tangan dengan membandingkan fotonya, bukan hasil pindaian.

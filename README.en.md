@@ -38,6 +38,10 @@ Choose the parents carefully. Once you cross them they're gone, whatever you get
 
 <sub>The crossbreeding is a game: the flowers are real, but they aren't actual offspring of the two parents. Rarity is based on how few sightings of a species are recorded on GBIF.</sub>
 
+## Fill your almanac
+
+Every species you've grown goes into your almanac, ready to plant again whenever you like. The rest are just black silhouettes for now. Photo finds and crossbreeds each get their own section, so there are two collections to complete.
+
 ## Make a bouquet for someone
 
 <img src="docs/en/buket.jpg" alt="A bouquet of nine flowers in cream paper with a pink ribbon">
@@ -48,7 +52,7 @@ Add flowers from your garden and the bouquet arranges itself. Want it your way? 
 
 - **Your photos stay on your device.** The one exception is when you hit "Identify this flower": that photo is sent to [Pl@ntNet](https://plantnet.org/) to be identified, and it isn't stored.
 - **No email, no password.** Your garden is saved in your browser.
-- **Want it on your phone too?** Create a garden code and enter it on the other device. Your nickname, flowers, and bouquet, including the card message, are then saved on the server. Your photos aren't. The [privacy policy](https://tandurasa.irfanzharauri.com/privasi) has the details.
+- **Want it on your phone too?** Create a garden code and enter it on the other device. Your nickname, flowers, almanac, and bouquet, including the card message, are then saved on the server. Your photos aren't. The [privacy policy](https://tandurasa.irfanzharauri.com/privasi) has the details.
 - **Your garden is private until you open it up.** If you like, show it in the Community garden: people see your nickname and your 12 newest flowers, but not your bouquet or its card. You can hide it again anytime.
 
 <div align="center">

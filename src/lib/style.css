@@ -40,7 +40,8 @@ dialog :focus-visible{outline-color:var(--ungu)!important}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;text-decoration:none;font-weight:500;border-radius:var(--r)}
 .nav a[aria-current]{color:var(--ground)}
 .nav i{font-style:normal}.nav i{white-space:pre}
-.nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* .ringkas: tombol bertulisan yang di HP tinggal ikonnya, jadi namanya wajib ada di aria-label */
+:is(.nav,.ringkas) svg{display:none;flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav .cta{box-shadow:inset 0 0 0 2px currentColor;margin-left:.4rem}
 .nav .cta[aria-current]{box-shadow:none}
 
@@ -226,7 +227,7 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .setir{position:absolute;left:50%;bottom:.4rem;transform:translateX(-50%);display:flex;width:max-content;background:var(--krem);color:var(--tinta);border-radius:var(--r);white-space:nowrap;padding:0 .2rem}
 .setir .kecil{display:inline-flex;align-items:center;justify-content:center;padding:0 .6rem}
 .sisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));align-content:start;gap:.6rem .2rem}
-.lepas,.rak button,.bunga b{text-wrap:balance;overflow-wrap:anywhere}
+.lepas,.rak button,.bunga b,.grid button{text-wrap:balance;overflow-wrap:anywhere}
 .sisi.kiri{grid-area:kiri}.sisi.kanan{grid-area:kanan}
 /* kolomnya selebar petak, bukan selebar gambar, supaya nama panjang terlipat */
 .lepas{align-content:start;border:0;background:none;color:inherit;padding:.2rem;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;line-height:1.15;font-size:.9375rem;touch-action:pan-x pan-y;cursor:grab;border-radius:var(--r)}
@@ -272,6 +273,18 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
 .pick{background:var(--langit);padding:1.8rem;position:relative}.pick h2{font-size:2rem;margin-right:3rem}.pick>p{margin:.5rem 0 1rem}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:1.1rem}
 .grid button{border:0;background:none;border-radius:var(--r);padding:.6rem .3rem;display:grid;justify-items:center;gap:.3rem;line-height:1.2;font-weight:500}.grid button:hover{background:#fff}.grid canvas{width:98px;height:98px}
+/* almanak: tingginya tetap, supaya pindah bagian tidak mengubah ukuran dialog. Judul dan saringannya menempel selama digulir */
+#almanak{height:min(40rem,calc(100dvh - 2rem));background:var(--langit)}
+#almanak .pick{--pinggir:1.8rem;padding:0 var(--pinggir) var(--pinggir)}
+#almanak .atas{position:sticky;top:0;z-index:4;margin-inline:calc(-1 * var(--pinggir));padding:.8rem var(--pinggir) .6rem;background:var(--langit)}
+#almanak h2{display:flex;align-items:center;min-height:44px;margin-bottom:.4rem}
+#almanak .pick>p{margin:.2rem 0 0}#almanak a.link{display:inline-flex;align-items:center}
+/* bunga, nama, dan label berbagi garis satu baris, dan nama selalu disediakan dua baris, jadi jarak di dalam dan antar baris sama. Baris yang semuanya siluet tidak menyisakan tempat nama */
+#almanak .grid{row-gap:0;margin-top:.2rem}
+#almanak .grid>*{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:0;place-items:center;padding:1rem .3rem;scroll-margin-top:11rem} /* yang difokuskan tidak tertutup bagian yang menempel */
+#almanak .grid span{display:flex;align-items:center;min-height:2.4em}#almanak .grid .lencana{grid-row:3;margin-top:.25rem}
+.terkunci canvas{filter:brightness(0)}
+#almanak .lencana[data-tingkat=Jarang]{background:var(--krem)} /* --langit sama dengan latar dialog ini */
 .kartu{display:grid;grid-template-columns:1fr 1fr}.kartu .lihat{background:var(--daun);display:grid;place-items:center;padding:1rem}.kartu .lihat canvas{width:100%;max-height:78vh;object-fit:contain;aspect-ratio:4/5;border-radius:var(--r-kecil)}
 #beres{scroll-margin-bottom:1.2rem}.kartu form{padding:2rem;display:grid;gap:1rem;align-content:start}.kartu h2{font-size:2.2rem}
 #toast{position:fixed;inset:auto auto 1.6rem 50%;margin:0;border:0;overflow:visible;transform:translate(-50%,160%);background:var(--tinta);color:#fff;border-radius:var(--r);padding:.45rem .6rem .45rem 1.1rem;min-height:50px;display:flex;align-items:center;gap:.8rem;transition:transform .3s var(--out),visibility .3s;max-width:calc(100vw - 2rem);visibility:hidden}
@@ -292,6 +305,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
 }
 @media (max-width:720px){
   .bentuk{flex-wrap:nowrap}
+  #almanak .pick{--pinggir:1.1rem}#almanak .grid>*{padding-inline:0}#almanak .lencana{padding-inline:.3rem} /* "Sangat langka" tetap sebaris di tiga kolom */
   /* --dock: tinggi navigasi yang melayang beserta jaraknya dari tepi bawah layar */
   :root{--tepi:max(.6rem,env(safe-area-inset-bottom));--dock:calc(54px + .75rem + var(--tepi))}
   html{scroll-padding-bottom:calc(var(--dock) + 1rem)}

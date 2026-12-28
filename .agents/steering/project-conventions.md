@@ -30,7 +30,7 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 
 ## Penyimpanan
 
-- **Tanpa kode:** nama, kebun, dan buket hanya di browser itu.
+- **Tanpa kode:** nama, kebun, almanak, dan buket hanya di browser itu.
 - **Dengan kode:** disalin ke server dan digabung dengan perangkat lain yang memakai kode sama. Tidak ada email, kata sandi, atau IP.
   <!-- 2026-12-26: "ip ga usah disimpan tapi simpan session kebunnya di browser masing masing pengguna" -->
 - **Tampil di Taman bersama:** pilihan terpisah yang awalnya mati, dan butuh kode kebun. Keluar tidak menyembunyikannya.
@@ -50,6 +50,7 @@ Daftar lengkap dan sumber data ada di `catatan.txt`. Kalau sebuah simulasi menja
 | Hasil silang | nama spesiesnya | `kid.sp`, dari `SPESIES` |
 | Jumlah catatan temuan di GBIF | Umum, Jarang, Langka, Sangat langka | `kelangkaan()` |
 | 12 bunga yang bisa langsung ditanam | koleksi | `PRESET` |
+| Jenis yang pernah didapat dan bisa ditanam lagi, dari foto dan dari persilangan secara terpisah | almanak; yang belum tampil sebagai siluet hitam | `kebun.almanak`, `almanak.js` |
 | Rahasia pembuka kebun permanen | kode kebun | `kode`, 12 karakter; di layar `MEKAR-XXXX-XXXX-XXXX` |
 | Isi terakhir yang sama di server dan perangkat | tidak ditampilkan | catatan, `kebun.sinkron` |
 | Mencabut bunga | Cabut | `cabut()`, bisa dikembalikan dari `bin` |
@@ -89,5 +90,5 @@ Mengubah satu saja menimbulkan bug yang tidak tertangkap build.
 | Bunga merek `HERO` | `bunga/data.js`, tiga berkas logo di `DESIGN.md` §1 |
 | Spesies hasil silang | `FOTO` di `scripts/katalog.js`, `BENTUK` dan `NAMA` di `bunga/spesies.js`, lalu `npm run katalog` |
 | Bentuk bunga di luar katalog | `BENTUK_LAIN`, `MARGA`, `SUKU`, dan `PILIHAN` di `bunga/bentuk.js`; jumlahnya juga di `structure.md` dan `catatan.txt` |
-| Jenis yang bisa dipilih sendiri di layar foto | `NAMA` di `scripts/umum.js`, lalu `node scripts/umum.js`; tiap bentuk di `bentuk.js` minimal punya satu jenis |
+| Jenis yang bisa dipilih sendiri di layar foto, dan siluet bagian foto di almanak | `NAMA` di `scripts/umum.js`, lalu `node scripts/umum.js`; tiap bentuk di `bentuk.js` minimal punya satu jenis; jumlahnya di `catatan.txt` |
 | Token `:root` | `style.css`, `design/themes/tandurasa/tokens.json`, `DESIGN.md` |
