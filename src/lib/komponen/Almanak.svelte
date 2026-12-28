@@ -6,7 +6,9 @@
   import { luncur } from '../luncur.js';
   import { namaTingkat, sebut } from '../nama.js';
   import { presetFlower, tingkat } from '../simpanan.js';
+  import Akun from './Akun.svelte';
   import Dialog from './Dialog.svelte';
+  import Ingat from './Ingat.svelte';
   import Lencana from './Lencana.svelte';
   import Sprite from './Sprite.svelte';
 
@@ -19,7 +21,7 @@
   const KOLEKSI = TREFLE_SAMPLE.data.map(s => ({ k: s.slug, buka: true, f: presetFlower(s.slug) }));
 
   let { onclose } = $props();
-  let pilih = $state('koleksi');
+  let pilih = $state('koleksi'), menyimpan = $state(false);
   const isi = $derived(pilih === 'koleksi' ? KOLEKSI : bagian(kebun.almanak, pilih));
   const terbuka = $derived(isi.filter(e => e.buka).length);
 </script>
@@ -34,6 +36,7 @@
           {#each BAGIAN as [k, label, ikon] (k)}<button type="button" class="chip ringkas" aria-label={tr(...label)} aria-pressed={pilih === k} onclick={e => { pilih = k; e.currentTarget.closest('dialog').scrollTop = 0; }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ikon}/></svg><span>{tr(...label)}</span></button>{/each}
         </div>
       </div>
+      <Ingat singkat onbuka={() => { menyimpan = true; }} />
       {#if pilih === 'koleksi'}
         <p>{tr('Ada 12 jenis. Ketuk satu untuk langsung menanamnya.', '12 species, ready whenever you are. Tap one to plant it.')}</p>
       {:else}
@@ -56,3 +59,4 @@
     </div>
   {/snippet}
 </Dialog>
+{#if menyimpan}<Akun onclose={() => { menyimpan = false; }} />{/if}

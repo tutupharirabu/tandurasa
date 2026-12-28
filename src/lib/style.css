@@ -131,6 +131,8 @@ body:is([data-view=silang],[data-view=buket]) .nav a[aria-current]::before{box-s
 .lencana:is([data-tingkat=Jarang],[data-tingkat=Langka],[data-tingkat="Sangat langka"]){border-color:transparent;color:var(--tinta);background:var(--langit)}.lencana[data-tingkat=Langka]{background:var(--lila)}.lencana[data-tingkat="Sangat langka"]{background:var(--mentega)}
 .hasil .lencana{padding:.3rem .8rem;border-radius:var(--r);font-size:1rem}
 .simpanan{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+/* pengingat bagi yang belum punya kode kebun, di Kebunku dan almanak */
+.ingat{max-width:34rem;margin-top:1rem;padding:.8rem 1rem .2rem;border-radius:var(--r);background:var(--krem);color:var(--tinta)}.ingat p{max-width:none;margin:0}#almanak .ingat{margin:.2rem 0 .8rem}
 /* tanah larik terakhir diteruskan sampai bawah; 1px-nya menutup celah pembulatan */
 .kaki{margin-top:-1px;padding:.6rem clamp(1rem,3vw,2.5rem) 1rem;min-height:6rem;flex:1;background:var(--crayon) 0 calc(1px - 7.4rem),var(--s);color:var(--krem)}.kaki :focus-visible{outline-color:var(--mentega)}
 .layang{position:fixed;right:clamp(1rem,3vw,2.5rem);bottom:1.4rem;z-index:10;width:52px;height:52px;border:0;border-radius:var(--r);background:var(--krem);color:var(--tinta);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:background-color .16s}.layang:hover{background:var(--mentega)}

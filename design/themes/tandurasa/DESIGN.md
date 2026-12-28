@@ -175,6 +175,7 @@ Gaya gambarnya:
 | `Tanya` | Konfirmasi. Fokus awal di "Batal" |
 | Toast lewat `beri()` | Hasil tindakan, dengan tombol pengembali kalau ada yang dihapus |
 | `Gagal` | Simpanan gagal. Menetap sampai berhasil lagi |
+| `Ingat` | Pengingat menetap di Kebunku dan almanak bagi yang belum punya kode kebun. Tidak bisa ditutup, tidak menyela, dan hilang begitu kodenya ada |
 
 ## 6. Gerak
 
@@ -234,7 +235,7 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Menanam sebelum ada jenisnya | Daftar jenis langsung terbuka, atau pesan untuk memilih salah satu calon kalau sudah ada |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
-| Belum punya kode kebun | "tersimpan di peramban ini saja" dengan "Simpan permanen" di Kebunku. Tidak pernah memaksa |
+| Belum punya kode kebun | `Ingat` di Kebunku dan di atas isi almanak, dengan "Simpan permanen" (di Kebunku juga "Punya kode kebun?"). Selalu tampil sampai kodenya dibuat, tidak pernah sebagai pop up <!-- 2026-12-28: "ingatkan terus pengguna yang belum punya kode kebun untuk menyimpan permanen"; "bukan pop up berulang, dan hilang setelah kodenya dibuat" --> |
 | Tanpa jaringan | "akan dikirim ke kebun permanenmu begitu tersambung". Semua tetap bisa dipakai |
 | Sesi habis | Penjelasan di Kebunku, kebun di perangkat tetap ada |
 | Simpanan rusak | Toast menyebut jumlah yang dilewati, salinan aslinya disimpan |

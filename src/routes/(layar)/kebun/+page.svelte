@@ -7,13 +7,15 @@
   import BungaTombol from '#lib/komponen/BungaTombol.svelte';
   import Detail from '#lib/komponen/Detail.svelte';
   import Almanak from '#lib/komponen/Almanak.svelte';
+  import Ingat from '#lib/komponen/Ingat.svelte';
   import Tanya from '#lib/komponen/Tanya.svelte';
 
   let buka = $state.raw(null), memilih = $state(false), bertanya = $state(false), kode = $state(null); // kode: null | 'simpan' | 'masuk'
   const fl = $derived(kebun.flowers), k = $derived(phone.current ? 3 : sedang.current ? 4 : 6);
   // Selalu ada minimal satu lubang kosong, dan paling sedikit dua larik. Larik kosong lebih pendek, jadi kebun kosong dapat empat.
   const larik = $derived(Array.from({ length: Math.max(fl.length ? 2 : 4, Math.ceil((fl.length + 1) / k)) }, (_, r) => Array.from({ length: k }, (_, c) => r * k + c)));
-  const tempat = $derived(akun.keadaan === 'kebesaran' ? tr('tapi terlalu banyak untuk disimpan permanen. Yang baru hanya ada di peramban ini.', "but that's too many to save for good. New ones are only in this browser.") : akun.keadaan === 'tertunda' ? tr('dan akan dikirim ke kebun permanenmu begitu tersambung.', "and they'll be added to your saved garden once you're back online.") : akun.kode ? tr('tersimpan permanen.', 'saved for good.') : tr('tersimpan di peramban ini saja.', 'saved in this browser only.'));
+  // Tanpa kode, soal penyimpanan diurus Ingat.
+  const tempat = $derived(akun.keadaan === 'kebesaran' ? tr(', tapi terlalu banyak untuk disimpan permanen. Yang baru hanya ada di peramban ini.', ", but that's too many to save for good. New ones are only in this browser.") : akun.keadaan === 'tertunda' ? tr(', dan akan dikirim ke kebun permanenmu begitu tersambung.', ", and they'll be added to your saved garden once you're back online.") : akun.kode ? tr(', tersimpan permanen.', ', saved for good.') : '.');
   const tercabut = $derived(kebun.bin.reduce((q, b) => q + b.length, 0));
   const tanah = r => r % 2 ? '#5A2E12' : '#4B2318';
 </script>
@@ -22,12 +24,11 @@
 
 <div class="kepala">
   <div><h1>{tr('Kebunku', 'My garden')}</h1>
-    <p>{kebun.nama ? tr(`Halo, ${kebun.nama}. `, `Hi, ${kebun.nama}. `) : ''}{fl.length ? tr(`${angka(fl.length)} bunga tumbuh di sini, `, `${angka(fl.length)} ${fl.length === 1 ? 'flower grows' : 'flowers grow'} here, `) + tempat : tr('Tanahnya masih kosong. Mulai dengan satu bunga dari almanak, atau foto bunga di dekatmu.', 'Nothing planted yet. Start with a flower from the almanac, or a photo of one near you.')}</p>
+    <p>{kebun.nama ? tr(`Halo, ${kebun.nama}. `, `Hi, ${kebun.nama}. `) : ''}{fl.length ? tr(`${angka(fl.length)} bunga tumbuh di sini`, `${angka(fl.length)} ${fl.length === 1 ? 'flower grows' : 'flowers grow'} here`) + tempat : tr('Tanahnya masih kosong. Mulai dengan satu bunga dari almanak, atau foto bunga di dekatmu.', 'Nothing planted yet. Start with a flower from the almanac, or a photo of one near you.')}</p>
     {#if akun.berakhir}<p>{tr('Perangkat ini tidak lagi tersambung ke kebun permanenmu. Masukkan kodemu untuk menyambungkannya.', 'This device is no longer connected to your saved garden. Enter your garden code to reconnect.')}</p>{/if}
-    <div class="simpanan">
-      {#if akun.kode}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>{tr('Lihat kode kebun', 'Show garden code')}</button>
-      {:else}{#if !akun.berakhir}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>{tr('Simpan permanen', 'Save for good')}</button>{/if}<button type="button" class="link" onclick={() => { kode = 'masuk'; }}>{tr('Punya kode kebun?', 'Have a garden code?')}</button>{/if}
-    </div>
+    {#if akun.kode}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>{tr('Lihat kode kebun', 'Show garden code')}</button>
+    {:else if akun.berakhir}<button type="button" class="link" onclick={() => { kode = 'masuk'; }}>{tr('Punya kode kebun?', 'Have a garden code?')}</button>{/if}
+    <Ingat onbuka={k => { kode = k; }} />
   </div>
   <!-- Selama kebunnya kosong tetap bertulisan di HP juga, karena ini langkah pertama pengguna baru. -->
   <div class="aksi">

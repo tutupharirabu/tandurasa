@@ -19,9 +19,11 @@
   }
   async function salin() { try { await navigator.clipboard.writeText(akun.kode); beri(tr('Kode kebun disalin.', 'Garden code copied.')); } catch { salah = tr('Kode tidak bisa disalin otomatis. Tandai kodenya, lalu salin sendiri.', "Couldn't copy the code automatically. Select it, then copy it yourself."); } }
   async function gantiKe(v) { mengetik = v; salah = ''; if (v) { await tick(); kotak.focus(); } }
+  // Tombol pembukanya (Ingat) hilang begitu kodenya jadi, jadi fokus dipindah ke almanak di belakangnya atau ke isi halaman.
+  async function tertutup() { onclose(); await tick(); if (document.activeElement === document.body) document.querySelector('dialog[open] .tutup, #view')?.focus({ preventScroll: true }); }
 </script>
 
-<Dialog id="akun" judul="a-title" {onclose}>
+<Dialog id="akun" judul="a-title" onclose={tertutup}>
   {#snippet children(tutup)}
     <button type="button" class="tutup" onclick={tutup} aria-label={tr('Tutup', 'Close')}>×</button>
     <div class="akun">
