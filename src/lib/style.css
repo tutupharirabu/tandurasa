@@ -218,7 +218,8 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 
 /* buket */
 .rangkai{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,auto) minmax(9rem,1fr);grid-template-areas:"alat alat alat" "kiri pentas kanan" "bawah bawah bawah";gap:.4rem 1rem;padding:0 clamp(1rem,3vw,2.5rem) 1rem}
-.alat{grid-area:alat;padding-inline:0}.alat p{max-width:52ch}.alat>div:last-child{display:flex;flex-wrap:wrap;gap:.6rem}
+.rangkai{--panel:color-mix(in srgb,var(--daun) 72%,var(--tinta))}
+.alat{grid-area:alat;padding-inline:0}.alat p{max-width:52ch}.alat>div:last-child{display:flex;flex-wrap:wrap;gap:.6rem;font-variant-numeric:tabular-nums}.perkakas{display:contents}
 .kecil{min-height:44px;min-width:44px;padding:0 .75rem;border:0;border-radius:var(--r);background:transparent;color:inherit;font-weight:500}.kecil:hover{background:color-mix(in srgb,currentColor 14%,transparent)}.kecil:disabled{opacity:.4;cursor:default;background:none}
 .btn.alt[aria-expanded=true]{background:var(--krem);color:var(--tinta);box-shadow:none}
 .pentas{grid-area:pentas;position:sticky;top:1rem;place-self:start center}
@@ -235,7 +236,7 @@ textarea.teks{min-height:7.5rem;resize:vertical;line-height:1.45}
 .lepas[aria-disabled=true]{opacity:.45;cursor:not-allowed}.ajak{display:grid;gap:.8rem;justify-items:start;align-content:center}
 .lepas{position:relative}.lepas::after{content:"+";position:absolute;top:.3rem;left:calc(50% + 22px);width:24px;height:24px;border-radius:50%;background:var(--krem);color:var(--tinta);display:grid;place-items:center;font:600 1.125rem/1 var(--sans);pointer-events:none}.lepas[aria-disabled=true]::after{display:none}
 /* melayang di bawah layar selama digulir, lalu berhenti di tempatnya sendiri di ujung halaman */
-.bawah{--panel:color-mix(in srgb,var(--daun) 72%,var(--tinta));grid-area:bawah;position:sticky;bottom:1rem;z-index:3;justify-self:center;max-width:100%;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;justify-content:center;align-items:center;padding:.6rem .6rem .6rem 1.2rem;border-radius:var(--r);background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.bawah{grid-area:bawah;position:sticky;bottom:1rem;z-index:3;justify-self:center;max-width:100%;display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;justify-content:center;align-items:center;padding:.6rem .6rem .6rem 1.2rem;border-radius:var(--r);background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.28)}
 .pilihwarna{display:contents}
 html:has(.bawah){scroll-padding-bottom:7rem}body:has(.bawah) #toast{bottom:7rem}
 .swatch{display:flex;align-items:center;gap:.4rem}.swatch legend{float:left;margin:0 .5rem 0 0;line-height:44px}
@@ -306,6 +307,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
 @media (max-width:720px){
   .bentuk{flex-wrap:nowrap}
   #almanak .pick{--pinggir:1.1rem}#almanak .grid>*{padding-inline:0}#almanak .lencana{padding-inline:.3rem} /* "Sangat langka" tetap sebaris di tiga kolom */
+  .ringkas{display:inline-flex;align-items:center;justify-content:center;min-width:3.25rem}.chip.ringkas{padding:0}.btn.ringkas{padding-inline:.8rem}.ringkas svg{display:block}.ringkas span{display:none}
+  /* tombol tanam di Kebunku bertumpuk di atas .layang (52px), dengan gaya yang sama */
+  .kepala>.aksi:has(.ringkas){position:fixed;right:clamp(1rem,3vw,2.5rem);bottom:calc(var(--dock) + .75rem + 52px + .5rem);z-index:10;display:grid;gap:.5rem}
+  .kepala>.aksi .ringkas{width:52px;height:52px;padding:0;background:var(--krem);color:var(--tinta);box-shadow:0 8px 20px rgba(0,0,0,.28)}.kepala>.aksi .ringkas:hover{background:var(--mentega)}
   /* --dock: tinggi navigasi yang melayang beserta jaraknya dari tepi bawah layar */
   :root{--tepi:max(.6rem,env(safe-area-inset-bottom));--dock:calc(54px + .75rem + var(--tepi))}
   html{scroll-padding-bottom:calc(var(--dock) + 1rem)}
@@ -330,12 +335,17 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;margin:0}dt{opac
   .meja{grid-template-columns:1fr 1fr;align-items:end}.induk canvas,.induk .nihil{width:132px}.induk .nihil{padding:.8rem}.induk b{font-size:1.125rem}.hasil{grid-column:1/-1;grid-row:2;min-height:6rem}.menunggu{bottom:4rem}.hasil .hidup{max-height:38vh}
   /* buketnya menempel di atas selama kartu diisi */
   .kartu .lihat{position:sticky;top:0;z-index:2;padding:.6rem}.kartu .lihat canvas{width:auto;height:min(40dvh,22rem)}.kartu form{padding:1.2rem;scroll-padding-top:42dvh}
-  .alat>div:last-child{gap:.4rem}.alat .btn{padding-inline:.8rem}
+  /* jumlah tangkai di bawah petunjuknya */
+  .rangkai{grid-template-areas:"judul" "petunjuk" "jumlah" "pentas" "kiri" "bawah"}
+  .alat,.alat>div,.alat>div:last-child{display:contents}.alat h1{grid-area:judul;margin-top:1.2rem}.alat p{grid-area:petunjuk;margin:0}.alat>div>.btn{grid-area:jumlah;justify-self:start}.daftar{grid-area:jumlah}
+  /* alat lain melayang di kanan bawah buket, dekat deretan bunganya. 11.2rem: tinggi panel bungkus dan jaraknya, supaya tidak tertutup sebelum digulir */
+  .perkakas{grid-area:pentas;place-self:end;position:sticky;bottom:calc(var(--dock) + 11.2rem);z-index:2;display:grid;padding:.2rem;border-radius:var(--r);background:var(--panel);box-shadow:0 12px 30px rgba(0,0,0,.28)}.perkakas .btn{min-width:44px;min-height:44px;padding:0;box-shadow:none}
+  .rangkai:has(.setir:not([hidden])) .perkakas{margin-bottom:3.4rem} /* di atas alat bunga terpilih */
   .setir .kecil{padding:0 .4rem}
   .ilustrasi{width:min(17rem,34dvh)}
 }
 /* semua sapaan muat dua baris, jadi formulirnya tidak bergeser saat kalimatnya berganti */
 @media (max-width:433px){.hero h1{font-size:10.7vw}}
-@media (max-width:350px){.setir .kecil{padding:0 .3rem;min-width:40px}}
+@media (max-width:350px){.setir .kecil{padding:0 .3rem;min-width:40px}.ringkas{min-width:44px}.saring{gap:.4rem}}
 @media (max-height:500px){#field{top:max(32dvh,250px - 30dvh)}.pojok{position:relative;right:auto;bottom:auto;justify-content:center;padding:1rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

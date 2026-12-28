@@ -97,11 +97,13 @@
     <div class="kepala alat">
       <div><h1>{tr('Rangkai buket', 'Arrange a bouquet')}</h1><p>{tr('Ketuk bunga untuk menambah. Seret di buket untuk menggeser, ketuk satu bunga untuk mengaturnya.', 'Tap a flower to add it. Drag inside the bouquet to move flowers, then tap one to adjust it.')}</p></div>
       <div>
-        <button type="button" class="btn alt" bind:this={undo} disabled={!R.past.length} onclick={mundur}>{tr('Urungkan', 'Undo')}</button>
-        <button type="button" class="btn alt" bind:this={redo} disabled={!R.next.length} onclick={maju}>{tr('Ulangi', 'Redo')}</button>
-        <button type="button" class="btn alt" disabled={n < 2} onclick={acak}>{tr('Acak susunan', 'Shuffle')}</button>
-        <button type="button" class="btn alt" disabled={!n} onclick={() => { bertanya = true; }}>{tr('Mulai lagi', 'Start over')}</button>
-        <button type="button" class="btn alt" bind:this={dalam} disabled={!n} aria-expanded={terbuka} onclick={() => { terbuka = !terbuka; }}>{tr(`Dalam buket (${n}/${MAX})`, `In bouquet (${n}/${MAX})`)}</button>
+        <div class="perkakas">
+          <button type="button" class="btn alt ringkas" aria-label={tr('Urungkan', 'Undo')} bind:this={undo} disabled={!R.past.length} onclick={mundur}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span>{tr('Urungkan', 'Undo')}</span></button>
+          <button type="button" class="btn alt ringkas" aria-label={tr('Ulangi', 'Redo')} bind:this={redo} disabled={!R.next.length} onclick={maju}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H10a5.5 5.5 0 0 0 0 11h3"/></svg><span>{tr('Ulangi', 'Redo')}</span></button>
+          <button type="button" class="btn alt ringkas" aria-label={tr('Acak susunan', 'Shuffle')} disabled={n < 2} onclick={acak}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l9 10h5M3 17h4l3-3.3M13 10.3 16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>{tr('Acak susunan', 'Shuffle')}</span></button>
+          <button type="button" class="btn alt ringkas" aria-label={tr('Mulai lagi', 'Start over')} disabled={!n} onclick={() => { bertanya = true; }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>{tr('Mulai lagi', 'Start over')}</span></button>
+        </div>
+        <button type="button" class="btn alt ringkas" aria-label={tr(`Dalam buket ${n}/${MAX}`, `In bouquet ${n}/${MAX}`)} bind:this={dalam} disabled={!n} aria-expanded={terbuka} onclick={() => { terbuka = !terbuka; }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>{tr('Dalam buket', 'In bouquet')}</span>{n}/{MAX}</button>
       </div>
     </div>
     {#if terbuka}

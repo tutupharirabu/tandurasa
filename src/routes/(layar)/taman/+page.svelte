@@ -27,7 +27,8 @@
   import Detail from '#lib/komponen/Detail.svelte';
   import Ilustrasi from '#lib/komponen/Ilustrasi.svelte';
 
-  const SARING = ['Semua', 'Umum', 'Jarang', 'Langka', 'Sangat langka'];
+  // Di HP tingkatnya tampil sebagai satu sampai empat bunga: makin langka, makin banyak.
+  const KUNTUM = { Umum: [[12, 12]], Jarang: [[6.5, 12], [17.5, 12]], Langka: [[12, 6.8], [6.5, 17], [17.5, 17]], 'Sangat langka': [[6.5, 6.5], [17.5, 6.5], [6.5, 17.5], [17.5, 17.5]] };
   const SOIL = ['#4B2318', '#3B2A4E', '#5A2E12', '#23453B', '#4A1B2C'], BAND = ['#CDBDF0', '#F6CF57', '#A9D3EE', '#F3A98C', '#8FD0BE'];
   // Pengguna contoh mengisi taman selama kebun sungguhan masih sedikit.
   const RAMAI = 4;
@@ -58,7 +59,8 @@
 <div class="kepala">
   <div><h1>{tr('Taman bersama', 'Community garden')}</h1><p>{tr('Buka satu bunga untuk melihatnya dari segala sisi.', 'Open a flower to see it from every side.')}</p></div>
   <div class="saring" role="group" aria-label={tr('Saring bunga', 'Filter flowers')} {@attach luncur(filt.o)}>
-    {#each SARING as k (k)}<button type="button" class="chip" aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}>{k === 'Semua' ? tr('Semua', 'All') : namaTingkat(k)}</button>{/each}
+    <button type="button" class="chip" aria-pressed={filt.o === 'Semua'} onclick={() => { filt.o = 'Semua'; }}>{tr('Semua', 'All')}</button>
+    {#each Object.entries(KUNTUM) as [k, letak] (k)}<button type="button" class="chip ringkas" aria-label={namaTingkat(k)} aria-pressed={filt.o === k} onclick={() => { filt.o = k; }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d={letak.map(([x, y]) => `M${x - 1.7} ${y - 1.7}a2 2 0 1 1 3.4 0a2 2 0 1 1 0 3.4a2 2 0 1 1-3.4 0a2 2 0 1 1 0-3.4Z`).join('')}/></svg><span>{namaTingkat(k)}</span></button>{/each}
     <div class="kotakcari"><input class="cari" type="search" aria-label={tr('Cari nama bunga', 'Find a flower by name')} placeholder={tr('Cari nama bunga', 'Find a flower')} bind:value={filt.q} bind:this={cari}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.3 15.3 20 20"/></svg></div>
   </div>
 </div>
@@ -75,7 +77,7 @@
     <Ilustrasi adegan={kaca} />
     <div class="kosong">
       <h2>{tr('Tidak ada bunga yang cocok', 'No matching flowers')}</h2>
-      <p>{q ? tr(`Tidak ada nama yang mengandung "${filt.q.trim()}" di saringan ini.`, `No name contains "${filt.q.trim()}" in this filter.`) : tr('Belum ada bunga dengan tingkat kelangkaan ini.', 'No flowers of this rarity yet.')}</p>
+      <p>{q ? tr(`Tidak ada nama yang mengandung "${filt.q.trim()}" di saringan ini.`, `No name contains "${filt.q.trim()}" in this filter.`) : tr(`Belum ada bunga dengan tingkat kelangkaan "${namaTingkat(filt.o)}".`, `No flowers marked "${namaTingkat(filt.o)}" yet.`)}</p>
       <div class="aksi"><button type="button" class="btn" onclick={() => { filt.o = 'Semua'; filt.q = ''; cari.focus(); }}>{tr('Tampilkan semua bunga', 'Show all flowers')}</button>{#if lagi}{@render tambah()}{/if}</div>
       {@render tersendat()}
     </div>

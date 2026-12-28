@@ -29,7 +29,11 @@
       {:else}{#if !akun.berakhir}<button type="button" class="link" onclick={() => { kode = 'simpan'; }}>{tr('Simpan permanen', 'Save for good')}</button>{/if}<button type="button" class="link" onclick={() => { kode = 'masuk'; }}>{tr('Punya kode kebun?', 'Have a garden code?')}</button>{/if}
     </div>
   </div>
-  <div class="aksi"><button type="button" class="btn" onclick={() => { memilih = true; }}>{tr('Tanam dari koleksi', 'Plant from the collection')}</button><a class="btn alt" href="/foto">{tr('Tanam dari foto', 'Plant from a photo')}</a></div>
+  <!-- Selama kebunnya kosong tetap bertulisan di HP juga, karena ini langkah pertama pengguna baru. -->
+  <div class="aksi">
+    <button type="button" class={['btn', fl.length && 'ringkas']} aria-label={tr('Tanam dari almanak', 'Plant from the almanac')} onclick={() => { memilih = true; }}>{#if fl.length}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.5V6a2 2 0 0 1 2-2h12v16H7.5a2.5 2.5 0 0 1 0-5H19M11 8.5a1.2 1.2 0 1 1 2 0a1.2 1.2 0 1 1 0 2a1.2 1.2 0 1 1-2 0a1.2 1.2 0 1 1 0-2Z"/></svg>{/if}<span>{tr('Tanam dari almanak', 'Plant from the almanac')}</span></button>
+    <a class={['btn alt', fl.length && 'ringkas']} href="/foto" aria-label={tr('Tanam dari foto', 'Plant from a photo')}>{#if fl.length}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/></svg>{/if}<span>{tr('Tanam dari foto', 'Plant from a photo')}</span></a>
+  </div>
 </div>
 <div class="lahan">
   {#each larik as baris, r (r)}

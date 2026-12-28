@@ -55,7 +55,7 @@
     <h2>Deleting your data</h2>
     <ul>
       <li>In My garden, press the trash button to empty your garden.</li>
-      <li>In Bouquet, press "Start over" to delete the bouquet and its card message.</li>
+      <li>In Bouquet, press "Start over" (the trash icon on phones) to delete the bouquet and its card message.</li>
       <li>On the home page, clear your nickname, then enter the garden.</li>
     </ul>
     <p>If your device is connected to a garden code, that content is removed from the server too. Database backups may still hold it for up to 30 days.</p>
@@ -115,7 +115,7 @@
     <h2>Menghapus datamu</h2>
     <ul>
       <li>Di Kebunku, tekan tombol tempat sampah untuk mengosongkan kebun.</li>
-      <li>Di Buket, tekan "Mulai lagi" untuk menghapus buket dan tulisan kartunya.</li>
+      <li>Di Buket, tekan "Mulai lagi" (di HP, ikon tempat sampah) untuk menghapus buket dan tulisan kartunya.</li>
       <li>Di halaman depan, kosongkan nama panggilanmu, lalu masuk ke taman.</li>
     </ul>
     <p>Kalau perangkatmu tersambung ke kode kebun, isi itu ikut terhapus dari server. Cadangan database masih bisa memuatnya sampai 30 hari.</p>

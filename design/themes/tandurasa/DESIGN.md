@@ -69,7 +69,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 - Radius: `--r` 10px untuk kontrol, `--r-kecil` 6px untuk label dan swatch, `--r-besar` 16px untuk dialog. Di halaman depan, tautan di atas bunga diberi latar `--krem` (`.punya`) supaya terbaca. Lingkaran hanya untuk lubang tanam, tanda plus, dan pin foto. Ujung melengkung penuh hanya untuk dock HP dan pilnya.
 - Garis kontrol 2px `currentColor`.
 - Tepi kiri dan kanan halaman `clamp(1rem,3vw,2.5rem)`.
-- Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar` dan `.bawah` (pilihan bungkus) di buket, serta `.layang` di kebun.
+- Bayangan jatuh hanya untuk yang melayang di atas isi layar: `.daftar`, `.bawah` (pilihan bungkus), dan `.perkakas` (alat buket di HP) di buket, serta `.layang` di kebun.
 - Baris kebun yang berisi bunga diberi jarak 3rem dari baris di atasnya, supaya bunga tinggi tidak menutupi label.
   <!-- 2026-12-26: "buat jaraknya agak lebih renggang dong sehingga bisa lebih tampak per bunga nya" -->
 
@@ -78,7 +78,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 | ≤ 1000px (hanya di `media.js`) | Kebun 4 kolom, dari 6 |
 | ≤ 900px | Buket jadi satu kolom, bunga pindah ke bawahnya |
 | ≤ 720px | Navigasi jadi dock `--tinta` yang melayang di bawah layar dengan ujung melengkung penuh (99px, juga pilnya), dengan ikon, label, dan pil `--mentega` untuk yang aktif. Jaraknya dari bawah dipakai bersama lewat `--dock`. Kebun 3 kolom, dialog satu kolom |
-| ≤ 350px | Alat buket dirapatkan |
+| ≤ 350px | Alat buket dan tombol `.ringkas` dirapatkan |
 
 Di layar kosong berilustrasi (`.bergambar`), gambar berada di tengah sisa layar dengan teks dan tombol rata tengah di bawahnya; judul layar seperti "Rangkai buket" tetap di kiri atas <!-- 2026-12-26: "taruh ditengah ga sih maksudku ini" -->. Tingginya mengikuti tinggi layar dikurangi `--sisa` (tinggi semua yang bukan gambar, diisi per layar), dan di 1280x720 maupun 390x844 judul, teks, dan kedua tombol tetap terlihat tanpa menggulir. Ukuran gambar ikut `viewBox`, jadi tempatnya sudah dipesan dan tidak ada geser tata letak.
 
@@ -94,6 +94,7 @@ Menutup dialog?
 └── Tidak
     ├── Alat yang menempel di buket atau di daftarnya? → .kecil
     ├── Saringan yang bisa aktif? → .chip dengan aria-pressed
+    │   (deretan tombol yang tidak muat sebaris di HP: tambah .ringkas, lihat di bawah)
     ├── Mengosongkan kebun? → .layang, ikon melayang `--krem` di kanan bawah (terbaca di atas tanah) dengan aria-label dan title
     ├── Tindakan sampingan atau yang mengurangi isi? → .link
     ├── Tindakan utama layar?
@@ -105,6 +106,11 @@ Menutup dialog?
 <!-- 2026-12-26: "kosongkan kebun itu ganti dengan button flying aja dengan ikon alih alih tulisan" -->
 
 `.big` hanya memperbesar `.btn` untuk langkah penutup sebuah alur. Tidak ada gaya tombol umum lain.
+
+`.ringkas` ditambahkan ke `.chip` atau `.btn` yang berderet: di HP hanya ikon bergarisnya yang tampil, di layar lebar hanya tulisannya. Namanya wajib ada di `aria-label`. Dipakai di bagian almanak, alat buket (jumlah tangkainya tetap tampil), saringan taman, yang menandai tingkat kelangkaan dengan satu sampai empat bunga kecil ("Semua" tetap tulisan), dan dua tombol tanam di Kebunku, yang melayang bertumpuk di atas `.layang` dengan gaya yang sama <!-- 2026-12-28: "ini juga jadikan ikon aja deh"; "lalu almanac dan photo ikon itu taruh diatas ikon hapus itu aja gimana?" -->. Kebunku yang masih kosong, layar kosong lain, dan langkah penutup (`.big`) tetap bertulisan. Tanpa tooltip, karena layar sentuh tidak punya hover <!-- 2026-12-28: "wait lupa tooltip ga guna kalau touch ya" -->.
+
+Di HP, alat buket (`.perkakas`: urungkan, ulangi, acak, mulai lagi) melayang tegak di kanan bawah buket, dekat deretan bunganya, dan jumlah tangkai di bawah kalimat petunjuk, rata kiri. <!-- 2026-12-28: "ini dibuat dikanan aja ga sih melayang gitu"; "taruh didekat bunga yang bawah saja"; "nah list nya taruh dibawah teks deskripsi itu aja gimana?" -->
+<!-- 2026-12-28: "di hp sederhanakan buttonnya jadi ikon saja gimana denga style dari tandurasa dong"; "ini juga karena keduanya itu panjang sekali buttonnya bagusnya diganti jadi ikon gimana?" -->
 
 ```svelte
 <!-- Benar: kebun/+page.svelte -->
