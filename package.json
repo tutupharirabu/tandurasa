@@ -15,7 +15,7 @@
     "preview": "vite preview",
     "check": "node scripts/check-design.js && svelte-kit sync && svelte-check --fail-on-warnings",
     "test": "node --test",
-    "katalog": "node --env-file=.env scripts/katalog.js",
+    "catalog": "node --env-file=.env scripts/catalog.js",
     "prepare": "svelte-kit sync || echo ''"
   },
   "devDependencies": {

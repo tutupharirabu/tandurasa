@@ -46,4 +46,4 @@ Pilih satu skill yang paling khusus. Tabel ini titik awal, bukan daftar larangan
 | `reviewer` | Review perubahan sebelum commit |
 | `qa-verifier` | Uji di browser |
 
-Saat mendelegasikan, beri setiap agent file yang tidak beririsan. `style.css` dan `kebun.svelte.js` dipakai semua layar, jadi hanya satu pemilik per putaran. Agent utama menjalankan pemeriksaan terakhir.
+Saat mendelegasikan, beri setiap agent file yang tidak beririsan. `src/lib/assets/style.css` dan `src/lib/state/garden.svelte.js` dipakai semua layar, jadi hanya satu pemilik per putaran. Agent utama menjalankan pemeriksaan terakhir.

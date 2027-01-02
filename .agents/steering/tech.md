@@ -27,8 +27,8 @@ npm run dev       # http://127.0.0.1:8765, migrasi database lokal jalan lebih du
 npm run db        # hanya migrasi database lokal
 npm run check     # aturan desain, lalu svelte-check; peringatan dianggap gagal
 npm test          # node --test
-node scripts/umum.js # susun ulang daftar jenis untuk dipilih sendiri dari GBIF
-npm run katalog   # susun ulang data dan foto spesies, butuh macOS dan TREFLE_TOKEN di .env
+node scripts/common.js # susun ulang daftar jenis bunga umum dari GBIF
+npm run catalog   # susun ulang data dan foto spesies, butuh macOS dan TREFLE_TOKEN di .env
 npm run build
 npm run preview   # alamat yang sama dengan dev, jadi matikan dev dulu
 ```
@@ -40,17 +40,17 @@ Nyalakan `preview` setelah build selesai, dan nyalakan ulang setiap kali build d
 | Perubahan | Minimal yang dijalankan |
 |---|---|
 | Dokumen, token, atau teks | `npm run check` |
-| `simpanan.js` | `npm test`, dengan kasus baru untuk bentuk data baru |
+| `src/lib/domain/storage.js` | `npm test`, dengan kasus baru untuk bentuk data baru |
 | Komponen atau CSS | `npm run check`, lalu cek visual di 390px dan 1280px |
-| `kebun.svelte.js` | Tanam, cabut, tanam lagi, kosongkan, lalu muat ulang |
-| `almanak.js` | `npm test`, lalu foto dan silang membuka siluetnya masing-masing, tanam dari almanak, lalu muat ulang |
-| `akun.svelte.js`, `sinkron.js`, atau `api/` | `npm test`, lalu dua alamat berbeda (`127.0.0.1` dan `localhost`) sebagai dua perangkat: cabut bersamaan, tanpa jaringan, sesi habis, dan keluar |
+| `src/lib/state/garden.svelte.js` | Tanam, cabut, tanam lagi, kosongkan, lalu muat ulang |
+| `src/lib/domain/almanac.js` | `npm test`, lalu foto dan silang membuka siluetnya masing-masing, tanam dari almanak, lalu muat ulang |
+| `src/lib/state/account.svelte.js`, `src/lib/domain/sync.js`, atau `api/` | `npm test`, lalu dua alamat berbeda (`127.0.0.1` dan `localhost`) sebagai dua perangkat: cabut bersamaan, tanpa jaringan, sesi habis, dan keluar |
 | Buket | Tambah, seret di dalam dan dari samping, urungkan, ulangi, keyboard, simpan PNG, muat ulang |
 | Foto | Foto contoh, ketuk kelopak, pilih warna, tanpa nama, file yang bukan gambar |
-| Pengenalan bunga | `npm test`, lalu bunga katalog, bunga di luar katalog, foto bukan tanaman, tanpa jaringan, memilih sendiri, dan enam kali berturut-turut. Tiap percobaan memakai jatah harian |
-| `bunga/spesies.js` atau katalog | `npm test`, lalu bandingkan model 3D dengan fotonya |
-| Rute atau layout | Buka langsung, pindah lewat navigasi, Back, dan tautan `#/kebun` |
-| `gambar.js` atau `bunga/` | Tanpa WebGL2 dan reduced motion |
+| Pengenalan bunga | `npm test`, lalu bunga katalog, bunga di luar katalog, foto bukan tanaman, menolak semua calon, tanpa jaringan, dan enam kali berturut-turut. Tiap percobaan memakai jatah harian |
+| `src/lib/flowers/species.js` atau katalog | `npm test`, lalu bandingkan model 3D dengan fotonya |
+| Rute atau layout | Buka langsung, pindah lewat navigasi, Back, tautan lama `/kebun` dan `#/kebun` |
+| `src/lib/ui/canvas.js` atau `src/lib/flowers/` | Tanpa WebGL2 dan reduced motion |
 
 Uji di profil browser terpisah, supaya kebun asli pengguna tidak ikut berubah.
 
@@ -65,7 +65,7 @@ npx cf d1 migrations apply <ID di cloudflare.config.ts>   # hanya kalau ada migr
 npx cf deploy
 ```
 
-- Menyembunyikan kebun yang tidak pantas: cari `id`-nya di `/api/taman`, lalu ubah `sembunyi` (0 untuk menampilkannya lagi). Pemiliknya diberi tahu di dialog kode kebun.
+- Menyembunyikan kebun yang tidak pantas: cari `id`-nya di `/api/community`, lalu ubah `sembunyi` (0 untuk menampilkannya lagi). Pemiliknya diberi tahu di dialog kode kebun.
 
 ```sh
 npx cf d1 query <ID di cloudflare.config.ts> --sql "UPDATE kebun SET sembunyi = 1 WHERE id = '<id kebun>'"

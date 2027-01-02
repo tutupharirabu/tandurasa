@@ -2,7 +2,7 @@
 
 Status: **AKTIF**, menggambarkan kode per 2026-12-26.
 
-Sumbernya `src/lib/style.css`: token di `:root`, lalu komponen per bagian berkomentar. `tokens.json` di sebelah file ini menyalin `:root`. Kalau kode dan file ini berbeda, perbaiki salah satunya di perubahan yang sama.
+Sumbernya `src/lib/assets/style.css`: token di `:root`, lalu komponen per bagian berkomentar. `tokens.json` di sebelah file ini menyalin `:root`. Kalau kode dan file ini berbeda, perbaiki salah satunya di perubahan yang sama.
 
 ## 1. Tampilan
 
@@ -10,11 +10,11 @@ Sumbernya `src/lib/style.css`: token di `:root`, lalu komponen per bagian berkom
 
 1. **Bunga adalah isinya.** Kontrol di sekitarnya rata, tanpa bayangan dan gradien.
 2. **Setiap layar punya satu warna latar.** Pindah layar terasa seperti pindah tempat.
-3. **Tekstur digambar kode.** Tepi tanah (`--rough`) dan goresannya (`--crayon`) dibuat `pasangTekstur()` di `gambar.js`, bukan file gambar.
+3. **Tekstur digambar kode.** Tepi tanah (`--rough`) dan goresannya (`--crayon`) dibuat `pasangTekstur()` di `ui/canvas.js`, bukan file gambar.
 
 ### Logo
 
-Bunga ungu dari halaman depan (`HERO` di `bunga/data.js`), digambar mesin bunga yang sama.
+Bunga ungu dari halaman depan (`HERO` di `flowers/data.js`), digambar mesin bunga yang sama.
 
 | File | Dipakai untuk |
 |---|---|
@@ -54,7 +54,7 @@ Bunga ungu dari halaman depan (`HERO` di `bunga/data.js`), digambar mesin bunga 
 
 Garis fokus `--ungu` paling lemah di `--lila`: 3,32, masih di atas batas 3:1. Jangan dipakai untuk teks di sana.
 
-Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilustrasi, bukan token. Teks krem di atas semua warna tanah minimal 9,56.
+Warna tanah dan petak (`SOIL`, `BAND` di `community/+page.svelte`) adalah data ilustrasi, bukan token. Teks krem di atas semua warna tanah minimal 9,56.
 
 ## 3. Tipografi
 
@@ -75,7 +75,7 @@ Warna tanah dan petak (`SOIL`, `BAND` di `taman/+page.svelte`) adalah data ilust
 
 | Batas | Perubahan |
 |---|---|
-| ≤ 1000px (hanya di `media.js`) | Kebun 4 kolom, dari 6 |
+| ≤ 1000px (hanya di `ui/media.js`) | Kebun 4 kolom, dari 6 |
 | ≤ 900px | Buket jadi satu kolom, bunga pindah ke bawahnya |
 | ≤ 720px | Navigasi jadi dock `--tinta` yang melayang di bawah layar dengan ujung melengkung penuh (99px, juga pilnya), dengan ikon, label, dan pil `--mentega` untuk yang aktif. Jaraknya dari bawah dipakai bersama lewat `--dock`. Kebun 3 kolom, dialog satu kolom |
 | ≤ 350px | Alat buket dan tombol `.ringkas` dirapatkan |
@@ -113,11 +113,11 @@ Di HP, alat buket (`.perkakas`: urungkan, ulangi, acak, mulai lagi) melayang teg
 <!-- 2026-12-28: "di hp sederhanakan buttonnya jadi ikon saja gimana denga style dari tandurasa dong"; "ini juga karena keduanya itu panjang sekali buttonnya bagusnya diganti jadi ikon gimana?" -->
 
 ```svelte
-<!-- Benar: kebun/+page.svelte -->
-<button type="button" class="btn">Tanam dari almanak</button><a class="btn alt" href="/foto">Tanam dari foto</a>
+<!-- Benar: garden/+page.svelte -->
+<button type="button" class="btn">Tanam dari almanak</button><a class="btn alt" href="/photo">Tanam dari foto</a>
 
 <!-- Salah: dua tombol utama berdampingan -->
-<button type="button" class="btn">Tanam dari almanak</button><a class="btn" href="/foto">Tanam dari foto</a>
+<button type="button" class="btn">Tanam dari almanak</button><a class="btn" href="/photo">Tanam dari foto</a>
 ```
 
 Yang berpindah layar adalah `<a>`, yang mengubah isi adalah `<button>`.
@@ -130,15 +130,15 @@ Pilihan aktif di navigasi atas dan saringan taman adalah satu pil `--ink` per ke
 | Komponen | Dipakai untuk | Bukan untuk |
 |---|---|---|
 | `Sprite` | Gambar bunga diam | Bunga yang diputar |
-| `Hidup` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
-| `BungaTombol` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
-| `Spesies` | Foto, suku, dan kelangkaan spesies katalog, dari persilangan atau dikenali lewat foto. Kreditnya di tooltip foto (`.kredit`) | Bunga preset dan jenis di luar katalog |
-| `Lencana` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit` (`--krem` di almanak, yang latarnya `--langit`), langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
-| `Lepas` | Bunga di samping buket, diketuk atau diseret | Layar lain |
+| `LiveFlower` | Satu model yang bisa diputar | Daftar bunga: tiap model digambar terus-menerus |
+| `FlowerButton` | Bunga di atas tanah yang membuka detail | Bunga di layar buket |
+| `Species` | Foto, suku, dan kelangkaan spesies katalog, dari persilangan atau dikenali lewat foto. Kreditnya di tooltip foto (`.kredit`) | Bunga preset dan jenis di luar katalog |
+| `Badge` | Tingkat kelangkaan di bawah nama bunga: umum bergaris, jarang `--langit` (`--krem` di almanak, yang latarnya `--langit`), langka `--lila`, sangat langka `--mentega` | Label selain kelangkaan |
+| `LooseFlower` | Bunga di samping buket, diketuk atau diseret | Layar lain |
 
 ### Ilustrasi layar kosong
 
-`Ilustrasi` memasang satu adegan dari `src/lib/ilustrasi/`. Gambarnya `aria-hidden`: judul dan teks di sebelahnya sudah menjelaskan.
+`Illustration` memasang satu adegan dari `src/lib/illustrations/`. Gambarnya `aria-hidden`: judul dan teks di sebelahnya sudah menjelaskan.
 <!-- 2026-12-26: "gas, pakai ovnfs ya lalu gaya gambarnya krayon tanpa garis tepi seperti saranmu. dengan geraknya adalah bergerak lalu istirahat dalam jangka waktu tertentu yang akan looping begitu. untuk saat ini cakupannya cukup buket dan 404 dulu untuk lihat hasilnya" -->
 
 | Dipakai di | Adegan | Latar |
@@ -170,12 +170,12 @@ Gaya gambarnya:
 | Komponen | Dipakai untuk |
 |---|---|
 | `Dialog` | Dasar semua dialog: Escape, klik di luar, dan fokus kembali |
-| `Detail`, `Almanak`, `Kartu` | Detail bunga, semua bunga yang bisa didapat, kartu buket |
-| `Akun` | Kode kebun: membuat, melihat, memasukkan, dan keluar; juga menampilkan atau menyembunyikan kebun di Taman bersama |
-| `Tanya` | Konfirmasi. Fokus awal di "Batal" |
+| `Detail`, `Almanac`, `Card` | Detail bunga, semua bunga yang bisa didapat, kartu buket |
+| `Account` | Kode kebun: membuat, melihat, memasukkan, dan keluar; juga menampilkan atau menyembunyikan kebun di Taman bersama |
+| `Confirm` | Konfirmasi. Fokus awal di "Batal" |
 | Toast lewat `beri()` | Hasil tindakan, dengan tombol pengembali kalau ada yang dihapus |
-| `Gagal` | Simpanan gagal. Menetap sampai berhasil lagi |
-| `Ingat` | Pengingat menetap di Kebunku dan almanak bagi yang belum punya kode kebun. Tidak bisa ditutup, tidak menyela, dan hilang begitu kodenya ada |
+| `SaveFailed` | Simpanan gagal. Menetap sampai berhasil lagi |
+| `SaveReminder` | Pengingat menetap di Kebunku dan almanak bagi yang belum punya kode kebun. Tidak bisa ditutup, tidak menyela, dan hilang begitu kodenya ada |
 
 ## 6. Gerak
 
@@ -192,8 +192,8 @@ Gaya gambarnya:
 | 240ms pergi, 500ms datang | Sapaan di halaman depan, tiap 6 detik. Berhenti selagi formulirnya disorot atau dipakai |
 | 320ms | Bunga di buket meluncur ke tempat barunya setelah ditambah, dibuang, atau diacak. Tidak berlaku saat diseret |
 | 450ms | Warna latar saat pindah layar |
-| 520ms naik, 460ms turun | Tirai antara halaman depan dan layar dalam, dua arah, termasuk tombol Back dan Forward (`Tirai.svelte`, dipicu navigasinya sendiri): sepetak kebun menutup layar, bunga ungu tumbuh 760ms, dan tirainya baru turun setelah bunga yang terlihat selesai digambar. Antar layar dalam tetap langsung |
-| 1960ms | Dua induk melebur sebelum bunga barunya mekar (`fusi.js`), lalu 700ms semburan. Selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
+| 520ms naik, 460ms turun | Tirai antara halaman depan dan layar dalam, dua arah, termasuk tombol Back dan Forward (`Curtain.svelte`, dipicu navigasinya sendiri): sepetak kebun menutup layar, bunga ungu tumbuh 760ms, dan tirainya baru turun setelah bunga yang terlihat selesai digambar. Antar layar dalam tetap langsung |
+| 1960ms | Dua induk melebur sebelum bunga barunya mekar (`ui/fusion.js`), lalu 700ms semburan. Selalu bisa dilewati. Siluetnya sewarna terus, tanpa kilat |
 | 1700ms | Bunga tumbuh setelah ditanam |
 | 5s | Ayunan bunga di tanah |
 | 7400ms | Satu putaran ilustrasi layar kosong: istirahat 800ms (atau 900ms di 404) supaya judulnya terbaca, bergerak 3400ms, lalu diam total sampai putaran berikutnya |
@@ -210,11 +210,11 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | State | Perlakuan |
 |---|---|
 | Sebelum menyilang | Kalimat di atas tombol menyebut kedua induk langsung habis dan tidak bisa diulang <!-- 2026-12-26: "ketika bersilang bisakah bunga yang lama hilangkan sehingga ada efek gamification nya"; "tanpa ulang aja biar lebih menantang" --> |
-| Selesai menyilang | Kelangkaan selalu tampil di atas model lewat `Lencana`. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
+| Selesai menyilang | Kelangkaan selalu tampil di atas model lewat `Badge`. Kedua induk memudar, dan bunga barunya sudah ada di kebun |
 | Kebun kosong | Lubang tanam dengan "Tanam di sini" |
 | Almanak | Dialog dengan tiga bagian lewat `.chip`: Koleksi (12 jenis, selalu terbuka), Dari foto, dan Hasil silang. Di HP chip-nya hanya ikon bergaris seperti di dock, dengan nama di `aria-label` <!-- 2026-12-28: "di hp sederhanakan buttonnya jadi ikon saja gimana denga style dari tandurasa dong" -->. Tingginya tetap, dan judul beserta saringannya menempel selama digulir <!-- 2026-12-28: "almanac ini kek kumpulan bunga yang bisa didapatkan dia akan hitam object 3d bunga nya jika belum di unlock. nah ketika udah di unlock dia bebas bisa ditanam didalam situ tapi pisahkan antara yang difoto dengan yang memang dari hasil crossbread"; "modal pop up seperti plant from the collection aja" --> |
-| Bunga almanak sudah terbuka | Tombol berisi bunga, nama, dan `Lencana`; diketuk langsung ditanam, sesering apa pun. Bunga dari foto memakai warna fotonya. Dalam satu baris, nama dan labelnya sejajar, dan jarak antarbaris selalu 2rem <!-- 2026-12-28: "perhatikan spacing untuk masing masing baris di almanac ini dong" --> |
-| Bunga almanak belum terbuka | Siluet hitam polos dan `Lencana`, tanpa nama jenis di teks maupun labelnya. Bukan tombol. Kalimat di atas daftar menyebut cara membukanya dan jumlah yang sudah terbuka, dengan tautan ke Foto atau Silangkan |
+| Bunga almanak sudah terbuka | Tombol berisi bunga, nama, dan `Badge`; diketuk langsung ditanam, sesering apa pun. Bunga dari foto memakai warna fotonya. Dalam satu baris, nama dan labelnya sejajar, dan jarak antarbaris selalu 2rem <!-- 2026-12-28: "perhatikan spacing untuk masing masing baris di almanac ini dong" --> |
+| Bunga almanak belum terbuka | Siluet hitam polos dan `Badge`, tanpa nama jenis di teks maupun labelnya. Bukan tombol. Kalimat di atas daftar menyebut cara membukanya dan jumlah yang sudah terbuka, dengan tautan ke Foto atau Silangkan |
 | Mengosongkan almanak | Tidak disediakan <!-- 2026-12-28: "hilangkan pilihan untuk mengosongkan almanac" --> |
 | Kurang dari dua bunga di silang | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi pot yang mengikuti jumlah bunganya |
 | Tidak ada bunga di buket | `.kosong` dengan dua jalan untuk menanam, di bawah ilustrasi buket |
@@ -230,12 +230,13 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 | Belum ada foto | Area taruh foto sendirian di tengah <!-- 2026-12-26: "dikanan itu ga perlu ga sih jadinya taruh tengah aja langsung" --> |
 | Foto sudah dipilih | Kolom kiri selebar fotonya, dan pratinjau mengisi sisanya tanpa ruang kosong di tengah. Hanya dua jarak: 1.4rem antar bagian dan 0.6rem di dalam satu bagian <!-- 2026-12-26: "spacing nya tolong diperbaiki agar sama dong antara semua komponen yang ada disini" --> <!-- 2026-12-26: "jangan sisakan banyak whitespace dong jadi itu yang grid kanan nya perbesar saja hingga kiri" --> |
 | Mengambil warna foto | "Mengambil warna dari foto…" di atas foto |
-| Mengenali bunga | Tombol "Kenali bunga ini" dengan keterangan ke mana fotonya dikirim, lalu "Mengenali…". Paling banyak tiga calon ditambah "Bukan ini", yang membuka daftar jenis; calon pertama terpilih sendiri hanya kalau jauh lebih unggul <!-- 2026-12-26: "aku inginnya bisa teridentifikasi sehingga bisa saja sebuah petak milik pengguna itu unik" --> |
-| Bunga tidak dikenali, jatah habis, atau layanan mati | Penjelasan di tempat tombolnya, dan "Pilih sendiri" membuka daftar jenis yang jalan tanpa jaringan, diurutkan dari warna yang paling mirip dengan fotonya |
-| Menanam sebelum ada jenisnya | Daftar jenis langsung terbuka, atau pesan untuk memilih salah satu calon kalau sudah ada |
+| Mencocokkan foto | Jalan sendiri begitu warnanya terbaca: "Mencari bunga yang paling mirip…" di tempat modelnya nanti muncul, lalu model 3D calon pertama dengan "Apakah ini bunganya?", nama, dan kelangkaannya. "Bukan" menampilkan calon berikutnya, paling banyak tiga. Tidak ada daftar semua jenis di layar ini <!-- 2027-01-02: "foto nya langsung menyocokkan ke model bunga yang paling dekat lalu tanya ke pengguna apakah ini bunga yang benar atau tidak"; "dia ada kemungkinan abuse ini agar bisa mendapatkan semua bunganya" --> |
+| Semua calon ditolak, atau tidak ada yang cocok | Penjelasan dengan "Ganti foto", dan "Lihat lagi dari awal" kalau tadi ada calonnya |
+| Pengenal bunga gagal, jatah habis, atau tanpa jaringan | Tiga calon dari warna foto saja, dengan keterangan bahwa tebakannya sering meleset dan "Coba lagi" <!-- 2027-01-02: "baiknya fotonya dicocokkan dengan database internal kita dari model yang sudah ada itu bagaimana?" -->. Terlalu sering mencoba tidak memakai cadangan ini: pengguna diminta menunggu satu menit |
+| Sebelum dijawab "Ya, benar" | Nama, tombol tanam, dan penyesuaian bentuk belum tampil. Setelah itu "Ubah jawaban" kembali ke pertanyaannya |
 | Foto tidak terbaca | Pesan di area taruh foto, menyebut format yang bisa dipakai |
 | Buket penuh (24 tangkai) | Bunga di samping diredupkan, ketukan menjelaskan sebabnya |
-| Belum punya kode kebun | `Ingat` di Kebunku dan di atas isi almanak, dengan "Simpan permanen" (di Kebunku juga "Punya kode kebun?"). Selalu tampil sampai kodenya dibuat, tidak pernah sebagai pop up <!-- 2026-12-28: "ingatkan terus pengguna yang belum punya kode kebun untuk menyimpan permanen"; "bukan pop up berulang, dan hilang setelah kodenya dibuat" --> |
+| Belum punya kode kebun | `SaveReminder` di Kebunku dan di atas isi almanak, dengan "Simpan permanen" (di Kebunku juga "Punya kode kebun?"). Selalu tampil sampai kodenya dibuat, tidak pernah sebagai pop up <!-- 2026-12-28: "ingatkan terus pengguna yang belum punya kode kebun untuk menyimpan permanen"; "bukan pop up berulang, dan hilang setelah kodenya dibuat" --> |
 | Tanpa jaringan | "akan dikirim ke kebun permanenmu begitu tersambung". Semua tetap bisa dipakai |
 | Sesi habis | Penjelasan di Kebunku, kebun di perangkat tetap ada |
 | Simpanan rusak | Toast menyebut jumlah yang dilewati, salinan aslinya disimpan |
@@ -257,5 +258,5 @@ Easing bawaan `--out`. Dengan reduced motion, semua animasi CSS mati, bunga lang
 Jangan ditambah. Perbaiki hanya saat diminta.
 
 - `schibsted.woff2` tidak punya ketebalan lain: 400 dan 700 tergambar sama persis, padahal CSS memakai 500 sampai 700. Tombol dan label jadi tidak tebal.
-- Ukuran teks belum menjadi token; nilainya ditulis langsung di `style.css`.
+- Ukuran teks belum menjadi token; nilainya ditulis langsung di `src/lib/assets/style.css`.
 - `#fff` dipakai langsung untuk teks di atas `--tinta` dan isi field.

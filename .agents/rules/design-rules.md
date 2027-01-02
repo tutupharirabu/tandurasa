@@ -1,6 +1,6 @@
 ---
 description: Aturan kerja UI Tandurasa - token, komponen, gerak, aksesibilitas, teks, dan gerbang kualitas visual. Baca sebelum mengubah UI, lalu lanjut ke DESIGN.md.
-globs: ["src/lib/komponen/**", "src/lib/style.css", "src/routes/**", "src/app.html", "design/**"]
+globs: ["src/lib/components/**", "src/lib/assets/style.css", "src/routes/**", "src/app.html", "design/**"]
 ---
 
 # Tandurasa: Design Rules
@@ -10,15 +10,15 @@ globs: ["src/lib/komponen/**", "src/lib/style.css", "src/routes/**", "src/app.ht
 ## 1. Sebelum mengubah UI
 
 1. Baca `DESIGN.md`.
-2. Cari komponen dan class yang sudah ada di `src/lib/komponen/` dan `style.css`.
+2. Cari komponen dan class yang sudah ada di `src/lib/components/` dan `src/lib/assets/style.css`.
 3. Tentukan state yang terdampak: kosong, memuat, gagal, penuh, nonaktif, fokus.
 4. Tentukan perilakunya di HP, tanpa WebGL2, dan dengan reduced motion.
 5. Ajukan dulu perubahan arah visual besar.
 
 ## 2. Token dan komponen
 
-- Pakai token `:root`. Token yang salah nama gagal tanpa pesan, jadi cari namanya dulu di `style.css`.
-- Token berubah → perbarui `style.css`, `DESIGN.md`, dan `tokens.json` di perubahan yang sama. `npm run check` menolak kalau berbeda.
+- Pakai token `:root`. Token yang salah nama gagal tanpa pesan, jadi cari namanya dulu di `src/lib/assets/style.css`.
+- Token berubah → perbarui `src/lib/assets/style.css`, `DESIGN.md`, dan `tokens.json` di perubahan yang sama. `npm run check` menolak kalau berbeda.
 - Tombol memakai class yang terdaftar di `DESIGN.md` §5.
 - Warna layar datang dari `body[data-view]` lewat `--ground` dan `--ink`. Komponen yang tampil di beberapa layar memakai dua token itu.
 
@@ -36,7 +36,7 @@ Target WCAG 2.2 AA:
 ## 4. Gerak
 
 - Gerak harus menjelaskan sesuatu: bunga tumbuh saat ditanam, serbuk saat menyilang, model yang ikut jari.
-- Gerak CSS dimatikan global untuk reduced motion. Gerak canvas memeriksa `calm` dari `media.js` sendiri.
+- Gerak CSS dimatikan global untuk reduced motion. Gerak canvas memeriksa `calm` dari `src/lib/ui/media.js` sendiri.
 
 ## 5. Teks
 

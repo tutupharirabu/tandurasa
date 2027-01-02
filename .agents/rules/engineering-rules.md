@@ -37,12 +37,12 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 ## Kode
 
 - Runes saja: `$state`, `$derived`, `$props`. Koleksi yang diganti utuh memakai `$state.raw`.
-- Aturan bisnis dan pemeriksaan data berada di `simpanan.js` atau `bunga/`, bukan di markup.
+- Aturan bisnis dan pemeriksaan data berada di `src/lib/domain/storage.js` atau `src/lib/flowers/`, bukan di markup.
 - Validasi dilakukan di tepi: isi `localStorage` di `cleanState()`, kiriman ke server di `bacaIsi()`, input foto di `muat()`, form di handler `onsubmit`.
 - Tanpa Tailwind, library komponen, library 3D, atau library animasi. Dependensi baru butuh alasan konkret dan persetujuan user.
 - `svelte-ignore` hanya dengan alasan singkat di dalam kurung.
 - Komentar hanya untuk "mengapa" yang tidak terlihat dari kode, dalam bahasa Indonesia.
-- Angka acak bunga memakai `rng(seed)` dari `flower3d.js`, supaya genom yang sama selalu menghasilkan gambar yang sama.
+- Angka acak bunga memakai `rng(seed)` dari `src/lib/flowers/flower3d.js`, supaya genom yang sama selalu menghasilkan gambar yang sama.
 
 ## Git
 
@@ -56,7 +56,7 @@ Aturan keamanan tidak kalah oleh preferensi gaya. Kalau kode dan dokumen berbeda
 - Perilaku yang diminta jalan di browser, bukan hanya lolos build.
 - Verifikasi sesuai `tech.md` §Verifikasi sudah dijalankan setelah edit terakhir.
 - Tidak ada file sementara atau server uji yang masih hidup.
-- Dokumen yang terdampak ikut diperbarui: token atau komponen → `DESIGN.md` dan `tokens.json`; kontrak modul → `structure.md`; perintah → `tech.md`; yang dilihat pengguna → `README.md` dan `README.en.md`; simulasi → `catatan.txt`.
+- Dokumen yang terdampak ikut diperbarui: token atau komponen → `DESIGN.md` dan `tokens.json`; kontrak modul → `structure.md`; perintah → `tech.md`; yang dilihat pengguna → `README.md` dan `README.en.md`; simulasi → `notes.txt`.
 
 ## Laporan akhir
 

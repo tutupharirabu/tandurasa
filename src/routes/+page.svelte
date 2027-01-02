@@ -1,6 +1,6 @@
 <script module>
-  import { Field } from '#lib/bunga/field.js';
-  import { calm } from '#lib/media.js';
+  import { Field } from '#lib/flowers/field.js';
+  import { calm } from '#lib/ui/media.js';
 
   // Dua potong tiap sapaan, karena di HP potongannya jadi baris sendiri. Yang pertama paling panjang, dan ukurannya dipakai semua.
   const SAPAAN = {
@@ -29,11 +29,11 @@
 <script>
   import { onMount } from 'svelte';
   import { goto, preloadCode } from '$app/navigation';
-  import { bahasa, tr } from '#lib/bahasa.svelte.js';
-  import { kebun } from '#lib/kebun.svelte.js';
-  import Akun from '#lib/komponen/Akun.svelte';
-  import Gagal from '#lib/komponen/Gagal.svelte';
-  import Lapor from '#lib/komponen/Lapor.svelte';
+  import { bahasa, tr } from '#lib/i18n/language.svelte.js';
+  import { kebun } from '#lib/state/garden.svelte.js';
+  import Account from '#lib/components/Account.svelte';
+  import SaveFailed from '#lib/components/SaveFailed.svelte';
+  import Report from '#lib/components/Report.svelte';
 
   let kode = $state(false), lapor = $state(false), nama = $state(kebun.nama), hero;
   const daftar = $derived(SAPAAN[bahasa.kini]), pertama = $derived(daftar[0]);
@@ -53,9 +53,9 @@
   }
   function masuk(e) {
     e.preventDefault(); const n = nama.trim(); if (n !== kebun.nama) { kebun.nama = n; kebun.simpan(); }
-    goto('/taman');
+    goto('/community');
   }
-  onMount(() => { preloadCode('/taman'); const jam = setInterval(sapa, 6000); return () => clearInterval(jam); });
+  onMount(() => { preloadCode('/community'); const jam = setInterval(sapa, 6000); return () => clearInterval(jam); });
 </script>
 
 <svelte:head><title>Tandurasa</title></svelte:head>
@@ -73,8 +73,8 @@
     </form>
     <button type="button" class="link punya" onclick={() => { kode = true; }}>{tr('Punya kode kebun?', 'Have a garden code?')}</button>
   </div>
-  <div class="pojok"><a class="link punya" href="/privasi">Privacy Policy</a><button type="button" class="link punya" onclick={() => { lapor = true; }}>{tr('Lapor masalah', 'Report a problem')}</button></div>
+  <div class="pojok"><a class="link punya" href="/privacy">Privacy Policy</a><button type="button" class="link punya" onclick={() => { lapor = true; }}>{tr('Lapor masalah', 'Report a problem')}</button></div>
 </section>
-<Gagal />
-{#if kode}<Akun masuk onmasuk={() => goto('/kebun')} onclose={() => { kode = false; }} />{/if}
-{#if lapor}<Lapor onclose={() => { lapor = false; }} />{/if}
+<SaveFailed />
+{#if kode}<Account masuk onmasuk={() => goto('/garden')} onclose={() => { kode = false; }} />{/if}
+{#if lapor}<Report onclose={() => { lapor = false; }} />{/if}

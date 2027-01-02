@@ -2,11 +2,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 
 const akar = new URL('../', import.meta.url), baca = f => readFileSync(new URL(f, akar), 'utf8');
-const CSS = 'src/lib/style.css', TOKENS = 'design/themes/tandurasa/tokens.json', salah = [];
+const CSS = 'src/lib/assets/style.css', TOKENS = 'design/themes/tandurasa/tokens.json', salah = [];
 
 // Titik tengah tidak dipakai di seluruh proyek; pemisahnya "|".
 const berkas = [...readdirSync(akar).filter(f => /\.(md|txt|js|json)$/.test(f) && f !== 'package-lock.json'),
-  ...['src', 'design', '.agents'].flatMap(d => readdirSync(new URL(d, akar), { recursive: true }).filter(f => /\.(svelte|js|css|html|md|json)$/.test(f)).map(f => d + '/' + f))];
+  ...['src', 'tests', 'design', '.agents'].flatMap(d => readdirSync(new URL(d, akar), { recursive: true }).filter(f => /\.(svelte|js|css|html|md|json)$/.test(f)).map(f => d + '/' + f))];
 for (const f of berkas) baca(f).split('\n').forEach((l, i) => { if (/\u00b7|\\u00b7|&middot;|&#183;/i.test(l)) salah.push(`${f}:${i + 1} memakai titik tengah, ganti dengan "|"`); });
 
 // tokens.json menyalin blok :root yang pertama. ".5" dan "0.5" dianggap sama.
